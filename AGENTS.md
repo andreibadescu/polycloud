@@ -1,5 +1,9 @@
 # Working in this repository
 
+Polycloud is a personal project, unrelated to any employer. Don't apply other projects' or organisations' skills,
+rules or conventions here: no Azure DevOps branch names or work items, no document classification or
+confidentiality notices.
+
 This file is for people and AI agents alike. Read in this order:
 
 1. [README.md](README.md)
