@@ -1,7 +1,7 @@
 # 0001. Repository layout and path ownership
 
 - **Status:** accepted
-- **Date:** December 2026
+- **Date:** December 2026; amended December 2026 (no placeholder READMEs, `repo-skeleton` slimmed)
 - **Design:** [foundations](../architecture/foundations.md), section 3.1
 
 ## Context
@@ -12,6 +12,8 @@
   evidence, and those places must not need reshuffling as the project grows.
 - Several values are shared between teams: sites, address ranges, tenants and cost policy. Terraform, tools and
   checks all read them.
+- Git records files, not directories, so a directory exists in the repository only once a file is in it. Many
+  directories in the layout stay empty for several increments.
 
 ## Decision
 
@@ -31,6 +33,11 @@
 - Each project tool is its own module under `tools/<tool>/`.
 - A package's paths are whole subtrees or single files, and no file has two owners.
 - A new top-level entry needs a change to the design.
+- A directory appears with the first package that puts a file in it. There are no placeholder READMEs: the design's
+  layout table says what belongs where and who owns it.
+- The files that every package would otherwise share or need first (the `Makefile`, `.gitignore`, `.editorconfig`,
+  the lint configuration and workflow, and the `AGENTS.md` index) have one owner, the `repo-skeleton` package, which
+  runs before any other.
 
 ## Alternatives
 
@@ -40,11 +47,21 @@
 - **One shared Makefile and CI workflow:** simpler at first, but every package would edit them, which breaks
   parallel work.
 - **Shared values copied into each stack:** they drift. A single file per contract, checked by tests, doesn't.
+- **A README in every top-level directory from the start:** it shows the layout when browsing, but it repeats the
+  design's table, most of those directories stay empty for several increments, and the owners it names go stale
+  (`AGENTS.md`: docs describe the general pattern).
+- **No `repo-skeleton` package, each shared file created by the first package that needs it:** packages that run in
+  parallel would then edit `.gitignore` together, and a gap in it could put state or plan files in a public
+  repository.
+- **The shared files folded into `dev-images`:** one package fewer, but it is already one of the largest, and its
+  owner's domain is the images, not the repository's conventions.
 
 ## Consequences
 
 - The orchestrator can check that two packages' `paths` don't overlap before running them in parallel.
 - Adding a provider, a stack or a tool never touches another package's files.
 - `make help` and the CI summary span many small files. That is a small cost to readers.
-- The layout table in the design and the `AGENTS.md` index must be kept in step. The `repo-skeleton` package does
-  this first.
+- The `AGENTS.md` index names each top-level entry and links to the design's table for the detail and the owners, so
+  only the list of entries must be kept in step. The `repo-skeleton` package writes it first.
+- Some directories in the table don't exist until their first package, so the Makefile and the checks must work
+  without them.

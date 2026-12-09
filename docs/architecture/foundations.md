@@ -515,6 +515,9 @@ step.
   `tools-build` skip `testdata/` directories, and everything outside them must pass. Secret scanning covers every
   path, `testdata/` included.
 - A new top-level entry needs a change to this design.
+- A directory appears with the first package that puts a file in it, so some rows above don't exist yet. No package
+  adds a README or placeholder only to say what belongs in a directory: this table says it, and the `AGENTS.md`
+  index links here rather than repeating the owners.
 - `.gitignore` covers state (`*.tfstate*`), `.terraform/`, plan files and plan JSON, and build output. Only reports
   under `evidence/` are committed.
 
@@ -1219,18 +1222,18 @@ clock.
 
 ```yaml
 - id: repo-skeleton
-  goal: Top-level layout per section 3.1 with a README per directory saying what belongs there, the Makefile that includes make/*.mk with a help target, the .editorconfig and .gitignore, the lint configuration in .yamllint.yaml and .github/actionlint.yaml, a lint workflow, and the AGENTS.md index updated
+  goal: The shared files that every later package would otherwise edit or need first, each with this one owner, namely the Makefile that includes make/*.mk with a help target, the .gitignore, the .editorconfig, the lint configuration in .yamllint.yaml and .github/actionlint.yaml with a lint workflow, and the AGENTS.md index of section 3.1. It creates no other directory and no placeholder README, because each directory appears with the first package that puts a file in it (section 3.1)
   requirements: [REPO-1, REPO-3, REPO-5, REPO-7, CON-5]
   owner: developer-platform-engineer
   consult: [security-engineer]
   depends_on: []
-  paths: [README.md, AGENTS.md, Makefile, make/README.md, .editorconfig, .gitignore, .yamllint.yaml, .github/actionlint.yaml, .github/workflows/lint.yml, contracts/README.md, infra/README.md, clusters/README.md, gitops/README.md, workloads/README.md, experiments/README.md, evidence/README.md, tools/README.md, docs/runbooks/README.md]
+  paths: [README.md, AGENTS.md, Makefile, .editorconfig, .gitignore, .yamllint.yaml, .github/actionlint.yaml, .github/workflows/lint.yml]
   done_when:
-    - every top-level path in section 3.1 exists except containers/, which dev-images creates, and each new directory has a README naming what belongs there and its owner
     - git check-ignore confirms that sample paths for state files, .terraform/, plan files, plan JSON and build output are ignored, and that a sample report under evidence/ is not
-    - make help lists the targets of every make/*.mk fragment, including a test fragment added in a scratch branch, and the Makefile calls only the host tools listed in section 2.1
+    - make help succeeds while no make/ directory exists, lists the targets of every make/*.mk fragment, including a test fragment added in a scratch branch, and the Makefile calls only the host tools listed in section 2.1
     - the lint workflow passes actionlint and yamllint in a container, uses only actions pinned by full commit SHA, and declares read-only permissions with no id-token
-    - git status shows no top-level entry outside section 3.1
+    - AGENTS.md names every top-level entry of section 3.1 and links to that section for the detail and the owners, without repeating the owners
+    - the change adds no README and no empty-directory marker such as .gitkeep outside the listed paths, and git status shows no top-level entry outside section 3.1
 
 - id: dev-images
   goal: The infra and go images (Containerfiles with pinned bases and OS packages, tool pins in containers/pins.yaml, image tests), containers/images.lock, make targets to build images and to start and stop a dev container with the Apple container CLI, make/terraform.mk for fmt, init without backend, validate and test in the infra container, and CI that builds both architectures natively, signs and publishes to GHCR
@@ -1347,7 +1350,7 @@ clock.
   owner: finops-engineer
   consult: [security-engineer, sre]
   depends_on: [naming-tags]
-  paths: [tools/cleanup/core/**, tools/cleanup/README.md, contracts/inventory-record.schema.json, contracts/cleanup.schema.json, contracts/examples/cleanup/**, make/cleanup.mk, .github/workflows/cleanup.yml, docs/runbooks/cleanup.md]
+  paths: [tools/cleanup/core/**, contracts/inventory-record.schema.json, contracts/cleanup.schema.json, contracts/examples/cleanup/**, make/cleanup.mk, .github/workflows/cleanup.yml, docs/runbooks/cleanup.md]
   done_when:
     - in the go container, with the fake adapter, each hourly class of section 3.8 is handled as specified, including an excluded resource with a past expiry left untouched, an expires=idle resource kept, a malformed expiry treated as unmarked, and an unmarked resource of a non-billable type only reported
     - with the idle clock older than the idle period, or missing while lab resources exist, the fake adapter sees a wipe in the order of section 2.3 with guardrails and the identity last, retried each hour until only the cleanup identities remain, then the self-removal stage, after which the workflow's final job disables the workflow
@@ -1441,7 +1444,7 @@ clock.
   owner: sre
   consult: [finops-engineer, security-engineer, azure-engineer]
   depends_on: [cleanup-core, cost-report, cloud-credentials]
-  paths: [tools/session/**, make/session.mk, .github/workflows/session.yml, evidence/runs/README.md, docs/runbooks/session.md]
+  paths: [tools/session/**, make/session.mk, .github/workflows/session.yml, docs/runbooks/session.md]
   done_when:
     - make session-start issues an ID matching the scheme and writes evidence/runs/<id>/run.yaml that validates against contracts/run.schema.json, with the expiry from the cost policy
     - the gate refuses a session when, in fixtures, the identity is not the lab's, the last cleanup run is too old, delete_enabled is off at that run's head_sha, a budget is missing, the workflow is not active after the enable call, or a wipe is in progress, reading only run metadata, workflow state and file contents, never logs
