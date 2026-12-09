@@ -29,7 +29,8 @@ The objective is to show, with measurements anyone can check, that:
    in this repository. The whole system can be destroyed and rebuilt from the repository and the backups
    alone.
 4. **Ephemeral by default.** A session builds what it needs, tests it and destroys it. So every session
-   starts with a restore from backup, which is itself a disaster recovery test.
+   starts with a restore from backup, which is itself a disaster recovery test. After 7 days without a session,
+   everything is deleted, backups included, and the next session starts from fresh synthetic data.
 5. **Every technology earns its place.** Each one has a job and appears in at least one failure or attack
    scenario.
 6. **Breadth.** Many clouds, many data stores, many languages. The more of what big companies run, the

@@ -21,13 +21,26 @@ end are options, not decisions. Each requirement has an ID, so tests, game days 
   credits and free tiers last.
 - **COST-2** A showcase month may cost up to **$250**, only when it is planned in advance.
 - **COST-3** Nothing billable runs between sessions. A session creates what it needs and destroys it at the
-  end.
+  end. After 7 days without a session, everything else the lab created is deleted too (COST-5).
 - **COST-4** What must persist between sessions (code, state, backups, images, DNS) costs at most **$5 a
-  month**.
+  month**. It persists only while sessions keep happening: after 7 days without a session, everything in the
+  clouds is deleted (COST-5), and only the repository (with its settings and variables), its images and the local
+  Terraform state remain, plus, after an unattended idle deletion, the two inert cleanup objects named in COST-5.
 - **COST-5** Guardrails stop a forgotten resource from becoming a bill:
   - budgets and alerts in every cloud;
-  - an expiry on every cloud resource, with automatic deletion after it;
-  - a check after each teardown that nothing billable is left.
+  - an expiry on every cloud resource, with automatic deletion after it. Session resources expire with their
+    session. Everything else expires when the lab goes idle;
+  - a check after each teardown that nothing billable is left;
+  - after 7 days without a session (a value in the cost policy), automatic deletion of everything the lab created
+    at every cloud provider:
+    - session and persistent resources, budgets, alerts, cost exports and policies;
+    - last, the cleanup job's own identity and trust. The two exceptions: an unattended idle deletion leaves the AWS
+      cleanup role inert (no permissions, and a trust whose principals no longer exist), and the Azure cleanup
+      identity's custom role definition unassigned. Both are free and grant nothing, and `destroy-all` removes
+      them. Objects a provider creates and owns itself, such as AWS service-linked roles, aren't lab resources
+      and aren't exceptions.
+
+    The repository, its settings and variables, and its images stay.
 - **COST-6** The cost of each session is measured and reported per site, next to its results.
 - **COST-7** Free tiers, spot capacity and the cheapest suitable regions come first. A paid feature is
   switched on only for the test that needs it, and switched off afterwards.
@@ -88,15 +101,19 @@ time. Availability objectives are for a 30-day month.
 - **DR-3** Backups follow 3-2-1-1-0:
   - three copies, on two kinds of storage;
   - one copy with another provider, one immutable;
-  - zero errors, proven by restoring.
+  - zero errors, proven by restoring;
+  - after 7 days without a session, every copy is deleted with the rest of the lab (COST-5). So the immutable
+    copy's retention is no longer than that.
 - **DR-4** Restores are tested by using them. Every session starts by restoring its data from backup, and the
-  time it takes is recorded.
+  time it takes is recorded. The first session after an idle deletion (COST-5) starts from freshly generated
+  synthetic data instead.
 - **DR-5** Relational data can be restored to any point in time within its retention.
 - **DR-6** Failback is tested as often as failover.
 - **DR-7** Every disaster scenario has a runbook in this repository. Steps are automated; any step that is not
   is written down and timed.
 - **DR-8** The whole system can be rebuilt in empty accounts from this repository and the backups alone, with
-  no knowledge that is not written down.
+  no knowledge that is not written down. After an idle deletion (COST-5), there are no backups, so the rebuild
+  starts from freshly generated synthetic data.
 - **DR-9** Correctness is checked automatically after every failure: no lost or duplicated payments, the
   ledger balances, no lost orders or posts (APP-6).
 
@@ -264,14 +281,24 @@ time. Availability objectives are for a 30-day month.
 - **REPO-1** A public GitHub repository.
 - **REPO-2** Every commit is signed and authored by Andrei Badescu, the only contributor. There are no other
   authors or co-authors, no bot commits, and no AI attribution in commits or pull requests.
-- **REPO-3** Everything that runs is defined here. Steps with no API are documented, with the reason.
+- **REPO-3** Everything that runs, and every setting that has an API, is defined here as code. That includes
+  account-level settings, budgets, identities and GitHub repository settings. The only manual steps are those
+  with no API at all, and each is listed in the design with a source showing there is none.
 - **REPO-4** Tool and dependency versions are pinned, to releases at least 7 days old, except fixes for
   critical vulnerabilities.
 - **REPO-5** No secret is ever committed, and the full history is scanned.
 - **REPO-6** The results of each game day are kept here as evidence for the write-ups: the objectives, the
   measured RPO and RTO, the cost and the postmortem.
 - **REPO-7** Development work happens only in containers. Package installs, builds, tests and running apps
-  never run on the Mac itself, and containers never get credentials, SSH keys or the signing key.
+  never run on the Mac itself, and containers never get credentials, SSH keys or the signing key. The one
+  exception is the deploy container, started for one run at a time (a session, building or destroying the lab,
+  or a cost read):
+  - it gets short-lived credentials for the clouds, and for GitHub's repository settings, held only inside that
+    container and deleted with it;
+  - it mounts the Terraform state of the stacks the run applies.
+- **REPO-8** One command builds the whole lab from empty accounts, and one command destroys all of it, back to
+  empty accounts. Forms for one cloud or one site may exist on top. The idle deletion (COST-5) uses the same
+  destroy path.
 
 ## 14. Constraints
 

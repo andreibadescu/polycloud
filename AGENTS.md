@@ -30,7 +30,11 @@ Every change must fit the requirements. A change that doesn't fit updates them f
   decision request (the options, their trade-offs and a recommendation), and the orchestrator asks the owner.
 - **Containers:** package installs, builds, tests and running apps happen only in containers, never on the Mac
   itself (skill `dev-containers`). Containers get only the code they work on: no credentials, SSH keys or signing
-  key.
+  key. The one exception is the deploy container, one per run (a session, building or destroying the lab, or a
+  cost read):
+  - it gets short-lived credentials (cloud, and GitHub for repository settings), held only inside it and deleted
+    with it;
+  - it mounts the Terraform state of the stacks the run applies.
 - **Terraform state:**
   - It lives on the Mac, outside the repository and every worktree. It is never committed or pushed
     (skill `terraform`).
@@ -40,6 +44,10 @@ Every change must fit the requirements. A change that doesn't fit updates them f
   - There is no AI or bot attribution anywhere, in commits or in pull requests. That means no "Generated with"
     and no "Co-Authored-By".
   - Pass the identity per command (`git -c user.name=... -c user.email=...`). Never change git configuration.
+  - Pass the secret-scan hooks per command too, on every `git commit` and `git push`:
+    `-c core.hooksPath=tools/secret-scan/hooks`. They scan the staged changes and the unpushed commits in a
+    container, and stop the command on a finding (REPO-5). Never use `--no-verify`. This applies once the
+    `secret-scanning` package has added that directory.
 - **Signed commits:** sign every commit with Andrei's SSH key, per command:
   `-c gpg.format=ssh -c user.signingkey="$HOME/.ssh/id_ed25519.pub" -c commit.gpgsign=true`.
 - **Public repository:** never commit, print or log a secret value. Treat agents' tool output as public.
@@ -63,4 +71,4 @@ Every change must fit the requirements. A change that doesn't fit updates them f
 | Procedures and domain knowledge | `.devin/skills/` |
 | Work tracker, briefs, handbacks, reviews and QA reports (local, gitignored) | `.work/` |
 | Worktrees, one per work package | `../polycloud.worktrees/<id>` |
-| Terraform state (local, outside the repository) | `~/.polycloud/terraform/<stack>/` |
+| Terraform state (local, outside the repository, mounted only into the deploy container) | `~/.polycloud/terraform/<site>-<stack>/` |
