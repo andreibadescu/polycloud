@@ -17,11 +17,18 @@ the worst, but PyPI, crates.io, Maven and NuGet have had them too.
    - no npm, pnpm, yarn, npx, pip, uv, cargo, go build/run/get, mvn, gradle or dotnet;
    - no builds of project code.
 
-   The host runs only git, the container CLIs, and the cluster tools named in skill `bare-metal`.
+   The host runs only git and signing, `make`, the Apple `container` CLI, colima with the Docker CLI, kind and
+   talosctl (design 2.1). It never runs Terraform or a cloud CLI, and `make` targets call only those tools.
 2. **A container gets only its worktree,** plus named cache volumes.
    - Never mount: the home directory, `~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.azure`, `~/.config/gcloud`, `~/.kube`,
      `~/.docker`, the Docker socket, or any credentials file.
    - No credentials in environment variables either.
+   - **The one exception is the deploy container,** one per run (0010, REPO-7). It gets short-lived cloud and
+     GitHub credentials, held only inside it and deleted with it. Its mounts, and nothing else (design 3.10):
+     - the run's worktree, **read-only**;
+     - `evidence/runs/<run-id>/`, writable, and for a `close` run also the closed session's directory;
+     - the state directories of the instances its run applies, writable (skill `terraform`);
+     - in-memory tmpfs mounts at `/run/plans` and `/run/tf`.
 3. **Commits and signing happen on the host**, with git, after the container has finished.
 4. **Images:** official or well-known base images, pinned by digest. Rebuild them rather than patching them by hand.
 5. **Dependencies:**
@@ -41,7 +48,23 @@ the worst, but PyPI, crates.io, Maven and NuGet have had them too.
 - **Docker 29.5.2 on colima:** for local Kubernetes clusters (kind, Talos in Docker; skill `bare-metal`). Not for
   dev containers.
 
-## Not decided yet
+## Images
 
-The dev images and their Containerfiles are designed in their first work package (owner: `bare-metal-engineer`;
-consult: `security-engineer`). Add them here once they're decided.
+Decided in 0006 (design 2.10, 3.10):
+
+- **`infra`:** Terraform, tflint, the AWS (2.32.0 or later), Azure, Google Cloud and GitHub CLIs, kubectl, helm and
+  talosctl. It is also the deploy container's image.
+- **`go`:** the Go toolchain for the project tools (0007).
+- Later increments add one image per toolchain, in the first package that needs it.
+- **Names:** `ghcr.io/<owner>/polycloud-<image>`. Consumers pin the multi-arch index digest in
+  `containers/images.lock`.
+- **Pins:** bases by digest and OS packages by exact version, in the Containerfiles; every downloaded tool in
+  `containers/pins.yaml`, by version, release date and per-architecture checksum. `pin-check` proves them.
+- **Fixtures that break a convention on purpose** live under `testdata/`. `pin-check` and `tools-build` skip it;
+  secret scanning doesn't (design 3.1).
+- **Visibility:** GHCR packages that a workflow publishes with `GITHUB_TOKEN` inherit the public repository's
+  visibility (design S53).
+
+## Gotchas
+
+- The Apple `container` service may need `container system start` before first use (seen 2026-12-09).

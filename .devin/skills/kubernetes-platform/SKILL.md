@@ -21,10 +21,12 @@ description: "Kubernetes platform knowledge for Polycloud: scope, boundaries, de
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decisions 0002, 0003 and 0004 in `docs/decisions/`.
 - Cluster API manages clusters wherever a provider supports it; the cluster running it can be rebuilt or moved (PLAT-2).
 - Serving traffic never depends on the management plane (AV-6).
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- Nothing billable without an approved spend request. Every cloud resource carries an `expires` tag: `utc-YYYYMMDD-HHMM` for session resources, `idle` for persistent ones (COST-5, 0003).
+- `make create-all` builds the whole lab and `make destroy-all` destroys it; every stack joins them through its `stack.yaml`. After 7 days without a session, the idle wipe deletes everything the lab created in the clouds (0005, 0012).
 
 ## Checked facts
 

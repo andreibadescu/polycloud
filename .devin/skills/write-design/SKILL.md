@@ -18,7 +18,8 @@ Write `docs/architecture/<area>.md` in your worktree, new or updated, with these
    - what persists between sessions;
    - estimates labelled as estimates.
 5. **Risks:** including accepted risks with their blast radius (AV-5).
-6. **Work packages:** a YAML list with the fields shown in docs/team.md.
+6. **Work packages:** a YAML list with the fields shown in docs/team.md. It must parse as YAML, because the
+   orchestrator copies it into the tracker by parsing it. Quote values that contain `: `.
 7. **Pending decisions:** if there are any.
 
 Record each decision with lasting impact in `docs/decisions/NNNN-<slug>.md`, with these sections: context,

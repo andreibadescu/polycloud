@@ -1,7 +1,8 @@
 # 0006. Dev container images and pin checking
 
-- **Status:** accepted (revised in fix round 1, in fix round 2 for the GHCR visibility step of O-3, and in fix
-  round 6, which made that step conditional, 2026-12-09)
+- **Status:** accepted (revised in fix round 1, in fix round 2 for the GHCR visibility step of O-3, in fix round 6,
+  which made that step conditional, and in fix round 13, which put the unpinned-image fixture under
+  `containers/testdata/`, where `pin-check` skips it (design 3.1), 2026-12-09)
 - **Date:** December 2026
 - **Design:** [foundations](../architecture/foundations.md), sections 2.10 and 3.10
 

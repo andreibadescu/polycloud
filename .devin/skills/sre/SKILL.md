@@ -20,10 +20,12 @@ description: "SRE knowledge for Polycloud: scope, boundaries, decisions so far a
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decisions 0008, 0009, 0010, 0012 and 0013 in `docs/decisions/`.
 - Availability tiers and how they are measured: docs/requirements.md section 2.
 - You are consulted on every plan that creates something that runs.
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- Nothing billable without an approved spend request. Every cloud resource carries an `expires` tag: `utc-YYYYMMDD-HHMM` for session resources, `idle` for persistent ones (COST-5, 0003).
+- `make create-all` builds the whole lab and `make destroy-all` destroys it; every stack joins them through its `stack.yaml`. After 7 days without a session, the idle wipe deletes everything the lab created in the clouds (0005, 0012).
 
 ## Checked facts
 

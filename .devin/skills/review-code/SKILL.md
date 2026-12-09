@@ -8,6 +8,7 @@ description: "Procedure for the code reviewer. Reviews a work package's diff aga
 ## Inputs
 
 - `.work/<id>/diff.patch`, the plan `docs/plans/<id>.md` and the brief.
+- From the second round, the earlier reviews of this diff and any `.work/<id>/owner-decisions-<n>.md`.
 - Read the files in the worktree when the diff alone isn't enough.
 
 ## Check
@@ -26,15 +27,18 @@ description: "Procedure for the code reviewer. Reviews a work package's diff aga
    - nothing outside the brief's paths;
    - no state files, lockfile drift or generated noise;
    - versions pinned.
+7. **Earlier rounds:** every finding of the earlier reviews of this diff stays resolved, and the code follows any
+   `owner-decisions-<n>.md`.
 
 ## Output
 
 Write `.work/<id>/review-code-<round>.md`:
 
-- **Verdict:** `approve` or `changes required`.
+- **Verdict:** `approve` only when there are no findings, minor ones included. Any finding means
+  `changes required`.
 - **Findings,** numbered. Each has:
   - a severity: **blocker**, **major** or **minor**;
   - the file and line;
   - what's wrong and what would fix it.
 
-Don't edit code. Minor findings alone don't block approval.
+Report real problems only, not preferences or style. Don't edit code.

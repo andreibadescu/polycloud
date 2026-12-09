@@ -21,9 +21,11 @@ description: "Bare metal knowledge for Polycloud: scope, boundaries, decisions s
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decisions 0001, 0002, 0004, 0006, 0010 and 0012 in `docs/decisions/`.
 - The lab never disturbs the personal services on the homelab: no chaos, attacks or load tests touch the personal cluster (CON-3).
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- The Mac host runs only git and signing, `make`, the Apple `container` CLI, colima with the Docker CLI, kind and talosctl, and `make` targets call only these (design 2.1). Terraform is installed on the Mac but never run there: it runs only in containers (design 2.1, 0010).
+- Nothing billable without an approved spend request. The idle wipe doesn't reach the homelab or the Mac; session end destroys their lab clusters. Their stacks join `make create-all` and `make destroy-all` through their `stack.yaml` (0005, 0012, design 2.3).
 
 ## Checked facts
 

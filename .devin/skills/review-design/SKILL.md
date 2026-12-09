@@ -19,21 +19,26 @@ description: "Procedure for the architecture reviewer. Checks an architecture de
 6. **Security:** identity, secrets, exposure, tenant isolation, isolation from the personal homelab (SEC-9,
    CON-3).
 7. **Work packages:**
+   - the list parses as YAML (values that contain `: ` are quoted), because the orchestrator copies it into the
+     tracker by parsing it;
    - one owner each, sized for one coder;
    - dependencies right, parallel paths not overlapping;
    - the right consults;
    - done-when criteria provable.
 8. **Scope:** no implementation detail. Decisions are recorded, or requested when unclear.
+9. **Earlier rounds:** every finding of the earlier reviews of this design stays resolved, and the design follows
+   any `.work/<id>/owner-decisions-<n>.md`, which are inputs like the brief.
 
 ## Output
 
 Write `.work/<id>/review-design-<round>.md`:
 
-- **Verdict:** `approve` or `changes required`.
+- **Verdict:** `approve` only when there are no findings, minor ones included. Any finding means
+  `changes required`.
 - **Findings,** numbered. Each has:
   - a severity: **blocker**, **major** or **minor**;
   - where it is, and the requirement ID;
   - what's wrong and what would fix it.
 
-Don't rewrite the design. Propose another approach only when a blocker needs one. Minor findings alone don't block
-approval.
+Report real problems only, not preferences or style. Don't rewrite the design. Propose another approach only when
+a blocker needs one.

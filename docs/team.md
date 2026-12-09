@@ -92,7 +92,15 @@ The architect writes each work package with these fields, and the orchestrator r
 3. **Handbacks are short**, about 200 words. The orchestrator reads handbacks, never code.
 4. **Reviewers never see the author's reasoning.** They get only the output and its inputs, and they run on a
    different model family than the authors.
-5. **At most two review rounds.** After that, the orchestrator decides or asks the owner.
+5. **Reviews repeat, with no round limit, until one finds nothing.** Only then does the work move on or merge.
+   - A review approves only when it has no findings, minor ones included. Reviewers report real problems, not
+     preferences or style.
+   - After each fix, a fresh reviewer checks the output again. It also gets the earlier reviews of that output, to
+     check that their findings stay resolved.
+   - The orchestrator asks the owner when the rounds stop converging: the same finding comes back after being fixed
+     twice, or the author and the reviewer disagree on whether something is a problem.
+   - The orchestrator's decisions during fix rounds, and the owner's answers, go in
+     `.work/<id>/owner-decisions-<n>.md`. The author and later reviewers read them as inputs.
 6. **A work package fits one coder in one fresh context**, for example one module or one component. It lists the
    paths it may change, and each package has its own worktree.
 7. **Fresh agents per stage.** The only reuse is within one package: the same engineer or coder is resumed to fix

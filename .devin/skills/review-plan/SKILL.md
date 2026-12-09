@@ -23,15 +23,18 @@ identity, secrets and exposure, and nothing else.
    justified.
 7. **Containers and state:** builds and tests run in containers (REPO-7). Terraform state is handled per skill
    `terraform`.
+8. **Earlier rounds:** every finding of the earlier reviews of this plan stays resolved, and the plan follows any
+   `.work/<id>/owner-decisions-<n>.md`, which are inputs like the brief.
 
 ## Output
 
 Write `.work/<id>/review-plan-<your role>-<round>.md`:
 
-- **Verdict:** `approve` or `changes required`.
+- **Verdict:** `approve` only when there are no findings, minor ones included. Any finding means
+  `changes required`.
 - **Findings,** numbered. Each has:
   - a severity: **blocker**, **major** or **minor**;
   - the section of the plan it concerns;
   - what's wrong and what would fix it.
 
-Don't rewrite the plan. Minor findings alone don't block approval.
+Report real problems only, not preferences or style. Don't rewrite the plan.

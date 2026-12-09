@@ -19,9 +19,11 @@ description: "Service mesh and cluster networking knowledge for Polycloud: scope
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decision 0004 in `docs/decisions/`.
 - Cilium and Istio are required by the owner.
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- Nothing billable without an approved spend request. Every cloud resource carries an `expires` tag: `utc-YYYYMMDD-HHMM` for session resources, `idle` for persistent ones (COST-5, 0003).
+- `make create-all` builds the whole lab and `make destroy-all` destroys it; every stack joins them through its `stack.yaml`. After 7 days without a session, the idle wipe deletes everything the lab created in the clouds (0005, 0012).
 
 ## Checked facts
 

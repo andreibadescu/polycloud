@@ -22,9 +22,11 @@ description: "Developer platform knowledge for Polycloud: scope, boundaries, dec
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decisions 0001 to 0003, 0005 to 0008 and 0010 to 0013 in `docs/decisions/`.
 - Kyverno is required by the owner; each business unit is a separate tenant (APP-1).
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- Nothing billable without an approved spend request. Every cloud resource carries an `expires` tag: `utc-YYYYMMDD-HHMM` for session resources, `idle` for persistent ones (COST-5, 0003).
+- `make create-all` builds the whole lab and `make destroy-all` destroys it; every stack joins them through its `stack.yaml`. After 7 days without a session, the idle wipe deletes everything the lab created in the clouds (0005, 0012).
 
 ## Checked facts
 
@@ -32,4 +34,4 @@ None yet.
 
 ## Gotchas
 
-None yet. Add them from reviewed "proposed skill updates" in handbacks.
+- GitHub Actions artefact uploads don't keep file permissions, so tar executables before uploading them (actions/upload-artifact README). The cleanup workflow passes its binaries as one tar archive, checked by SHA-256 (design 3.8).

@@ -23,9 +23,11 @@ description: "Azure knowledge for Polycloud: scope, boundaries, decisions so far
 
 ## Decisions so far
 
+- Foundations: `docs/architecture/foundations.md`, with decisions 0002 to 0005 and 0008 to 0013 in `docs/decisions/`.
 - At least two regions, three availability zones each (TOP-2).
 - Terraform for infrastructure as code (skill `terraform`); development work in containers (skill `dev-containers`).
-- Nothing billable without an approved spend request; every billable resource carries expiry tags (COST-5).
+- Nothing billable without an approved spend request. Every cloud resource carries an `expires` tag: `utc-YYYYMMDD-HHMM` for session resources, `idle` for persistent ones (COST-5, 0003).
+- `make create-all` builds the whole lab and `make destroy-all` destroys it; every stack joins them through its `stack.yaml`. After 7 days without a session, the idle wipe deletes everything the lab created in the clouds (0005, 0012).
 
 ## Checked facts
 
@@ -35,7 +37,8 @@ Checked in December 2026. Check again before relying on prices.
 - The system node pool can't run on spot; user node pools can.
 - The $200 credit lasts only 30 days from sign-up (CON-2); the 12-month free amounts include a B1ms PostgreSQL Flexible Server.
 - Cosmos DB's free tier (1,000 RU/s, 25 GB) lasts for the life of one account per subscription and must be chosen at creation.
+- Anomaly detection turns on when a Cost Analysis smart view is opened, and trains on 60 days of usage (Microsoft Learn). The design uses no Azure anomaly alerts: budgets and the spending limit guard Azure (design 2.7, 0008).
 
 ## Gotchas
 
-None yet. Add them from reviewed "proposed skill updates" in handbacks.
+- A custom role can't be deleted while it's assigned, and deleting one needs `roleDefinitions/delete`. So the idle wipe leaves the cleanup identity's role definition behind, unassigned (Azure RBAC docs; design S55, 0012).

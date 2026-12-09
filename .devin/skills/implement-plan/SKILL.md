@@ -14,6 +14,8 @@ description: "Procedure for the coder. Implements an approved plan in the packag
 3. Run the checks the plan names, such as formatters, linters, validators and unit tests. Run them in containers
    (skill `dev-containers`), never on the Mac itself. Terraform runs per skill `terraform`.
 4. Commit in the worktree, in small commits with clear titles: owner identity, signed, no AI trailers (AGENTS.md).
+   Once `tools/secret-scan/hooks` exists (after the `secret-scanning` package merges), every `git commit` also
+   passes `-c core.hooksPath=tools/secret-scan/hooks`, as AGENTS.md says. Until then, commits don't.
 
 ## Rules
 
