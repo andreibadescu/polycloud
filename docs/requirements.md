@@ -1,6 +1,6 @@
 # Requirements
 
-What Seven Nines must do, survive and cost. Why it exists is in [objective.md](objective.md).
+What Nine Lives must do, survive and cost. Why it exists is in [objective.md](objective.md).
 
 These are requirements, not a design. Tools are named only where the owner chose them. The candidates at the
 end are options, not decisions. Each requirement has an ID, so tests, game days and write-ups can point to it.
@@ -43,30 +43,35 @@ end are options, not decisions. Each requirement has an ID, so tests, game days 
 
 ## 2. Availability
 
-Every journey belongs to a tier. The tier sets the objectives for availability and data loss.
+Every journey belongs to a tier. The tier sets its objectives for availability, data loss and recovery
+time. Availability objectives are for a 30-day month.
 
 | Tier | Examples | Availability | RPO (data loss) | RTO (recovery time) |
 |---|---|---|---|---|
-| 0 Critical | Checkout, payment, card authorisation, money transfer, login, start playback, publish a post | **99.99999%** | 0 | 0: no failover a customer can see |
-| 1 Important | Browse the catalogue, feeds, search, account history | 99.999% | ≤ 5 s | ≤ 1 min |
-| 2 Supporting | Recommendations, reviews, notifications, analytics | 99.9%, degrading gracefully | ≤ 1 h | ≤ 15 min |
+| 0 Critical | Checkout, payment, card authorisation, money transfer, login, start playback, publish a post | **99.99%** | 0 | ≤ 1 min |
+| 1 Important | Browse the catalogue, feeds, search, account history | 99.95% | ≤ 5 s | ≤ 5 min |
+| 2 Supporting | Recommendations, reviews, notifications, analytics | 99.9%, degrading gracefully | ≤ 1 h | ≤ 30 min |
 | 3 Rebuildable | Caches, search indexes, derived views | Not measured on its own | Rebuilt from the source | ≤ 1 h |
 
 - **AV-1** Availability is the share of valid requests that succeed.
   - It is measured at the client, by load generators outside whatever is being failed.
   - A request fails on a server error, a timeout, a dropped connection or throttling.
   - Requests rejected because their input was invalid are excluded.
-- **AV-2** Availability is measured per session or game day, not per year, because the system is off
-  between sessions.
-- **AV-3** A number is claimed only when the evidence supports it.
-  - With no failures in *n* requests, the failure rate is below 3/*n* with 95% confidence. So 99.99999% needs
-    at least **30 million requests with no failures**, all on the same version and scenario.
-  - Otherwise, the observed ratio and its bound are reported.
+- **AV-2** The system is off between sessions, so availability can't be measured over a real month.
+  - Instead, each session reports its failed requests as a share of a month's error budget, assuming the
+    session's traffic rate ran all month.
+  - For example, Tier 0's 99.99% lets 0.01% of a month's requests fail.
+- **AV-3** Every reported ratio comes with its 95% confidence bound. An objective counts as met only if the
+  bound meets it. For example, with no failures in *n* requests the failure rate is below 3/*n*, so showing
+  99.99% with no failures needs at least 30,000 requests.
 - **AV-4** Every journey also has a latency objective, a high percentile and a threshold, set when the journey
   is defined.
 - **AV-5** No single point of failure.
-  - Losing any one zone, region, cloud, site or shared service does not breach a Tier 0 objective. Shared
-    services include DNS and the front door, the management plane, CI, identity, secrets and monitoring.
+  - Losing any one zone, region, cloud, site or shared service is handled automatically, within the tier's
+    RTO.
+  - Each such loss uses at most a quarter of the tier's monthly error budget.
+  - Shared services include DNS and the front door, the management plane, CI, identity, secrets and
+    monitoring.
   - Anything that cannot be duplicated within budget is listed as an accepted risk, with its blast radius.
 - **AV-6** Static stability: serving traffic never depends on the management plane (GitOps, cluster
   management, CI) being up.

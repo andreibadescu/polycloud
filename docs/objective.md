@@ -1,12 +1,13 @@
 # Objective
 
-Seven Nines is a public lab. It runs a fictional company's products on Azure, AWS, Google Cloud and bare metal
+Nine Lives is a public lab. It runs a fictional company's products on Azure, AWS, Google Cloud and bare metal
 at the same time, then breaks them on purpose: zones, regions, whole clouds, the bare-metal site, the tools
 that run everything, and attackers.
 
 The objective is to show, with measurements anyone can check, that:
 
-- the customer-facing services keep a **99.99999%** success rate while that happens;
+- the customer-facing services recover automatically and stay within their availability objectives while
+  that happens;
 - no data that matters is lost;
 - the whole thing costs **no more than $100 a month**, because it only exists while it is being tested.
 
@@ -36,8 +37,9 @@ The objective is to show, with measurements anyone can check, that:
 
 ## What success looks like
 
-- A game day in which a whole cloud is switched off under load while the critical journeys keep at least
-  99.99999% of requests succeeding, with the statistical evidence to back the number.
+- A game day in which a whole cloud is switched off under load. The critical journeys recover
+  automatically within a minute, lose no data and stay within their error budget, with the statistical
+  evidence to back the numbers.
 - After every failure the money adds up: no lost or duplicated payments, the ledger balances, no lost orders.
 - Every session's recovery from backup is timed, and the time comes down.
 - Every month stays within budget, and each session's cost is reported next to its results.
