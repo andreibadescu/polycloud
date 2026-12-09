@@ -1,6 +1,6 @@
 # Objective
 
-Nine Lives is a public lab. It runs a fictional company's products on Azure, AWS, Google Cloud and bare metal
+Polycloud is a public lab. It runs a fictional company's products on Azure, AWS, Google Cloud and bare metal
 at the same time, then breaks them on purpose: zones, regions, whole clouds, the bare-metal site, the tools
 that run everything, and attackers.
 

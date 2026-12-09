@@ -1,11 +1,11 @@
-# Nine Lives
+# Polycloud
 
 A fictional company's products run on Azure, AWS, Google Cloud and bare metal at once, and are broken on
 purpose to see what survives: zones, regions, whole clouds, the tools that run them, and attackers. It
 costs at most $100 a month, because everything is measured, written up and then destroyed until the next
 session.
 
-The name: a cat has nine lives, and this system should survive losing any one of its sites.
+The name: one system spread across many clouds and bare metal, so that it survives losing any one of them.
 
 Status: defining the requirements. Nothing is built yet.
 

@@ -1,6 +1,6 @@
 # Requirements
 
-What Nine Lives must do, survive and cost. Why it exists is in [objective.md](objective.md).
+What Polycloud must do, survive and cost. Why it exists is in [objective.md](objective.md).
 
 These are requirements, not a design. Tools are named only where the owner chose them. The candidates at the
 end are options, not decisions. Each requirement has an ID, so tests, game days and write-ups can point to it.
