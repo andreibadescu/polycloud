@@ -167,8 +167,8 @@ time. Availability objectives are for a 30-day month.
   API can itself be rebuilt or moved.
 - **PLAT-3** GitOps with Argo CD. Git holds the desired state of every cluster, and drift is detected and
   corrected.
-- **PLAT-4** Infrastructure as code for every cloud resource, and configuration as code for every virtual
-  machine.
+- **PLAT-4** Infrastructure as code with Terraform for every cloud resource, and configuration as code for
+  every virtual machine.
 - **PLAT-5** Platform engineering through golden paths. A business unit gets what it needs (a new service,
   database, topic, queue or bucket) by declaring it, without touching infrastructure code.
 - **PLAT-6** Multi-tenancy with hard isolation between business units: namespaces, quotas, network, identity
@@ -270,6 +270,8 @@ time. Availability objectives are for a 30-day month.
 - **REPO-5** No secret is ever committed, and the full history is scanned.
 - **REPO-6** The results of each game day are kept here as evidence for the write-ups: the objectives, the
   measured RPO and RTO, the cost and the postmortem.
+- **REPO-7** Development work happens only in containers. Package installs, builds, tests and running apps
+  never run on the Mac itself, and containers never get credentials, SSH keys or the signing key.
 
 ## 14. Constraints
 
@@ -286,6 +288,8 @@ time. Availability objectives are for a 30-day month.
   chaos, attacks or load tests touch the personal cluster.
 - **CON-4** Work happens in sessions, so the time to build and destroy everything is part of the cost, and
   it is measured.
+- **CON-5** Terraform state stays on the Mac, outside the repository and unencrypted. It is never committed
+  or pushed. If it is lost, the expiry tags and the cleanup job (COST-5) still find what it tracked.
 
 ## Technology coverage
 
@@ -296,14 +300,14 @@ Named by the owner, and therefore required:
 - **Observability:** OpenTelemetry, Prometheus, Grafana.
 - **Data:** PostgreSQL, including Azure Database for PostgreSQL Flexible Server; a NoSQL database; Redis;
   Kafka; RabbitMQ.
-- **Practices:** infrastructure as code, configuration as code, GitOps.
+- **Practices:** infrastructure as code with Terraform, configuration as code, GitOps.
 - **Languages:** Java, .NET, Go, Python, JavaScript, C++, Rust.
 
 Candidates are added when they earn a place (principle 5). They are options, not decisions:
 
 | Area | Candidates |
 |---|---|
-| Infrastructure and configuration | OpenTofu, Terragrunt, Crossplane, Ansible |
+| Infrastructure and configuration | Terragrunt, Crossplane, Ansible |
 | Data | CloudNativePG, Patroni, YugabyteDB, Cassandra (K8ssandra), MongoDB, Valkey, Strimzi, Aurora, Cloud SQL, Cosmos DB, DynamoDB, Firestore, Event Hubs, Service Bus, SQS and SNS, Pub/Sub, Velero, Cloudflare R2 |
 | Delivery and platform | Argo Rollouts, OpenFeature, KEDA, Karpenter, vcluster, Capsule, Backstage |
 | Networking | Cloudflare, k8gb, ExternalDNS, Hubble, Cilium Cluster Mesh, WireGuard or Tailscale, cert-manager |
