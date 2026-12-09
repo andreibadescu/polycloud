@@ -1,0 +1,40 @@
+---
+name: review-code
+description: "Procedure for the code reviewer. Reviews a work package's diff against its approved plan and returns a verdict with numbered findings."
+---
+
+# Review code
+
+## Inputs
+
+- `.work/<id>/diff.patch`, the plan `docs/plans/<id>.md` and the brief.
+- Read the files in the worktree when the diff alone isn't enough.
+
+## Check
+
+1. **Matches the plan:** names, versions, values and files. Any deviation is explained.
+2. **Correct:** logic, edge cases, failure handling and resource lifecycle (create, update, destroy).
+3. **Secure:**
+   - no secrets;
+   - least privilege;
+   - inputs validated where they cross a trust boundary;
+   - nothing exposed that the plan didn't intend.
+4. **Conventions and simplicity:** it looks like the rest of the repository, with no speculative abstractions and
+   no dead code.
+5. **Checks present:** the tests and validation the plan names exist.
+6. **Hygiene:**
+   - nothing outside the brief's paths;
+   - no state files, lockfile drift or generated noise;
+   - versions pinned.
+
+## Output
+
+Write `.work/<id>/review-code-<round>.md`:
+
+- **Verdict:** `approve` or `changes required`.
+- **Findings,** numbered. Each has:
+  - a severity: **blocker**, **major** or **minor**;
+  - the file and line;
+  - what's wrong and what would fix it.
+
+Don't edit code. Minor findings alone don't block approval.

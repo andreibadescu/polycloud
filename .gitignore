@@ -1,0 +1,6 @@
+.work/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+crash.log
