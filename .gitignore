@@ -1,6 +1,29 @@
+# Local tracker
 .work/
+# Terraform state (CON-5), including .backup, .lock.info and .wiped-<run-id> copies
 *.tfstate
 *.tfstate.*
+# Terraform working data and CLI configuration
 .terraform/
-*.tfplan
+.terraformrc
+terraform.rc
 crash.log
+crash.*.log
+# Plans and plan JSON, which hold secrets in plain text
+*.tfplan
+*.tfplan.json
+# Build output and Go test binaries
+/build/
+*.test
+# CLI homes, if a container ever writes its home into the worktree. Anchored, so testdata/ fixtures stay committable
+/.aws/
+/.azure/
+/.config/
+/.kube/
+/.ssh/
+/.gnupg/
+/.docker/
+/.terraform.d/
+/.talos/
+# macOS
+.DS_Store

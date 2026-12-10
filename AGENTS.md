@@ -60,15 +60,32 @@ Every change must fit the requirements. A change that doesn't fit updates them f
 
 ## Where things are
 
-| What | Where |
+The table names the repository's top-level entries, and
+[section 3.1 of the foundations design](docs/architecture/foundations.md#31-repository-layout) gives what belongs in
+each, who owns it, and the rules. A directory exists once its first file does, so some aren't there yet.
+
+| Entry | What |
 |---|---|
-| Objective and requirements | `docs/` |
-| Team, pipeline and routing | `docs/team.md` |
-| Architecture designs, written by the architect | `docs/architecture/` |
-| Design decisions | `docs/decisions/` |
-| Implementation plans, one per work package | `docs/plans/` |
-| Agent roles | `.devin/agents/` |
-| Procedures and domain knowledge | `.devin/skills/` |
-| Work tracker, briefs, handbacks, reviews and QA reports (local, gitignored) | `.work/` |
-| Worktrees, one per work package | `../polycloud.worktrees/<id>` |
-| Terraform state (local, outside the repository, mounted only into the deploy container) | `~/.polycloud/terraform/<site>-<stack>/` |
+| `README.md`, `AGENTS.md`, `LICENSE` | Entry documents |
+| `.editorconfig`, `.gitignore`, `.yamllint.yaml` | Editor settings, ignored paths, YAML lint configuration |
+| `Makefile`, `make/` | Entry points. `make help` lists every documented target, and the `Makefile` header explains how to document one |
+| `.github/` | CI workflows and the actionlint configuration |
+| `.devin/` | Agent roles (`agents/`), and procedures and domain knowledge (`skills/`) |
+| `docs/` | Objective, requirements, team, pipeline and routing (`team.md`); `architecture/`, `decisions/`, `plans/` (one per work package) and `runbooks/` |
+| `contracts/` | Machine-readable contracts between teams |
+| `containers/` | Dev container images and their pins |
+| `infra/` | Terraform modules and stacks |
+| `clusters/` | Cluster definitions not held in Terraform |
+| `gitops/` | Argo CD's desired state |
+| `workloads/` | Services, by tenant |
+| `experiments/` | Chaos, attack and load experiments |
+| `evidence/` | Run records, reports and game-day results |
+| `tools/` | Project tools, one Go module each |
+
+Local only, never committed:
+
+| Entry | What |
+|---|---|
+| `.work/` | Work tracker, briefs, handbacks, reviews and QA reports (in the main checkout, gitignored) |
+| `../polycloud.worktrees/<id>` | Worktrees, one per work package |
+| `~/.polycloud/terraform/<site>-<stack>/` | Terraform state (local, outside the repository, mounted only into the deploy container) |

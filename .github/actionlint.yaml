@@ -1,0 +1,5 @@
+# Every runner is GitHub-hosted, so no self-hosted labels: actionlint flags any label it doesn't know.
+# No config-variables on purpose: with the key absent, actionlint doesn't check vars.* names, so a package that
+# adds a repository variable never has to edit this file.
+self-hosted-runner:
+  labels: []

@@ -1,0 +1,18 @@
+# make lint runs yamllint with --strict, so warnings fail too.
+extends: default
+
+# Not ignore-from-file: .gitignore, because yamllint rejects it next to ignore, and testdata/ stays committed.
+ignore: |
+  .work/
+  .terraform/
+  /build/
+  testdata/
+
+rules:
+  document-start: disable
+  line-length:
+    max: 120
+  indentation:
+    indent-sequences: consistent
+  truthy:
+    check-keys: false
