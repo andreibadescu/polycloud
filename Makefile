@@ -11,10 +11,12 @@
 # 5. follows the host-tool rule, the lexical rules and the built-in rule limits below.
 #
 # Host tools: targets call only git and signing, make, the Apple container CLI, colima with the Docker CLI, kind and
-# talosctl (design 2.1). A recipe line only calls $(info), runs $(CONTAINER_CLI) run ..., or is @: (a shell
-# built-in). No recipe puts a file name, or any other string taken from the repository, on the host command line:
-# recipes pass fixed paths and let the container list the files. There is no shell function in either form, and no
-# recipe uses $(MAKE), ${MAKE} or the + prefix, so make -n stays a dry run that executes nothing.
+# talosctl (design 2.1). A recipe line only calls $(info), runs $(CONTAINER_CLI) with any subcommand (such as run,
+# build, exec, delete, volume or image), or is @: (a shell built-in). A subcommand that writes to the host outside the
+# named volumes (for example cp, build --output or image save --output) is reviewed like a mount, and writes only to a
+# path the package owns. No recipe puts a file name, or any other string taken from the repository, on the host
+# command line: recipes pass fixed paths and let the container list the files. There is no shell function in either
+# form, and no recipe uses $(MAKE), ${MAKE} or the + prefix, so make -n stays a dry run that executes nothing.
 #
 # Lexical rules: comments are whole lines whose first character is #, and # appears nowhere else. There is no
 # define, and no line ends with a backslash.

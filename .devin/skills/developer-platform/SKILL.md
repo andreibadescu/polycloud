@@ -53,3 +53,7 @@ Checked in December 2026.
   (GNU make manual, "How the MAKE Variable Works"; 3.81 `commands.c`). Hence the project's lexical rules: comments
   only as whole lines starting with `#` in column 1, `#` nowhere else, no `define`, and no line ending in `\`
   (`Makefile` header; repo-skeleton plan 3.2).
+- `$(CONTAINER_CLI)` is Apple's `container` CLI on the Mac and `docker` on GitHub's runners, and their subcommands
+  differ. For example, `delete` exists only in Apple's CLI, while Docker removes containers with `rm`, an alias Apple
+  also accepts. So a fragment that runs in CI uses only subcommands both support, or switches on the CLI
+  (`container --help` 1.7.1 and `docker --help` 29.10.0, checked 2026-12-10).

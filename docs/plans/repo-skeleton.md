@@ -152,8 +152,10 @@ It is built in this order:
   With these rules, every line that doesn't start with `#` is code, and V4 searches all of them for both delimiter
   forms, `$(...)` and `${...}`, which make treats alike [S19].
 - There is no `shell` function in either form, `$(shell ...)` or `${shell ...}`, anywhere.
-- A recipe line may only expand to nothing (lines that only call `$(info)`), run `$(CONTAINER_CLI) run ...`, or be
-  `@:`. `:` is a POSIX shell built-in, not a program.
+- A recipe line may only expand to nothing (lines that only call `$(info)`), run `$(CONTAINER_CLI)` with any
+  subcommand (such as `run`, `build`, `exec`, `delete`, `volume` or `image`), or be `@:`. `:` is a POSIX shell
+  built-in, not a program. A subcommand that writes to the host outside the named volumes (for example `cp`,
+  `build --output` or `image save --output`) is reviewed like a mount, and writes only to a path the package owns.
 - **No recipe puts a file name, or any other string taken from the repository, on the host command line.** Make hands
   a recipe with shell metacharacters to `/bin/sh -c`. A file named, for example, `.github/workflows/x;<command>;.yml`
   would then run on the Mac, and dev containers can write files into the worktree. Recipes pass only fixed paths and
@@ -502,8 +504,8 @@ Every line must start with `::` and the exit code must be 1. QA also checks that
     `+` prefix.
 - The Makefile has the six cancellations (`%:: %,v`, `%:: RCS/%,v`, `%:: RCS/%`, `%:: s.%`, `%:: SCCS/s.%` and
   `%.out: %`, each with no recipe) and the line `$(MAKEFILE_LIST): ;` right after the include.
-- Reading the Makefile, every recipe line is `$(info)` only, `$(CONTAINER_CLI) run ...` or `@:`, with nothing after
-  it, and no recipe uses a list built from repository files.
+- Reading the Makefile, every recipe line is `$(info)` only, `$(CONTAINER_CLI)` with a subcommand, or `@:`, with
+  nothing after it, and no recipe uses a list built from repository files.
 - `make -n lint` prints exactly two command lines:
   - each starts with `container run --rm --network none --user 65534:65534 --cpus 2 --memory 1G --volume
     <worktree>:/work:ro --workdir /work`, and its image reference contains `@sha256:`;
