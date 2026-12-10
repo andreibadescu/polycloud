@@ -37,6 +37,9 @@ Checked in December 2026. Check again before relying on prices.
 - The system node pool can't run on spot; user node pools can.
 - The $200 credit lasts only 30 days from sign-up (CON-2); the 12-month free amounts include a B1ms PostgreSQL Flexible Server.
 - Cosmos DB's free tier (1,000 RU/s, 25 GB) lasts for the life of one account per subscription and must be chosen at creation.
+- Microsoft publishes no Azure CLI package for Debian 13, and Debian 13's verifier rejects its apt repository key. The
+  `infra` image installs the bookworm `.deb` by URL, checked against the SHA-256 in Microsoft's `Packages` index
+  (Azure/azure-cli#32069, #32731; dev-images plan 3.3; 2026-12-10).
 - Anomaly detection turns on when a Cost Analysis smart view is opened, and trains on 60 days of usage (Microsoft Learn). The design uses no Azure anomaly alerts: budgets and the spending limit guard Azure (design 2.7, 0008).
 
 ## Gotchas

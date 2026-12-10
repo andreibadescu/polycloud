@@ -46,6 +46,12 @@ The owner decided on 2026-12-09:
     never printed, uploaded or committed (0005, design 2.9).
   - The worktree is mounted read-only, so set `TF_DATA_DIR` to a writable in-memory path (`/run/tf/<instance>`)
     and run `init -lockfile=readonly` against the committed lock file (design 3.10; developer.hashicorp.com).
+- **`init -backend=false` still uses a backend stored in `TF_DATA_DIR`:** it loads it and refreshes its state,
+  `-reconfigure` included. So a networked `init` never reuses a data directory an offline run could have written:
+  `make terraform-init` first empties each module's data directory, and stops if it's still there (dev-images plan
+  3.8; `init_run.go`, hashicorp/terraform#33726).
+- With `-lockfile=readonly`, a missing or incomplete lock fails `init` without naming the module, even with
+  `-chdir`, so a script that loops over modules prints the name (measured, Terraform 1.17.3, 2026-12-10).
 - **Free to run:** `fmt`, `validate` and `plan` are free.
 - **Approved spend only:** `apply` against a cloud runs only within an approved spend request. Every session ends
   with `destroy` and the leftover check.

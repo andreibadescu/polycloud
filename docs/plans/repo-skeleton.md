@@ -554,8 +554,8 @@ Every line must start with `::` and the exit code must be 1. QA also checks that
      - `id -u` prints `65534`;
      - `touch /work/qa-write-probe` fails with "Read-only file system", and on the host `test ! -e qa-write-probe`
        passes;
-     - `wget -T 5 -q -O /dev/null http://1.1.1.1/` fails, and so does the same command for `http://192.168.1.1/`, the
-       homelab LAN;
+     - `wget -T 5 -q -O /dev/null http://1.1.1.1/` fails, and so does the same command for the home router's address,
+       the homelab LAN;
      - `env` shows only the variables of the image's own configuration (from `container image inspect`), plus any of
        `HOME`, `HOSTNAME`, `PWD`, `SHLVL` and `TERM` that the runtime or shell sets. There is no variable starting
        with `AWS_`, `ARM_`, `AZURE_`, `GOOGLE_`, `CLOUDSDK_`, `GH_`, `GITHUB_`, `SSH_` or `TF_`;

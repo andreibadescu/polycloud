@@ -4,7 +4,7 @@
 - **Design:** [foundations](../architecture/foundations.md), sections 2.1, 2.10, 2.12 item 7, 3.1, 3.6, 3.10, 3.11 and 6;
   decisions 0005, 0006, 0007 and 0010; `.work/dev-images/owner-decisions-1.md` and `owner-decisions-2.md`
   (both 2026-12-10).
-- **Revised** in fix rounds 1 to 32 (rounds 25 and 27 from the coder's measured V0 results), with 4b (2026-12-10), for the plan reviewer's, the security engineer's and the
+- **Revised** in fix rounds 1 to 33 (rounds 25 and 27 from the coder's measured V0 results), with 4b (2026-12-10), for the plan reviewer's, the security engineer's and the
   SRE's findings and owner-decisions-2 items 1 to 13, with item 6's addendum on the orchestrator's `gh` scopes.
 - **Facts checked** at the sources at the end, on 2026-12-10. The 7-day cutoff for every pin in this plan is
   **2026-12-03**: nothing released after that date is pinned.

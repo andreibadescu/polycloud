@@ -33,7 +33,8 @@ Checked in December 2026. Check again before relying on prices.
 
 - Homelab: Dell Latitude 5550, Intel Core i7 U-series, 32 GB RAM, 500 GB SSD, one Talos node running personal services in about 8 GB, with KubeVirt installed.
 - MacBook Pro: M4 Pro, 24 GB RAM, 500 GB SSD, arm64; images are built for arm64 and amd64.
-- On the Mac (checked 2026-12-09): Apple container CLI 1.7.1, Docker 29.5.2 on colima, kind, talosctl and terraform are installed.
+- On the Mac (checked 2026-12-09): Apple container CLI 1.7.1, Docker on colima (CLI 29.10.0, checked 2026-12-10), kind,
+  talosctl and terraform are installed.
 
 ## Gotchas
 

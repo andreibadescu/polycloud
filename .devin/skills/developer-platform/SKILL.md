@@ -56,4 +56,9 @@ Checked in December 2026.
 - `$(CONTAINER_CLI)` is Apple's `container` CLI on the Mac and `docker` on GitHub's runners, and their subcommands
   differ. For example, `delete` exists only in Apple's CLI, while Docker removes containers with `rm`, an alias Apple
   also accepts. So a fragment that runs in CI uses only subcommands both support, or switches on the CLI
-  (`container --help` 1.7.1 and `docker --help` 29.10.0, checked 2026-12-10).
+  (`container --help` 1.7.1 and `docker --help` 29.10.0, checked 2026-12-10). Flags differ too: `docker build` has
+  no `--cpus` and only a hidden legacy `--memory`, so `make/containers.mk` passes neither under `docker` (buildx
+  reference and `commands/build.go`, 2026-12-10).
+- yamllint's `line-length` lets a long word such as a URL overflow only when it's alone on its line (after an
+  optional `- ` or `# `), not as a mapping value (`key: <url>`), since `.yamllint.yaml` leaves
+  `allow-non-breakable-inline-mappings` off (yamllint rules, 2026-12-10).

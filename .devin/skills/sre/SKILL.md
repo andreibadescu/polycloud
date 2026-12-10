@@ -35,4 +35,10 @@ Checked in December 2026. Check again before relying on prices.
 
 ## Gotchas
 
-None yet. Add them from reviewed "proposed skill updates" in handbacks.
+- **Reading CI** of the public repository: run and job conclusions are readable through the REST API without a
+  token; run pages need a sign-in, job logs a token (the `repo` scope is enough), and job summaries have no API.
+  The packages API needs `read:packages`, which `gh`'s default scopes (`repo`, `read:org`, `gist`) lack (GitHub
+  Docs, gh manual, cli/cli#11356; 2026-12-10).
+- **Re-runs:** "Re-run failed jobs" re-runs only the failed jobs, matrix legs included, and their dependents, so
+  legs can end with different run attempts, and it can still download artifacts an earlier attempt uploaded;
+  "Re-run all jobs" can't (GitHub Docs; actions/upload-artifact#323, #585; 2026-12-10).
