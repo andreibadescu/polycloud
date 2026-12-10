@@ -1,0 +1,5 @@
+# An EKS service range lies outside RFC 1918.
+set sites.aws2.cluster.services 11.0.0.0/16
+expect eks-service-range sites.aws2.cluster.services
+expect supernet sites.aws2.cluster.services
+expect outside-block sites.aws2.cluster.services sites.aws2.ranges.services

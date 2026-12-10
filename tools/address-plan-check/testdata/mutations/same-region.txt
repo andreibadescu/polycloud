@@ -1,0 +1,3 @@
+# AWS's slot-2 region is its slot-1 region.
+set sites.aws2.region us-east-1
+expect distinct-regions sites.aws2.region sites.aws1.region

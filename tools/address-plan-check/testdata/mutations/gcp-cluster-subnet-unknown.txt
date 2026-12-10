@@ -1,0 +1,3 @@
+# gcp1's cluster names a zone key that doesn't exist.
+set sites.gcp1.cluster.subnet z4
+expect gcp-cluster-subnet sites.gcp1.cluster.subnet

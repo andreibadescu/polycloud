@@ -1,0 +1,3 @@
+# The global network is in auto mode.
+set sites.gcp0.network.mode auto
+expect gcp-custom-mode sites.gcp0.network.mode

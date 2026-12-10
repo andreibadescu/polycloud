@@ -1,0 +1,3 @@
+# A site has a key its kind does not have.
+set sites.aws1.colour blue
+expect schema sites.aws1.colour

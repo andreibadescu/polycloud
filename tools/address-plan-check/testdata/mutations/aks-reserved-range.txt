@@ -1,0 +1,6 @@
+# An Azure site's service range uses one of AKS's reserved ranges.
+set sites.az1.cluster.services 172.31.0.0/16
+expect aks-reserved sites.az1.cluster.services 172.31.0.0/16
+expect supernet sites.az1.cluster.services
+expect outside-block sites.az1.cluster.services sites.az1.ranges.services
+expect exclusion sites.az1.cluster.services exclusions.mac-networks-172

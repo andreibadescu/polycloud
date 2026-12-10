@@ -1,0 +1,3 @@
+# An Azure cluster names a subnet, which only Google Cloud region sites do.
+set sites.az1.cluster.subnet z1
+expect schema sites.az1.cluster.subnet

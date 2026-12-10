@@ -1,0 +1,3 @@
+# aws0's region isn't us-east-1.
+set sites.aws0.region us-east-2
+expect home-region sites.aws0.region

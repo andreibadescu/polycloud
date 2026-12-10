@@ -1,0 +1,3 @@
+# A role lacks a zone.
+delete sites.gcp2.subnets.nodes.z3
+expect subnet-set sites.gcp2.subnets.nodes.z3

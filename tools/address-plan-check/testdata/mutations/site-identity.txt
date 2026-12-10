@@ -1,0 +1,3 @@
+# A site's slot doesn't match its code.
+set sites.aws2.slot 3
+expect site-identity sites.aws2.slot

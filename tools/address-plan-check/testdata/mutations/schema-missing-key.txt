@@ -1,0 +1,3 @@
+# A region site lacks its region.
+delete sites.az1.region
+expect schema sites.az1.region

@@ -1,0 +1,3 @@
+# Two node subnets of one site overlap.
+set sites.aws1.subnets.nodes.z2 10.32.16.0/20
+expect overlap sites.aws1.subnets.nodes.z2 sites.aws1.subnets.nodes.z1

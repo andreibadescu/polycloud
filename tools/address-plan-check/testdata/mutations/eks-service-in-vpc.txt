@@ -1,0 +1,4 @@
+# An EKS service range lies inside the VPC.
+set sites.aws1.cluster.services 10.32.128.0/20
+expect eks-service-range sites.aws1.cluster.services
+expect outside-block sites.aws1.cluster.services sites.aws1.ranges.services

@@ -1,0 +1,8 @@
+# bm1's node subnet is moved onto the home LAN.
+set sites.bm1.subnets.nodes 192.168.1.0/24
+expect supernet sites.bm1.subnets.nodes
+expect outside-block sites.bm1.subnets.nodes sites.bm1.ranges.nodes
+expect exclusion sites.bm1.subnets.nodes exclusions.home-lan
+expect exclusion sites.bm1.subnets.nodes exclusions.mac-networks-192
+# The pool is no longer inside the moved subnet.
+expect pool-range sites.bm1.pools.lb sites.bm1.subnets.nodes

@@ -1,0 +1,3 @@
+# A site's block is another slot's.
+set sites.bm1.block 10.68.0.0/14
+expect site-block sites.bm1.block

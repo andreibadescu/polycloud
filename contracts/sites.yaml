@@ -1,0 +1,375 @@
+# The site registry and address plan: every site's provider, slot, region, zones and address ranges.
+# Design: docs/architecture/foundations.md sections 2.6, 3.2 and 3.5; decisions 0002, 0004 and 0009.
+# A strict YAML subset (block mappings and plain or double-quoted scalars only: no anchors, aliases, tags, lists or
+# flow style), checked by make address-plan-check, which fails on anything else.
+version: 1
+supernet: 10.0.0.0/8
+exclusions:
+  defaults: 10.0.0.0/12  # Provider and tool defaults (AKS's documented 10.0.0.0/16, Talos in Docker's 10.5.0.0/24)
+  homelab-services: 10.96.0.0/12  # The personal homelab's services; also the Kubernetes and kind default
+  homelab-pods-block: 10.240.0.0/12  # The /12 holding the homelab's pods
+  homelab-pods: 10.244.0.0/16  # The personal homelab's pods; also the AKS overlay and kind default
+  mac-networks-172: 172.16.0.0/12  # The Mac's container networks (Docker's defaults)
+  mac-networks-192: 192.168.0.0/16  # The Mac's container networks, and the home LAN's block
+  home-lan: 192.168.1.0/24  # The home LAN
+  tailnet: 100.64.0.0/10  # The personal tailnet
+providers:
+  az:
+    name: azure
+    block: 10.16.0.0/12
+  aws:
+    name: aws
+    block: 10.32.0.0/12
+  gcp:
+    name: google-cloud
+    block: 10.48.0.0/12
+  gh:
+    name: github
+  bm:
+    name: bare-metal
+    block: 10.64.0.0/12
+  mac:
+    name: macbook
+    block: 10.80.0.0/12
+reserved:
+  future-sites: 10.112.0.0/12
+  cross-site: 10.128.0.0/12
+  reserve-1: 10.144.0.0/12
+  reserve-2: 10.160.0.0/12
+  reserve-3: 10.176.0.0/12
+  reserve-4: 10.192.0.0/12
+  reserve-5: 10.208.0.0/12
+  reserve-6: 10.224.0.0/12
+sites:
+  # Azure: 10.16.0.0/12.
+  az0:
+    provider: az
+    slot: 0
+    status: active
+    region: eastus2
+  az1:
+    provider: az
+    slot: 1
+    status: active
+    region: eastus2
+    zones:
+      z1: "1"
+      z2: "2"
+      z3: "3"
+    block: 10.16.0.0/14
+    ranges:
+      nodes: 10.16.0.0/16
+      pods: 10.17.0.0/16
+      services: 10.18.0.0/16
+      reserve: 10.19.0.0/16
+    cluster:
+      pods: 10.17.0.0/16
+      services: 10.18.0.0/20
+    subnets:
+      nodes:
+        z1: 10.16.0.0/19
+        z2: 10.16.32.0/19
+        z3: 10.16.64.0/19
+      lb:
+        z1: 10.16.96.0/24
+        z2: 10.16.97.0/24
+        z3: 10.16.98.0/24
+      endpoints:
+        z1: 10.16.100.0/24
+        z2: 10.16.101.0/24
+        z3: 10.16.102.0/24
+      cplane:
+        z1: 10.16.104.0/28
+        z2: 10.16.104.16/28
+        z3: 10.16.104.32/28
+  az2:
+    provider: az
+    slot: 2
+    status: active
+    region: centralus
+    zones:
+      z1: "1"
+      z2: "2"
+      z3: "3"
+    block: 10.20.0.0/14
+    ranges:
+      nodes: 10.20.0.0/16
+      pods: 10.21.0.0/16
+      services: 10.22.0.0/16
+      reserve: 10.23.0.0/16
+    cluster:
+      pods: 10.21.0.0/16
+      services: 10.22.0.0/20
+    subnets:
+      nodes:
+        z1: 10.20.0.0/19
+        z2: 10.20.32.0/19
+        z3: 10.20.64.0/19
+      lb:
+        z1: 10.20.96.0/24
+        z2: 10.20.97.0/24
+        z3: 10.20.98.0/24
+      endpoints:
+        z1: 10.20.100.0/24
+        z2: 10.20.101.0/24
+        z3: 10.20.102.0/24
+      cplane:
+        z1: 10.20.104.0/28
+        z2: 10.20.104.16/28
+        z3: 10.20.104.32/28
+  # AWS: 10.32.0.0/12. Zones are AZ IDs; use1-az3 is left out because EKS can't use it.
+  aws0:
+    provider: aws
+    slot: 0
+    status: active
+    region: us-east-1
+  aws1:
+    provider: aws
+    slot: 1
+    status: active
+    region: us-east-1
+    zones:
+      z1: use1-az1
+      z2: use1-az2
+      z3: use1-az4
+    block: 10.32.0.0/14
+    ranges:
+      nodes: 10.32.0.0/16
+      pods: 10.33.0.0/16
+      services: 10.34.0.0/16
+      reserve: 10.35.0.0/16
+    cluster:
+      pods: 10.33.0.0/16
+      services: 10.34.0.0/20
+    subnets:
+      nodes:
+        z1: 10.32.0.0/19
+        z2: 10.32.32.0/19
+        z3: 10.32.64.0/19
+      lb:
+        z1: 10.32.96.0/24
+        z2: 10.32.97.0/24
+        z3: 10.32.98.0/24
+      endpoints:
+        z1: 10.32.100.0/24
+        z2: 10.32.101.0/24
+        z3: 10.32.102.0/24
+      cplane:
+        z1: 10.32.104.0/28
+        z2: 10.32.104.16/28
+        z3: 10.32.104.32/28
+  aws2:
+    provider: aws
+    slot: 2
+    status: active
+    region: us-east-2
+    zones:
+      z1: use2-az1
+      z2: use2-az2
+      z3: use2-az3
+    block: 10.36.0.0/14
+    ranges:
+      nodes: 10.36.0.0/16
+      pods: 10.37.0.0/16
+      services: 10.38.0.0/16
+      reserve: 10.39.0.0/16
+    cluster:
+      pods: 10.37.0.0/16
+      services: 10.38.0.0/20
+    subnets:
+      nodes:
+        z1: 10.36.0.0/19
+        z2: 10.36.32.0/19
+        z3: 10.36.64.0/19
+      lb:
+        z1: 10.36.96.0/24
+        z2: 10.36.97.0/24
+        z3: 10.36.98.0/24
+      endpoints:
+        z1: 10.36.100.0/24
+        z2: 10.36.101.0/24
+        z3: 10.36.102.0/24
+      cplane:
+        z1: 10.36.104.0/28
+        z2: 10.36.104.16/28
+        z3: 10.36.104.32/28
+  # Google Cloud: 10.48.0.0/12. GKE nodes use the cluster.subnet subnet in every zone.
+  gcp0:
+    provider: gcp
+    slot: 0
+    status: active
+    network:
+      mode: custom
+  gcp1:
+    provider: gcp
+    slot: 1
+    status: active
+    region: us-east4
+    zones:
+      z1: us-east4-a
+      z2: us-east4-b
+      z3: us-east4-c
+    block: 10.48.0.0/14
+    ranges:
+      nodes: 10.48.0.0/16
+      pods: 10.49.0.0/16
+      services: 10.50.0.0/16
+      reserve: 10.51.0.0/16
+    cluster:
+      pods: 10.49.0.0/16
+      services: 10.50.0.0/20
+      subnet: z1
+    subnets:
+      nodes:
+        z1: 10.48.0.0/19
+        z2: 10.48.32.0/19
+        z3: 10.48.64.0/19
+      lb:
+        z1: 10.48.96.0/24
+        z2: 10.48.97.0/24
+        z3: 10.48.98.0/24
+      endpoints:
+        z1: 10.48.100.0/24
+        z2: 10.48.101.0/24
+        z3: 10.48.102.0/24
+      cplane:
+        z1: 10.48.104.0/28
+        z2: 10.48.104.16/28
+        z3: 10.48.104.32/28
+  gcp2:
+    provider: gcp
+    slot: 2
+    status: active
+    region: us-central1
+    zones:
+      z1: us-central1-a
+      z2: us-central1-b
+      z3: us-central1-c
+    block: 10.52.0.0/14
+    ranges:
+      nodes: 10.52.0.0/16
+      pods: 10.53.0.0/16
+      services: 10.54.0.0/16
+      reserve: 10.55.0.0/16
+    cluster:
+      pods: 10.53.0.0/16
+      services: 10.54.0.0/20
+      subnet: z1
+    subnets:
+      nodes:
+        z1: 10.52.0.0/19
+        z2: 10.52.32.0/19
+        z3: 10.52.64.0/19
+      lb:
+        z1: 10.52.96.0/24
+        z2: 10.52.97.0/24
+        z3: 10.52.98.0/24
+      endpoints:
+        z1: 10.52.100.0/24
+        z2: 10.52.101.0/24
+        z3: 10.52.102.0/24
+      cplane:
+        z1: 10.52.104.0/28
+        z2: 10.52.104.16/28
+        z3: 10.52.104.32/28
+  # GitHub repository settings: no addresses.
+  gh0:
+    provider: gh
+    slot: 0
+    status: active
+  # Bare metal: 10.64.0.0/12.
+  bm1:
+    provider: bm
+    slot: 1
+    status: active
+    block: 10.64.0.0/14
+    ranges:
+      nodes: 10.64.0.0/16
+      pods: 10.65.0.0/16
+      services: 10.66.0.0/16
+      reserve: 10.67.0.0/16
+    cluster:
+      pods: 10.65.0.0/16
+      services: 10.66.0.0/20
+    subnets:
+      nodes: 10.64.0.0/24
+    pools:
+      lb: 10.64.0.128/26
+  # MacBook: 10.80.0.0/12.
+  mac1:
+    provider: mac
+    slot: 1
+    status: active
+    block: 10.80.0.0/14
+    ranges:
+      nodes: 10.80.0.0/16
+      pods: 10.81.0.0/16
+      services: 10.82.0.0/16
+      reserve: 10.83.0.0/16
+    cluster:
+      pods: 10.81.0.0/16
+      services: 10.82.0.0/20
+    subnets:
+      nodes: 10.80.0.0/24
+    pools:
+      lb: 10.80.0.128/26
+  az3:
+    provider: az
+    slot: 3
+    status: reserved
+    block: 10.24.0.0/14
+  az4:
+    provider: az
+    slot: 4
+    status: reserved
+    block: 10.28.0.0/14
+  aws3:
+    provider: aws
+    slot: 3
+    status: reserved
+    block: 10.40.0.0/14
+  aws4:
+    provider: aws
+    slot: 4
+    status: reserved
+    block: 10.44.0.0/14
+  gcp3:
+    provider: gcp
+    slot: 3
+    status: reserved
+    block: 10.56.0.0/14
+  gcp4:
+    provider: gcp
+    slot: 4
+    status: reserved
+    block: 10.60.0.0/14
+  bm2:
+    provider: bm
+    slot: 2
+    status: reserved
+    block: 10.68.0.0/14
+  bm3:
+    provider: bm
+    slot: 3
+    status: reserved
+    block: 10.72.0.0/14
+  bm4:
+    provider: bm
+    slot: 4
+    status: reserved
+    block: 10.76.0.0/14
+  mac2:
+    provider: mac
+    slot: 2
+    status: reserved
+    block: 10.84.0.0/14
+  mac3:
+    provider: mac
+    slot: 3
+    status: reserved
+    block: 10.88.0.0/14
+  mac4:
+    provider: mac
+    slot: 4
+    status: reserved
+    block: 10.92.0.0/14

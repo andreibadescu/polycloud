@@ -1,0 +1,3 @@
+# A site's cluster lacks its service range.
+delete sites.gcp1.cluster.services
+expect schema sites.gcp1.cluster.services

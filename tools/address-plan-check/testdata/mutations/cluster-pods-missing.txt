@@ -1,0 +1,3 @@
+# A site's cluster lacks its pod range.
+delete sites.bm1.cluster.pods
+expect schema sites.bm1.cluster.pods

@@ -1,0 +1,3 @@
+# A range has an octet with a leading zero.
+set sites.az2.cluster.pods 10.021.0.0/16
+expect cidr sites.az2.cluster.pods

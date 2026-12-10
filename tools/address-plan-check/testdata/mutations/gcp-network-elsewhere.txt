@@ -1,0 +1,3 @@
+# A Google Cloud region site names a network.
+set sites.gcp1.network.mode custom
+expect gcp-global-network sites.gcp1.network

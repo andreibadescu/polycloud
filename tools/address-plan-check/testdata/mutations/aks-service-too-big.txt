@@ -1,0 +1,4 @@
+# An AKS service range is /12, not smaller.
+set sites.az2.cluster.services 10.144.0.0/12
+expect aks-service-range sites.az2.cluster.services
+expect outside-block sites.az2.cluster.services sites.az2.ranges.services

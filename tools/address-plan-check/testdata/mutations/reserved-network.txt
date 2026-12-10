@@ -1,0 +1,3 @@
+# A reserved site names a network.
+set sites.gcp3.network.mode custom
+expect reserved-allocated sites.gcp3.network

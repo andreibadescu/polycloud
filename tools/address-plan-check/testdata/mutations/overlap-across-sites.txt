@@ -1,0 +1,4 @@
+# A node subnet overlaps another site's.
+set sites.az2.subnets.nodes.z1 10.16.0.0/19
+expect overlap sites.az2.subnets.nodes.z1 sites.az1.subnets.nodes.z1
+expect outside-block sites.az2.subnets.nodes.z1 sites.az2.ranges.nodes

@@ -1,0 +1,3 @@
+# az0's region isn't az1's.
+set sites.az0.region centralus
+expect home-region sites.az0.region sites.az1.region

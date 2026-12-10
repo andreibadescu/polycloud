@@ -1,0 +1,3 @@
+# A Google Cloud zone belongs to another region.
+set sites.gcp1.zones.z1 us-central1-a
+expect zones sites.gcp1.zones.z1

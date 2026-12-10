@@ -1,0 +1,3 @@
+# A subnet lies in its own site's reserve, outside the node range.
+set sites.gcp1.subnets.lb.z2 10.51.97.0/24
+expect outside-block sites.gcp1.subnets.lb.z2 sites.gcp1.ranges.nodes

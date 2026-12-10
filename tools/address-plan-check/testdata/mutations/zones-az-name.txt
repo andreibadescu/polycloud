@@ -1,0 +1,3 @@
+# An AWS zone is an account-specific AZ name, not an AZ ID.
+set sites.aws1.zones.z2 us-east-1b
+expect zones sites.aws1.zones.z2

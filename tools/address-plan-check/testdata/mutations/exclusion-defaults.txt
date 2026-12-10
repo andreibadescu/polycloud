@@ -1,0 +1,4 @@
+# A cluster's services use the provider and tool defaults.
+set sites.gcp2.cluster.services 10.0.0.0/16
+expect exclusion sites.gcp2.cluster.services exclusions.defaults
+expect outside-block sites.gcp2.cluster.services sites.gcp2.ranges.services

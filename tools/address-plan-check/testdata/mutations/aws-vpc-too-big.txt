@@ -1,0 +1,4 @@
+# An AWS VPC block is larger than /16.
+set sites.aws1.ranges.nodes 10.32.0.0/15
+expect aws-vpc-size sites.aws1.ranges.nodes
+expect split sites.aws1.ranges.nodes

@@ -1,0 +1,3 @@
+# A provider's block is another provider's.
+set providers.aws.block 10.48.0.0/12
+expect top-level providers.aws.block

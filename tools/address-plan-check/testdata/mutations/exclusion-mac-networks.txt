@@ -1,0 +1,5 @@
+# A subnet uses the Mac's container networks.
+set sites.aws1.subnets.endpoints.z3 172.17.0.0/24
+expect supernet sites.aws1.subnets.endpoints.z3
+expect outside-block sites.aws1.subnets.endpoints.z3 sites.aws1.ranges.nodes
+expect exclusion sites.aws1.subnets.endpoints.z3 exclusions.mac-networks-172

@@ -1,0 +1,3 @@
+# A reserved top-level block is removed.
+delete reserved.future-sites
+expect top-level reserved.future-sites

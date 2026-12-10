@@ -1,0 +1,5 @@
+# A cluster's pods use the personal tailnet's range.
+set sites.mac1.cluster.pods 100.64.0.0/16
+expect supernet sites.mac1.cluster.pods
+expect outside-block sites.mac1.cluster.pods sites.mac1.ranges.pods
+expect exclusion sites.mac1.cluster.pods exclusions.tailnet

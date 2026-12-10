@@ -1,0 +1,3 @@
+# A slot is a name, not an integer.
+set sites.gcp1.slot one
+expect schema sites.gcp1.slot

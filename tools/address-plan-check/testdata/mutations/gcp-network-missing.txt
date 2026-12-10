@@ -1,0 +1,3 @@
+# gcp0 no longer names the global network.
+delete sites.gcp0.network
+expect gcp-global-network sites.gcp0.network

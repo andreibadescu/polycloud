@@ -1,0 +1,3 @@
+# A site's services range is its reserve /16.
+set sites.mac1.ranges.services 10.83.0.0/16
+expect split sites.mac1.ranges.services

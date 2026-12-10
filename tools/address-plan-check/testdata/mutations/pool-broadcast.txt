@@ -1,0 +1,3 @@
+# mac1's load-balancer pool holds its node subnet's broadcast address, 10.80.0.255.
+set sites.mac1.pools.lb 10.80.0.192/26
+expect pool-range sites.mac1.pools.lb sites.mac1.subnets.nodes

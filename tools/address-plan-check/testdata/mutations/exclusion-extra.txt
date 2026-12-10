@@ -1,0 +1,3 @@
+# An extra exclusion is added, with an RFC 5737 documentation address.
+set exclusions.extra-host 198.51.100.10/32
+expect exclusion-set exclusions.extra-host

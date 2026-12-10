@@ -1,0 +1,3 @@
+# A region site lacks a role.
+delete sites.az1.subnets.cplane
+expect subnet-set sites.az1.subnets.cplane

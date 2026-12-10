@@ -1,0 +1,3 @@
+# gcp2's cluster names no subnet.
+delete sites.gcp2.cluster.subnet
+expect gcp-cluster-subnet sites.gcp2.cluster.subnet

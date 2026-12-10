@@ -1,0 +1,3 @@
+# A site has only two zones.
+delete sites.aws1.zones.z3
+expect zones sites.aws1.zones.z3

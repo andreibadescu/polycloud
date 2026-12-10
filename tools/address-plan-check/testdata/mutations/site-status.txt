@@ -1,0 +1,3 @@
+# A reserved site is marked active.
+set sites.aws4.status active
+expect site-status sites.aws4.status

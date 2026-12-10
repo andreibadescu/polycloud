@@ -1,0 +1,3 @@
+# A reserved site gets a region.
+set sites.az4.region westus2
+expect reserved-allocated sites.az4.region

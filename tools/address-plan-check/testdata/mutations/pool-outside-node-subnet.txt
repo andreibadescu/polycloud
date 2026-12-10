@@ -1,0 +1,3 @@
+# bm1's load-balancer pool lies outside its node subnet.
+set sites.bm1.pools.lb 10.64.1.0/26
+expect pool-range sites.bm1.pools.lb sites.bm1.subnets.nodes

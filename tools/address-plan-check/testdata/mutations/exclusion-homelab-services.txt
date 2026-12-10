@@ -1,0 +1,4 @@
+# A cluster's services use the homelab's service range.
+set sites.az1.cluster.services 10.96.0.0/16
+expect exclusion sites.az1.cluster.services exclusions.homelab-services
+expect outside-block sites.az1.cluster.services sites.az1.ranges.services

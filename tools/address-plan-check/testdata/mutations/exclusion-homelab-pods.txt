@@ -1,0 +1,5 @@
+# A cluster's pods use the homelab's pod range.
+set sites.aws2.cluster.pods 10.244.0.0/16
+expect exclusion sites.aws2.cluster.pods exclusions.homelab-pods
+expect exclusion sites.aws2.cluster.pods exclusions.homelab-pods-block
+expect outside-block sites.aws2.cluster.pods sites.aws2.ranges.pods

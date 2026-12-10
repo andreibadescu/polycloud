@@ -1,0 +1,3 @@
+# A site's ranges lack nodes; aws-vpc-size, split and the VPC part of eks-service-range skip it.
+delete sites.aws1.ranges.nodes
+expect schema sites.aws1.ranges.nodes

@@ -1,0 +1,3 @@
+# An exclusion's value is changed, to an RFC 5737 documentation range.
+set exclusions.home-lan 198.51.100.0/24
+expect exclusion-set exclusions.home-lan

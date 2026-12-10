@@ -1,0 +1,3 @@
+# A registry site is removed.
+delete sites.gcp2
+expect site-missing sites.gcp2

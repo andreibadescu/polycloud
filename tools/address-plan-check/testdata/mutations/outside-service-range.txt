@@ -1,0 +1,3 @@
+# The cluster service range lies outside the services range.
+set sites.bm1.cluster.services 10.67.0.0/20
+expect outside-block sites.bm1.cluster.services sites.bm1.ranges.services

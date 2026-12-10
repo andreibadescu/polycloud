@@ -1,0 +1,3 @@
+# An exclusion is removed.
+delete exclusions.tailnet
+expect exclusion-set exclusions.tailnet

@@ -1,0 +1,3 @@
+# A subnet has host bits set.
+set sites.aws1.subnets.nodes.z1 10.32.0.1/19
+expect cidr sites.aws1.subnets.nodes.z1

@@ -1,0 +1,4 @@
+# A cluster's pods use the /12 that holds the homelab's pods.
+set sites.gcp1.cluster.pods 10.240.0.0/16
+expect exclusion sites.gcp1.cluster.pods exclusions.homelab-pods-block
+expect outside-block sites.gcp1.cluster.pods sites.gcp1.ranges.pods

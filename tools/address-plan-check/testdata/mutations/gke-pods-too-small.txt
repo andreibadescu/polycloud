@@ -1,0 +1,3 @@
+# A GKE pod range holds fewer than 256 /24s.
+set sites.gcp1.cluster.pods 10.49.0.0/17
+expect pod-capacity sites.gcp1.cluster.pods
