@@ -1,4 +1,4 @@
-# ghcr.io/andreibadescu/polycloud-infra: not published yet
-POLYCLOUD_INFRA_IMAGE :=
-# ghcr.io/andreibadescu/polycloud-go: not published yet
-POLYCLOUD_GO_IMAGE :=
+# ghcr.io/andreibadescu/polycloud-infra:git-bf4a0be2ad79-48539800253-1 built 2026-12-10 from bf4a0be2ad79db8e0343dd42dc61ada3da50124f
+POLYCLOUD_INFRA_IMAGE := ghcr.io/andreibadescu/polycloud-infra@sha256:b434651cabbb687bad80bcb5e4f95992c935f51b25887068fed450d69ccc3a54
+# ghcr.io/andreibadescu/polycloud-go:git-bf4a0be2ad79-48539800253-1 built 2026-12-10 from bf4a0be2ad79db8e0343dd42dc61ada3da50124f
+POLYCLOUD_GO_IMAGE := ghcr.io/andreibadescu/polycloud-go@sha256:f99e72f7764404b7d250a49109adebf55b396cde59a533e1ffdd66dc52bd116c
