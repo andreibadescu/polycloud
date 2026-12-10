@@ -31,8 +31,20 @@ description: "Security knowledge for Polycloud: scope, boundaries, decisions so 
 
 ## Checked facts
 
-None yet.
+Checked in December 2026.
+
+- The `rhysd/actionlint:1.7.12` image at the `Makefile`'s digest bundles Alpine 3.23.3 and Python 3.12.12, both
+  older than the current releases on 2026-11-14 (actionlint issue #779). The issue is a freshness report and names no
+  advisory, and no vulnerability scan of the image has been checked. Run it only as `make lint` does: no network, the
+  worktree read-only, user 65534 and no environment (`Makefile`; repo-skeleton plan, section 8).
 
 ## Gotchas
 
-None yet. Add them from reviewed "proposed skill updates" in handbacks.
+- A writable worktree lets a container redirect the worktree's `.git` file, which host git then follows
+  (canonical/workshop#1139). So, through its mounts, a dev container must not be able to change anything the host
+  runs, files that don't exist yet included; changes reach the host only through git on the host. The `dev-images`
+  package decides the mechanism (repo-skeleton plan, section 8).
+- Text searches over Makefiles catch mistakes, not deliberate tricks. `$(call shell,...)` runs the built-in without
+  the `$(shell` or `${shell` form the searches look for, and `$(call $(v),...)` without the literal name at all (GNU
+  make manual, "The call Function"). Text built at run time and parsed by `$(eval)` can do the same (GNU make
+  manual, "The eval Function"). Mounts and code review guard against hostile content.

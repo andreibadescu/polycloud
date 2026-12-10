@@ -45,8 +45,12 @@ the worst, but PyPI, crates.io, Maven and NuGet have had them too.
 
 - **Apple `container` CLI 1.7.1:** each container runs in its own lightweight VM. Use it for dev containers,
   because it isolates better. The owner's EnjoyDevOps repository works the same way (`make dev-up`).
-- **Docker 29.5.2 on colima:** for local Kubernetes clusters (kind, Talos in Docker; skill `bare-metal`). Not for
-  dev containers.
+- **Docker 29.5.2 on colima:** for local Kubernetes clusters (kind, Talos in Docker; skill `bare-metal`). Never for
+  dev or lint containers: Docker on colima shares one VM, and that VM mounts `$HOME` writable by default (`Makefile`
+  guard; repo-skeleton plan 3.2 and 8; colima's embedded default configuration). `make lint` uses the Apple
+  `container` CLI on the Mac, and `docker` only on GitHub's runners.
+  - Caveat: in colima 0.10.x a profile without a `mounts:` key mounts nothing (issue #1533, open), and open PR #1580
+    would make it mount `$HOME` again. Either way the VM stays shared, so this doesn't make colima acceptable.
 
 ## Images
 
@@ -68,3 +72,7 @@ Decided in 0006 (design 2.10, 3.10):
 ## Gotchas
 
 - The Apple `container` service may need `container system start` before first use (seen 2026-12-09).
+- The `rhysd/actionlint:1.7.12` image is Alpine 3.23.3 with `USER guest` (Docker Hub layers). Busybox gives probes
+  `sh`, and `make lint` runs it as `--user 65534:65534` anyway (`Makefile`; repo-skeleton plan V5.4).
+- GNU Make 3.81, macOS's `/usr/bin/make`, limits every `Makefile` and `make/*.mk`: see "Checked facts" and
+  "Gotchas" in skill `developer-platform`.
