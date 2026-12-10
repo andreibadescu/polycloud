@@ -1,0 +1,42 @@
+#!/bin/sh
+# Pre-push hook (secret-scanning plan 3.5): scans the commits being pushed that no remote-tracking ref holds yet, in
+# a container, through make secret-scan-push. Run by passing -c core.hooksPath=tools/secret-scan/hooks to every git
+# push (AGENTS.md). Only shell built-ins, git and make run here. The push stops unless the scan ran and passed.
+set -eu
+unset CDPATH MAKEFLAGS MFLAGS MAKELEVEL MAKEFILES
+
+stop() {
+  printf 'secret-scan: %s\n' "$1" >&2
+  printf 'secret-scan: push stopped; see the messages above and docs/runbooks/secret-leak.md\n' >&2
+  exit 1
+}
+
+# The checkout that holds this hook and the Makefile, and the repository's common git directory.
+root=$(cd "${0%/*}/../../.." && pwd -P) || stop "can't find the checkout that holds this hook"
+common=$(git rev-parse --git-common-dir) || stop "git can't find the repository's common directory"
+common=$(cd "$common" && pwd -P) || stop "can't resolve the repository's common directory"
+
+# stdin: <local ref> <local object> <remote ref> <remote object>, one line per ref. All zeros is a deletion.
+# The remote name and URL arguments aren't needed: the scan excludes every remote-tracking tip.
+revs=
+while read -r _ local_object _ _; do
+  case $local_object in
+    '' | *[!0-9a-f]*) stop "git passed a local object name that isn't hexadecimal" ;;
+  esac
+  case $local_object in
+    *[!0]*) revs="$revs $local_object" ;;
+  esac
+done
+revs=${revs# }
+if [ -z "$revs" ]; then
+  printf 'secret-scan: nothing to scan: the push only deletes refs\n' >&2
+  exit 0
+fi
+
+# The policy files come from local main (-), pinned here: a command-line value beats any exported one.
+if make -s --no-print-directory -C "$root" secret-scan-push SECRET_SCAN_COMMON_DIR="$common" \
+  SECRET_SCAN_REVS="$revs" SECRET_SCAN_POLICY_REV=-; then
+  exit 0
+fi
+printf 'secret-scan: push stopped; see the messages above and docs/runbooks/secret-leak.md\n' >&2
+exit 1

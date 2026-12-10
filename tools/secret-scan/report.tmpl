@@ -1,0 +1,4 @@
+{{- /* One line per finding: rule, file, line and commit, never the value (secret-scanning plan 3.4). */ -}}
+{{- range . }}secret-scan: {{ .RuleID }} in {{ .File }} line {{ .StartLine }}
+{{- if .Commit }} commit {{ .Commit }}{{ end }}
+{{ end -}}

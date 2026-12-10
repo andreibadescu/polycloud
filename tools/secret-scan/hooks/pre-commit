@@ -1,0 +1,50 @@
+#!/bin/sh
+# Pre-commit hook (secret-scanning plan 3.5): scans the index git is about to commit, in a container, through
+# make secret-scan-staged. Run by passing -c core.hooksPath=tools/secret-scan/hooks to every git commit (AGENTS.md).
+# Only shell built-ins, git and make run here. The commit stops unless the scan ran and passed.
+set -eu
+unset CDPATH MAKEFLAGS MFLAGS MAKELEVEL MAKEFILES
+
+stop() {
+  printf 'secret-scan: %s\n' "$1" >&2
+  printf 'secret-scan: commit stopped; see the messages above and docs/runbooks/secret-leak.md\n' >&2
+  exit 1
+}
+
+# The checkout that holds this hook and the Makefile, and the repository's common git directory.
+root=$(cd "${0%/*}/../../.." && pwd -P) || stop "can't find the checkout that holds this hook"
+common=$(git rev-parse --git-common-dir) || stop "git can't find the repository's common directory"
+common=$(cd "$common" && pwd -P) || stop "can't resolve the repository's common directory"
+gitdir=$(git rev-parse --git-dir) || stop "git can't find the repository's git directory"
+gitdir=$(cd "$gitdir" && pwd -P) || stop "can't resolve the repository's git directory"
+
+# The worktree: none for the main one, else the last component of $common/worktrees/<name>.
+name=
+if [ "$gitdir" != "$common" ]; then
+  case $gitdir in
+    "$common"/worktrees/*) name=${gitdir#"$common"/worktrees/} ;;
+    *) stop "the git directory isn't the common directory or one of its worktrees" ;;
+  esac
+  case $name in
+    '' | */*) stop "the git directory isn't the common directory or one of its worktrees" ;;
+  esac
+fi
+
+# The index git commits: GIT_INDEX_FILE (index, index.lock or next-index-<pid>.lock), else the default. A relative
+# value is taken from the current directory, the worktree's root. It must sit in the git directory.
+index=${GIT_INDEX_FILE:-$gitdir/index}
+case $index in
+  */*) dir=${index%/*} ;;
+  *) dir=. ;;
+esac
+file=${index##*/}
+dir=$(cd "${dir:-/}" && pwd -P) || stop "can't resolve the index file's folder"
+[ "$dir" = "$gitdir" ] || stop "the index file isn't in the git directory"
+
+# The policy files come from local main (-), pinned here: a command-line value beats any exported one.
+if make -s --no-print-directory -C "$root" secret-scan-staged SECRET_SCAN_COMMON_DIR="$common" \
+  SECRET_SCAN_WORKTREE="$name" SECRET_SCAN_INDEX="$file" SECRET_SCAN_POLICY_REV=-; then
+  exit 0
+fi
+printf 'secret-scan: commit stopped; see the messages above and docs/runbooks/secret-leak.md\n' >&2
+exit 1
