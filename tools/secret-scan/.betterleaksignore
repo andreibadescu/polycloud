@@ -1,0 +1,2 @@
+# false positive, generic-password, 2026-12-10, code review of secret-scanning: an allowlist regex quoted in the plan
+cd63261a0a30b3a705f6193d6e6336075685ebe0:docs/plans/secret-scanning.md:generic-password:622

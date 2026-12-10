@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+# false positive, generic-password, 2026-12-10, code review of secret-scanning, security engineer in consult: package versions in generated manifests
+[[allowlists]]
+description = "package versions of the password-file packages in generated package manifests"
+targetRules = ["generic-password"]
+condition = "AND"
+paths = ['''(^|/)containers/(go|infra)/packages-(amd64|arm64)\.txt$''']
+regexTarget = "line"
+regexes = ['''^\+?(base-)?pass[w]d=[0-9A-Za-z.+:~_-]+\n?$''']
+
+# false positive, curl-auth-user, 2026-12-10, code review of secret-scanning, security engineer in consult: fixed container uid:gid pairs, not credentials
+[[allowlists]]
+description = "nobody (65534) and nonroot (65532) uid:gid in --user flags"
+targetRules = ["curl-auth-user"]
+regexTarget = "secret"
+regexes = ['''^(65534:65534|65532:65532)$''']
