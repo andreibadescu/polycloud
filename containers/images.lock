@@ -1,0 +1,4 @@
+# ghcr.io/andreibadescu/polycloud-infra: not published yet
+POLYCLOUD_INFRA_IMAGE :=
+# ghcr.io/andreibadescu/polycloud-go: not published yet
+POLYCLOUD_GO_IMAGE :=

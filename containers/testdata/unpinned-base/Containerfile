@@ -1,0 +1,5 @@
+# Fixture: the base is pinned by a tag only. The gate fails it once, for from-digest.
+# docker.io/library/debian:trixie-slim released 2026-11-23
+FROM docker.io/library/debian:trixie-slim
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q --error-on=any

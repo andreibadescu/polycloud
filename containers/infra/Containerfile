@@ -1,0 +1,67 @@
+# The infra image: Terraform, tflint, the AWS, Azure, Google Cloud and GitHub CLIs, kubectl, helm and talosctl. It is
+# also the deploy container's image (decision 0010). Every line is one of the pin gate's exact forms, and every step
+# that runs downloaded code runs with no network (dev-images plan 3.3 and 3.5).
+
+# Download stage: fetch and verify every tool, then unpack it offline. Nothing here is shipped except what the final
+# stage copies.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS download
+ARG DEBIAN_FRONTEND=noninteractive
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q --error-on=any
+RUN apt-get install --download-only -q -y --no-install-recommends ca-certificates=20250419+deb13u1 curl=8.14.1-2+deb13u7 unzip=6.0-29+deb13u1
+RUN --network=none apt-get install --no-download -q -y --no-install-recommends ca-certificates=20250419+deb13u1 curl=8.14.1-2+deb13u7 unzip=6.0-29+deb13u1
+COPY scripts/fetch.sh /usr/local/libexec/polycloud/fetch.sh
+COPY pins.yaml /usr/local/libexec/polycloud/pins.yaml
+COPY keys /usr/local/libexec/polycloud/keys
+RUN /usr/local/libexec/polycloud/fetch.sh terraform /out/terraform
+RUN /usr/local/libexec/polycloud/fetch.sh tflint /out/tflint
+RUN /usr/local/libexec/polycloud/fetch.sh aws-cli /out/aws-cli
+RUN /usr/local/libexec/polycloud/fetch.sh azure-cli /out/azure-cli
+RUN /usr/local/libexec/polycloud/fetch.sh google-cloud-cli /out/google-cloud-cli
+RUN /usr/local/libexec/polycloud/fetch.sh gh /out/gh
+RUN /usr/local/libexec/polycloud/fetch.sh kubectl /out/kubectl
+RUN /usr/local/libexec/polycloud/fetch.sh helm /out/helm
+RUN /usr/local/libexec/polycloud/fetch.sh talosctl /out/talosctl
+RUN --network=none unzip -q /out/terraform -d /tmp/terraform && install -m 0755 /tmp/terraform/terraform /usr/local/bin/terraform
+RUN --network=none unzip -q /out/tflint -d /tmp/tflint && install -m 0755 /tmp/tflint/tflint /usr/local/bin/tflint
+RUN --network=none mkdir /tmp/gh && tar -xzf /out/gh -C /tmp/gh --strip-components=1 && install -m 0755 /tmp/gh/bin/gh /usr/local/bin/gh
+RUN --network=none install -m 0755 /out/kubectl /usr/local/bin/kubectl
+RUN --network=none mkdir /tmp/helm && tar -xzf /out/helm -C /tmp/helm --strip-components=1 && install -m 0755 /tmp/helm/helm /usr/local/bin/helm
+RUN --network=none install -m 0755 /out/talosctl /usr/local/bin/talosctl
+RUN --network=none unzip -q /out/aws-cli -d /tmp && /tmp/aws/install --install-dir /usr/local/aws-cli --bin-dir /usr/local/bin
+RUN --network=none tar -xzf /out/google-cloud-cli -C /opt && chown -R root:root /opt/google-cloud-sdk
+RUN --network=none /opt/google-cloud-sdk/bin/gcloud config set --installation component_manager/disable_update_check true
+RUN --network=none /opt/google-cloud-sdk/bin/gcloud config set --installation core/disable_usage_reporting true
+
+# Final stage: the same base, the pinned OS packages from the snapshot, az from its verified .deb, and the tools.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ARG TARGETARCH
+ARG DEBIAN_FRONTEND=noninteractive
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN rm -f /etc/apt/apt.conf.d/docker-clean
+RUN --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get update -q --error-on=any
+RUN --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get install --download-only -q -y --no-install-recommends ca-certificates=20250419+deb13u1 libbz2-1.0=1.0.8-6 libc6=2.41-12+deb13u5 libffi8=3.4.8-2 libgcc-s1=14.2.0-19 libssl3t64=3.5.9-1~deb13u1 libuuid1=2.41.5-0+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1
+RUN --network=none --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get install --no-download -q -y --no-install-recommends ca-certificates=20250419+deb13u1 libbz2-1.0=1.0.8-6 libc6=2.41-12+deb13u5 libffi8=3.4.8-2 libgcc-s1=14.2.0-19 libssl3t64=3.5.9-1~deb13u1 libuuid1=2.41.5-0+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN --network=none --mount=type=bind,from=download,source=/out/azure-cli,target=/tmp/azure-cli.deb dpkg -i /tmp/azure-cli.deb
+COPY scripts/cache-init.sh /usr/local/libexec/polycloud/cache-init
+COPY --from=download /usr/local/bin /usr/local/bin
+COPY --from=download /usr/local/aws-cli /usr/local/aws-cli
+COPY --from=download /opt/google-cloud-sdk /opt/google-cloud-sdk
+RUN --network=none groupadd --gid 10001 polycloud && useradd --uid 10001 --gid 10001 --home-dir /home/polycloud --create-home --shell /bin/bash polycloud
+RUN --network=none /usr/local/libexec/polycloud/cache-init && mkdir -p /usr/local/lib/azure-cli-extensions /work
+ENV LANG=C.UTF-8
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/google-cloud-sdk/bin
+ENV TF_PLUGIN_CACHE_DIR=/cache/terraform/plugins
+ENV CHECKPOINT_DISABLE=1
+ENV AZURE_CORE_COLLECT_TELEMETRY=false
+ENV AZURE_EXTENSION_USE_DYNAMIC_INSTALL=no
+ENV AZURE_EXTENSION_DIR=/usr/local/lib/azure-cli-extensions
+ENV GH_NO_UPDATE_NOTIFIER=1
+ENV AWS_PAGER=
+LABEL org.opencontainers.image.source="https://github.com/andreibadescu/polycloud"
+LABEL org.opencontainers.image.description="Polycloud infra image: Terraform, tflint, the cloud and GitHub CLIs, kubectl, helm and talosctl"
+USER 10001:10001
+WORKDIR /work
+CMD ["bash"]

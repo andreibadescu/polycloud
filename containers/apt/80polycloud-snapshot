@@ -1,0 +1,5 @@
+APT::Snapshot "20261123T000000Z";
+Acquire::Check-Valid-Until "false";
+Acquire::Snapshots::URI::Host::deb.debian.org "http://snapshot.debian.org/archive/@PATH@/@SNAPSHOTID@/";
+Acquire::Snapshots::URI::Override::Label::Debian "http://snapshot.debian.org/archive/debian/@SNAPSHOTID@/";
+Acquire::Snapshots::URI::Override::Label::Debian-Security "http://snapshot.debian.org/archive/debian-security/@SNAPSHOTID@/";

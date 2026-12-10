@@ -1,0 +1,10 @@
+# Fixture: dates in the future and an apt line out of order. The gate fails it five times for age without its
+# exceptions file, and three times with it, plus two exception lines.
+# docker.io/library/debian:trixie-20261123-slim released 2099-01-01
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS download
+RUN apt-get update -q --error-on=any
+COPY testdata/young-pin/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+COPY scripts/fetch.sh /usr/local/libexec/polycloud/fetch.sh
+COPY testdata/young-pin/pins.yaml /usr/local/libexec/polycloud/pins.yaml
+COPY keys /usr/local/libexec/polycloud/keys
+RUN /usr/local/libexec/polycloud/fetch.sh fixture-file /out/fixture-file

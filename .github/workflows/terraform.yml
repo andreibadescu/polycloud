@@ -1,0 +1,52 @@
+# Terraform checks (dev-images plan 3.12): fmt, init without a backend, validate and test with mocked providers, in
+# the infra image, with no credentials and no state. No plan or apply runs in CI.
+#
+# After the first publish, the infra image is the digest in containers/images.lock, pulled anonymously: the same
+# image the Mac uses. Before it, the job builds the image locally first.
+name: terraform
+
+on:
+  push:
+    paths:
+      - infra/**
+      - containers/**
+      - make/terraform.mk
+      - make/containers.mk
+      - .github/workflows/terraform.yml
+  pull_request:
+    paths:
+      - infra/**
+      - containers/**
+      - make/terraform.mk
+      - make/containers.mk
+      - .github/workflows/terraform.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  terraform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Is the infra image published?
+        id: lock
+        run: |
+          if grep -E -q '^POLYCLOUD_INFRA_IMAGE := ghcr\.io/andreibadescu/polycloud-infra@sha256:[0-9a-f]{64}$' \
+            containers/images.lock; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build the infra image, until the first publish
+        if: steps.lock.outputs.published != 'true'
+        run: make images-build IMAGE=infra CONTAINER_CLI=docker
+      - name: fmt, validate and test
+        run: make terraform-check CONTAINER_CLI=docker

@@ -1,0 +1,14 @@
+tools:
+  fixture-file:
+    image: fixture
+    version: 1.37.3
+    released: 2026-11-25
+    source: https://github.com/kubernetes/kubernetes/releases/tag/v1.37.3
+    amd64:
+      url: https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl.sha256
+      sha256: 0000000000000000000000000000000000000000000000000000000000000000
+      checksum_source: https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl.sha256
+    arm64:
+      url: https://dl.k8s.io/release/v1.37.3/bin/linux/arm64/kubectl.sha256
+      sha256: 0000000000000000000000000000000000000000000000000000000000000000
+      checksum_source: https://dl.k8s.io/release/v1.37.3/bin/linux/arm64/kubectl.sha256

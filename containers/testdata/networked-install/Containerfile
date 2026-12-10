@@ -1,0 +1,11 @@
+# Fixture: seven networked RUN lines that match no template. The gate fails each one, for network-run.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN pip install requests==2.32.3
+RUN apt-get update -Q --error-on=any
+RUN apt-get update -q --error-on=any --snapshot 20990101T000000Z
+RUN apt-get install --download-only -q -y --no-install-recommends '-oAPT::Get::Download-Only=false' ca-certificates=20250419+deb13u1
+RUN apt-get install --download-only -q -y --no-install-recommends ca-certificates=1$IFS-o
+RUN apt-get install --download-only -q -y --no-install-recommends =no
+RUN pip install requests==2.32.3 && true --network=none

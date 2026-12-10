@@ -1,0 +1,46 @@
+# The go image: the Go toolchain for the project tools (decision 0007). Every line is one of the pin gate's exact
+# forms, and every step that runs downloaded code runs with no network (dev-images plan 3.3 and 3.5).
+
+# Download stage: fetch and verify Go, then unpack it offline.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS download
+ARG DEBIAN_FRONTEND=noninteractive
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q --error-on=any
+RUN apt-get install --download-only -q -y --no-install-recommends ca-certificates=20250419+deb13u1 curl=8.14.1-2+deb13u7 unzip=6.0-29+deb13u1
+RUN --network=none apt-get install --no-download -q -y --no-install-recommends ca-certificates=20250419+deb13u1 curl=8.14.1-2+deb13u7 unzip=6.0-29+deb13u1
+COPY scripts/fetch.sh /usr/local/libexec/polycloud/fetch.sh
+COPY pins.yaml /usr/local/libexec/polycloud/pins.yaml
+COPY keys /usr/local/libexec/polycloud/keys
+RUN /usr/local/libexec/polycloud/fetch.sh go /out/go
+RUN --network=none tar -xzf /out/go -C /usr/local && chown -R root:root /usr/local/go
+
+# Final stage: the same base, the pinned OS packages from the snapshot, and Go.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ARG TARGETARCH
+ARG DEBIAN_FRONTEND=noninteractive
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN rm -f /etc/apt/apt.conf.d/docker-clean
+RUN --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get update -q --error-on=any
+RUN --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get install --download-only -q -y --no-install-recommends ca-certificates=20250419+deb13u1
+RUN --network=none --mount=type=cache,id=apt-lists-$TARGETARCH,target=/var/lib/apt/lists,sharing=locked --mount=type=cache,id=apt-cache-$TARGETARCH,target=/var/cache/apt,sharing=locked apt-get install --no-download -q -y --no-install-recommends ca-certificates=20250419+deb13u1 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+COPY scripts/cache-init.sh /usr/local/libexec/polycloud/cache-init
+COPY --from=download /usr/local/go /usr/local/go
+RUN --network=none groupadd --gid 10001 polycloud && useradd --uid 10001 --gid 10001 --home-dir /home/polycloud --create-home --shell /bin/bash polycloud
+RUN --network=none /usr/local/libexec/polycloud/cache-init && mkdir -p /work
+ENV LANG=C.UTF-8
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/go/bin
+ENV GOTOOLCHAIN=local
+ENV GOPROXY=https://proxy.golang.org
+ENV GOSUMDB=sum.golang.org
+ENV GOFLAGS=-buildvcs=false
+ENV CGO_ENABLED=0
+ENV GOMODCACHE=/cache/go/mod
+ENV GOCACHE=/cache/go/build
+LABEL org.opencontainers.image.source="https://github.com/andreibadescu/polycloud"
+LABEL org.opencontainers.image.description="Polycloud go image: the Go toolchain for the project tools"
+USER 10001:10001
+RUN --network=none go telemetry off
+WORKDIR /work
+CMD ["bash"]

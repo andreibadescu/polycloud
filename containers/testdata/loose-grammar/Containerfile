@@ -1,0 +1,22 @@
+# Fixture: one stage, not named download, with seventeen cases that fit no line form. The gate fails it
+# eighteen times, for grammar, since the continuation counts twice.
+# docker.io/library/debian:trixie-20261123-slim released 2026-11-23
+FROM docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+COPY testdata/young-pin/pins.yaml /usr/local/libexec/polycloud/pins.yaml
+COPY scripts/patch.sh /usr/local/libexec/polycloud/fetch.sh
+COPY scripts/fetch.sh /usr/local/libexec//polycloud/fetch.sh
+COPY scripts/fetch.sh /usr/local/./libexec/polycloud/fetch.sh
+COPY testdata/loose-grammar /usr/local/libexec
+COPY --from=download /usr/local/go /usr/local/go
+# syntax=docker/dockerfile:1
+RUN --network=none true \
+&& true
+RUN --network=none true \ 
+run --network=none true
+COPY --link --from=docker.io/library/busybox:1.37 /bin/busybox /tmp/
+RUN --network=none --mount=type=bind,from=docker.io/library/busybox:1.37,target=/b true
+RUN --network=none --"mount=type=bind,from=docker.io/library/busybox:1.37,target=/b" true
+ADD ht"tp"s:/""/example.com/tool /tmp/tool
+RUN --network=none ["true"]
+RUN --network=none true ; true
+RUN --network=none --mount=type=bind,from=download,source=/out/azure-cli,target=/tmp/azure-cli.deb true

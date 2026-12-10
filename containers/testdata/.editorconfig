@@ -1,0 +1,3 @@
+# Keeps the trailing space that one loose-grammar case needs. This file takes precedence over the root one.
+[loose-grammar/Containerfile]
+trim_trailing_whitespace = false

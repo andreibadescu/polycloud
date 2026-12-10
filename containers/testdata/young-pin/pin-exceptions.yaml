@@ -1,0 +1,7 @@
+exceptions:
+  - pin: docker.io/library/debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    advisory: https://example.com/advisories/fixture-base
+  - pin: apt-snapshot@20990101T000000Z
+    advisory: https://example.com/advisories/fixture-snapshot
+  - pin: example.com/module@v1.2.3
+    advisory: https://example.com/advisories/fixture-module
