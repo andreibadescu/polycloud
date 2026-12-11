@@ -1,0 +1,36 @@
+# Invalid fixture: contracts/examples/cleanup/aws.yaml with a refusal code with a space (cleanup-core plan 3.5).
+# internal/schema TestCleanupInvalid asserts its exact errors.
+version: 1
+provider: aws
+delete_enabled: false
+billable_types:
+  - "ec2:instance"
+  - "ec2:natgateway"
+  - "ec2:volume"
+  - "ec2:elastic-ip"
+  - "elasticloadbalancing:loadbalancer"
+exclusions:
+  - id: default-vpc
+    kind: provider-default
+    type: "ec2:vpc"
+    attribute: is_default
+    equals:
+      - "true"
+  - id: service-linked-roles
+    kind: provider-owned
+    type: "iam:role"
+    attribute: path
+    equals:
+      - "/aws-service-role/"
+  - id: aws-managed-policies
+    kind: provider-owned
+    type: "iam:policy"
+    id_pattern: "^arn:aws:iam::aws:policy/.+$"
+  - id: default-event-bus
+    kind: provider-default
+    type: "events:event-bus"
+    id_pattern: "^arn:aws:events:[a-z0-9-]+:[0-9]{12}:event-bus/default$"
+refusals:
+  - type: "athena:workgroup"
+    codes:
+      - "Invalid Request"

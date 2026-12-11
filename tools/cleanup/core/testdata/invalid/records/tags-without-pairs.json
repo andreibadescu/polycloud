@@ -1,0 +1,1 @@
+{"version": 1, "kind": "record", "id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0", "type": "ec2:instance", "region": "us-east-1", "scope": "session", "name": "pc-aws1-vm-01", "created_at": "2026-12-15T18:05:00Z", "step": 1, "marking": {"source": "tags"}}

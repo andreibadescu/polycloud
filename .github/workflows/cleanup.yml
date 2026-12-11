@@ -1,0 +1,180 @@
+# The cleanup (docs/plans/cleanup-core.md 3.17, design 3.8). Every hour, and when dispatched, the core deletes what
+# has expired in every cloud listed in the LAB_ACTIVE_CLOUDS variable. Once LAB_LAST_SESSION_AT is older than the idle
+# period, or missing while lab resources exist, it wipes the lab, removes its own identities last, and the disable
+# job turns this workflow off. Runbook: docs/runbooks/cleanup.md.
+#
+# The build job holds no cloud credential and can't mint an OIDC token: it builds the core and its adapters in the go
+# image from containers/images.lock, offline, into one tar archive, and passes on the archive's SHA-256. The run job
+# has no checkout, so no repository code is in the job that holds credentials. It checks the downloaded archive
+# against that digest before unpacking it, and runs only the built binaries, whose adapters get their cloud
+# credentials through OIDC in the cleanup environment. Only the disable job may change this workflow's state. The
+# only token is GITHUB_TOKEN, scoped per job, and values reach scripts through env, never as an expression inside a
+# run. Every job and step has a timeout, the steps' at least 3 minutes under their job's, so a hang fails a step and
+# the run emails, instead of a cancelled job that emails nobody.
+name: cleanup
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      fail_test:
+        description: Run a dry run that always fails, to check that the failure email arrives
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: cleanup
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - name: Build the archive
+        id: archive
+        timeout-minutes: 12
+        run: make -s cleanup-archive CONTAINER_CLI=docker > "$RUNNER_TEMP/cleanup.tar"
+      - name: Check and hash the archive
+        id: pack
+        timeout-minutes: 2
+        run: |
+          listing=$(tar -tf "$RUNNER_TEMP/cleanup.tar")
+          grep -qxF 'bin/cleanup' <<< "$listing" || { echo "the archive holds no bin/cleanup"; exit 1; }
+          sha256=$(sha256sum "$RUNNER_TEMP/cleanup.tar" | cut -d ' ' -f 1)
+          [[ $sha256 =~ ^[0-9a-f]{64}$ ]] || { echo "the archive's SHA-256 isn't 64 hexadecimal characters"; exit 1; }
+          echo "sha256=$sha256" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        timeout-minutes: 3
+        with:
+          name: cleanup-binaries
+          path: ${{ runner.temp }}/cleanup.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: cleanup
+    permissions:
+      id-token: write
+      actions: read
+    outputs:
+      self_removal: ${{ steps.cleanup.outputs.self_removal }}
+      fail_test: ${{ steps.failtest.outputs.fail_test }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        timeout-minutes: 3
+        with:
+          name: cleanup-binaries
+          path: ${{ runner.temp }}/archive
+      - name: Verify and unpack
+        timeout-minutes: 2
+        env:
+          ARCHIVE_SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          # verify-unpack: begin
+          [[ $ARCHIVE_SHA256 =~ ^[0-9a-f]{64}$ ]] || { echo "the build job's digest isn't 64 hex characters"; exit 1; }
+          actual=$(sha256sum "$RUNNER_TEMP/archive/cleanup.tar" | cut -d ' ' -f 1)
+          [ "$actual" = "$ARCHIVE_SHA256" ] || { echo "the archive doesn't match the build job's digest"; exit 1; }
+          mkdir "$RUNNER_TEMP/cleanup"
+          tar -x -f "$RUNNER_TEMP/archive/cleanup.tar" -C "$RUNNER_TEMP/cleanup"
+          # verify-unpack: end
+      - name: Clean up
+        id: cleanup
+        if: inputs.fail_test != true
+        timeout-minutes: 50
+        env:
+          LAB_LAST_SESSION_AT: ${{ vars.LAB_LAST_SESSION_AT }}
+          LAB_ACTIVE_CLOUDS: ${{ vars.LAB_ACTIVE_CLOUDS }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/cleanup/bin/cleanup" run --root "$RUNNER_TEMP/cleanup"
+      - name: Failure test
+        id: failtest
+        if: inputs.fail_test == true
+        timeout-minutes: 50
+        env:
+          LAB_LAST_SESSION_AT: ${{ vars.LAB_LAST_SESSION_AT }}
+          LAB_ACTIVE_CLOUDS: ${{ vars.LAB_ACTIVE_CLOUDS }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/cleanup/bin/cleanup" run --root "$RUNNER_TEMP/cleanup" --fail-test
+
+  # The final job: after the core wrote self_removal=true, even if the run job then failed.
+  disable:
+    needs: run
+    if: always() && needs.run.outputs.self_removal == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Disable this workflow
+        timeout-minutes: 8
+        run: |
+          # disable: begin
+          workflow="repos/$GITHUB_REPOSITORY/actions/workflows/cleanup.yml"
+          for attempt in 1 2 3 4 5; do
+            if timeout 30 gh api --method PUT "$workflow/disable" > /dev/null; then
+              echo "cleanup.yml disabled"
+              exit 0
+            fi
+            state=$(timeout 30 gh api "$workflow" --jq .state || true)
+            if [ "$state" = disabled_manually ]; then
+              echo "cleanup.yml is disabled"
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              sleep 20
+            fi
+          done
+          echo "cleanup.yml could not be disabled in 5 attempts: disable it by hand (docs/runbooks/cleanup.md)"
+          exit 1
+          # disable: end
+      # Disabling a workflow doesn't cancel its runs that are already waiting, which would start after the identities
+      # are gone and only fail. Best effort.
+      - name: Cancel this workflow's waiting runs
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          workflow="repos/$GITHUB_REPOSITORY/actions/workflows/cleanup.yml"
+          for status in queued waiting pending; do
+            ids=$(timeout 30 gh api "$workflow/runs?status=$status&per_page=100" --jq '.workflow_runs[].id') ||
+              { echo "could not list the $status runs"; continue; }
+            while read -r id; do
+              [[ $id =~ ^[0-9]+$ ]] || continue
+              timeout 30 gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" > /dev/null ||
+                echo "could not cancel run $id"
+            done <<< "$ids"
+          done
+
+  # Shows, in the fail_test dispatch, that a failed run job's outputs reach a later job, as the disable job needs.
+  output-probe:
+    needs: run
+    if: always() && needs.run.outputs.fail_test == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: The failed run job's output arrived
+        timeout-minutes: 2
+        run: echo "fail_test=true arrived from the failed run job, so the disable job's condition can see self_removal"

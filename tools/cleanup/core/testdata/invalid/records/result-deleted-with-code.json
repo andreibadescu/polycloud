@@ -1,0 +1,1 @@
+{"version": 1, "kind": "result", "id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0", "outcome": "deleted", "code": "InvalidRequestException"}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreibadescu/polycloud/blob/main/contracts/cleanup.schema.json",
+  "title": "Cleanup contract",
+  "description": "Each contracts/cleanup-<cloud>.yaml, owned by that cloud's adapter package: the deletion switch, the types that may be deleted when unmarked, the exclusions, and the error codes per type that mark a provider default that can't be deleted (design 3.8; decisions 0008 and 0012; docs/plans/cleanup-core.md 3.5). Patterns are anchored Go regular expressions without a backslash, which the core checks beyond this schema. Polycloud JSON Schema profile (docs/plans/naming-tags.md 3.4).",
+  "type": "object",
+  "required": ["version", "provider"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "provider": {
+      "description": "The cloud code: <cloud> of contracts/cleanup-<cloud>.yaml.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]{1,11}$"
+    },
+    "delete_enabled": {
+      "description": "The switch. Absent means off: nothing is deleted in this cloud.",
+      "type": "boolean"
+    },
+    "billable_types": {
+      "description": "The provider types that may be deleted when unmarked; absent means none.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:/]{0,199}$"
+      }
+    },
+    "exclusions": {
+      "description": "Objects never deleted, whatever their marking: a record of the type matching every matcher given.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "type"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["pre-existing", "provider-owned", "provider-default"]
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:/]{0,199}$"
+          },
+          "id_pattern": {
+            "description": "A regular expression the record's id must match.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          },
+          "name_pattern": {
+            "description": "A regular expression the record's name must match.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          },
+          "attribute": {
+            "description": "The record attribute that equals, pattern or equals_account tests.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "equals": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          },
+          "equals_account": {
+            "description": "The attribute equals this identifier in contracts/accounts/<cloud>.yaml.",
+            "type": "string",
+            "enum": ["account_id", "tenant_id", "subscription_id", "owner_object_id", "billing_account_id"]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "refusals": {
+      "description": "Per type, the provider error codes that mark a default that can't be deleted, each recorded from a fixture. They only ever move unmarked objects aside.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "codes"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:/]{0,199}$"
+          },
+          "codes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:]{0,127}$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

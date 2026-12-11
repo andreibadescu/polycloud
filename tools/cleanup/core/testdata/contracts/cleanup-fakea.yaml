@@ -1,0 +1,15 @@
+# The fake cloud fakea's cleanup contract, for the cleanup core's end-to-end tests (docs/plans/cleanup-core.md 3.15).
+# The harness copies it into each test's root, with the switch turned on, off or removed and refusals added per test.
+version: 1
+provider: fakea
+delete_enabled: true
+billable_types:
+  - "fake:vm"
+  - "fake:disk"
+exclusions:
+  - id: service-roles
+    kind: provider-owned
+    type: "fake:service-role"
+    attribute: path
+    equals:
+      - "/service-role/"

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreibadescu/polycloud/blob/main/contracts/inventory-record.schema.json",
+  "title": "Cleanup adapter message",
+  "description": "One JSON Lines message between the cleanup core and a cloud's adapter, the executable cleanup-<cloud> next to the core (design 3.8; docs/plans/cleanup-core.md 3.4). The core runs cleanup-<cloud> inventory --root R --mode hourly|full with stdin the null device, which prints record lines and then one end with their count; cleanup-<cloud> delete --root R --mode hourly|wipe|destroy, which reads the delete lines of one wipe step until EOF and prints one result per request, in any order, then one end with their count; and cleanup-<cloud> self-remove --root R with stdin the null device, which prints one step line per self-removal step, in order, then one end. Polycloud JSON Schema profile (docs/plans/naming-tags.md 3.4).",
+  "type": "object",
+  "required": ["version", "kind"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["record", "end", "delete", "result", "step"]
+    },
+    "id": {
+      "description": "The provider's full identifier, unique in one inventory. Never printed, only hashed.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "type": {
+      "description": "The provider's type string, as the cleanup contract writes it.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:/]{0,199}$"
+    },
+    "region": {
+      "description": "The object's region, or global.",
+      "type": "string",
+      "pattern": "^[a-z0-9]([-a-z0-9]{0,62}[a-z0-9])?$"
+    },
+    "scope": {
+      "description": "The scope of design 3.6 the object sits in, by the adapter's rule for its cloud.",
+      "type": "string",
+      "enum": ["session", "persistent"]
+    },
+    "name": {
+      "description": "A record's display name, or a self-removal step's name.",
+      "type": "string",
+      "maxLength": 1024
+    },
+    "created_at": {
+      "description": "When the provider created the object, where its API says.",
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "step": {
+      "description": "The wipe step of design 2.3: 1 session resources, 2 persistent data and exports, 3 budgets, alerts and policies, 4 the inventory resources, 5 the other identities, 6 the cleanup's own trust, 7 its own identity.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+    },
+    "deleting": {
+      "description": "A deletion is already in progress.",
+      "type": "boolean"
+    },
+    "marking": {
+      "description": "Where the lab's marking would be: provider tags or labels, an Azure policy assignment's string metadata entries, the whole description field, the name itself for the fallback-name types, or none.",
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["tags", "metadata", "description", "name", "none"]
+        },
+        "pairs": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[a-z][-a-z0-9_]{0,62}$"},
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"source": {"const": "tags"}}, "required": ["source"]},
+          "then": {"required": ["pairs"], "not": {"anyOf": [{"required": ["text"]}]}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "metadata"}}, "required": ["source"]},
+          "then": {"required": ["pairs"], "not": {"anyOf": [{"required": ["text"]}]}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "description"}}, "required": ["source"]},
+          "then": {"required": ["text"], "not": {"anyOf": [{"required": ["pairs"]}]}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "name"}}, "required": ["source"]},
+          "then": {"not": {"anyOf": [{"required": ["pairs"]}, {"required": ["text"]}]}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "none"}}, "required": ["source"]},
+          "then": {"not": {"anyOf": [{"required": ["pairs"]}, {"required": ["text"]}]}}
+        }
+      ]
+    },
+    "attributes": {
+      "description": "Only what the cloud's exclusions match. Never printed.",
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,31}$"},
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "count": {
+      "description": "An end's number of records or results.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["deleted", "absent", "pending", "error", "ok"]
+    },
+    "code": {
+      "description": "The provider's error code, never its message.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][-A-Za-z0-9_.:]{0,127}$"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "record"}}, "required": ["kind"]},
+      "then": {
+        "required": ["id", "type", "region", "scope", "name", "step", "marking"],
+        "not": {"anyOf": [{"required": ["count"]}, {"required": ["outcome"]}, {"required": ["code"]}]}
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "end"}}, "required": ["kind"]},
+      "then": {
+        "required": ["count"],
+        "not": {
+          "anyOf": [
+            {"required": ["id"]},
+            {"required": ["type"]},
+            {"required": ["region"]},
+            {"required": ["scope"]},
+            {"required": ["name"]},
+            {"required": ["created_at"]},
+            {"required": ["step"]},
+            {"required": ["deleting"]},
+            {"required": ["marking"]},
+            {"required": ["attributes"]},
+            {"required": ["outcome"]},
+            {"required": ["code"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "delete"}}, "required": ["kind"]},
+      "then": {
+        "required": ["id", "type", "region", "step"],
+        "not": {
+          "anyOf": [
+            {"required": ["scope"]},
+            {"required": ["name"]},
+            {"required": ["created_at"]},
+            {"required": ["deleting"]},
+            {"required": ["marking"]},
+            {"required": ["attributes"]},
+            {"required": ["count"]},
+            {"required": ["outcome"]},
+            {"required": ["code"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "result"}}, "required": ["kind"]},
+      "then": {
+        "required": ["id", "outcome"],
+        "properties": {"outcome": {"enum": ["deleted", "absent", "pending", "error"]}},
+        "not": {
+          "anyOf": [
+            {"required": ["type"]},
+            {"required": ["region"]},
+            {"required": ["scope"]},
+            {"required": ["name"]},
+            {"required": ["created_at"]},
+            {"required": ["step"]},
+            {"required": ["deleting"]},
+            {"required": ["marking"]},
+            {"required": ["attributes"]},
+            {"required": ["count"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "step"}}, "required": ["kind"]},
+      "then": {
+        "required": ["name", "outcome"],
+        "properties": {
+          "name": {"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+          "outcome": {"enum": ["ok", "error"]}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["id"]},
+            {"required": ["type"]},
+            {"required": ["region"]},
+            {"required": ["scope"]},
+            {"required": ["created_at"]},
+            {"required": ["step"]},
+            {"required": ["deleting"]},
+            {"required": ["marking"]},
+            {"required": ["attributes"]},
+            {"required": ["count"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "result"}, "outcome": {"const": "error"}}, "required": ["kind", "outcome"]},
+      "then": {"required": ["code"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "step"}, "outcome": {"const": "error"}}, "required": ["kind", "outcome"]},
+      "then": {"required": ["code"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "result"}, "outcome": {"const": "deleted"}}, "required": ["kind", "outcome"]},
+      "then": {"not": {"anyOf": [{"required": ["code"]}]}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "result"}, "outcome": {"const": "absent"}}, "required": ["kind", "outcome"]},
+      "then": {"not": {"anyOf": [{"required": ["code"]}]}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "result"}, "outcome": {"const": "pending"}}, "required": ["kind", "outcome"]},
+      "then": {"not": {"anyOf": [{"required": ["code"]}]}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "step"}, "outcome": {"const": "ok"}}, "required": ["kind", "outcome"]},
+      "then": {"not": {"anyOf": [{"required": ["code"]}]}}
+    }
+  ]
+}
