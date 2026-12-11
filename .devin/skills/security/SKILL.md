@@ -34,9 +34,10 @@ description: "Security knowledge for Polycloud: scope, boundaries, decisions so 
   BuildKit's reader can't be mirrored. It takes instructions in any case and indented, `syntax` directives in any
   spelling and as `// syntax=`, continues after `\` plus trailing blanks or CR, joins continued lines with no
   separator and skips comment lines inside them, reads every leading `--` word as a flag in any order with quotes
-  and `\` stripped, and pulls the image a `--from` names when it isn't a stage. apt reads command-line options
-  (`-o`, `-c`, `--snapshot`) after `apt.conf.d`, so a command's start doesn't bound it (BuildKit `parser.go`,
-  `split_command.go`, `bflag.go`; apt.conf(5)).
+  and `\` stripped, splits a `--mount` value as CSV with its keys in any case and the last repeated key winning, and
+  pulls the image a `--from` names when it isn't a stage. apt reads command-line options (`-o`, `-c`, `--snapshot`)
+  after `apt.conf.d`, so a command's start doesn't bound it (BuildKit `parser.go`, `split_command.go`, `bflag.go`,
+  `commands_runmount.go`; apt.conf(5)).
 - **gcloud checksums** (dev-images plan section 4): Google publishes SHA-256 values only for the latest release's
   unversioned archives, and they have been wrong before. A versioned archive is pinned by the SHA-256 measured on
   its HTTPS download, once Google's storage record matches the file (an anonymous `HEAD` on
@@ -54,19 +55,31 @@ Checked in December 2026.
   older than the current releases on 2026-11-14 (actionlint issue #779). The issue is a freshness report and names no
   advisory, and no vulnerability scan of the image has been checked. Run it only as `make lint` does: no network, the
   worktree read-only, user 65534 and no environment (`Makefile`; repo-skeleton plan, section 8).
-- **Signing and SBOMs:** cosign 3.1.5 and earlier accepted an attestation as a signature (GHSA-8984-84r5-8mvx), and
-  `sigstore/cosign-installer` 4.1.4 installs 3.1.5 by default, so pin `cosign-release` to v3.1.6 or later. GitHub's
-  SPDX SBOM attestations have the type `https://spdx.dev/Document/v2.3`, which cosign's unversioned `spdxjson`
-  alias doesn't match (anchore/syft#3959, actions/attest-sbom#145). `actions/attest` refuses an SBOM over 16 MiB,
-  and Syft lists every package-owned file by default (`src/sbom.ts`; dev-images plan 3.11). The cosign image is
-  distroless with no shell (only `-dev` has busybox), so decode its output in another container
-  (sigstore/cosign#3250, #3361).
+- **Signing and SBOMs:** cosign 3.1.5 and earlier accepted an attestation as a signature (GHSA-8984-84r5-8mvx, medium),
+  and `sigstore/cosign-installer` 4.1.4 installs 3.1.5 by default, so pin `cosign-release` to v3.1.6 or later. That
+  advisory exists only as a sigstore/cosign repository advisory, absent from GitHub's global advisory database, so a
+  lookup there misses it (measured 2026-12-10). GitHub's SPDX SBOM attestations have the type
+  `https://spdx.dev/Document/v2.3`, which cosign's unversioned `spdxjson` alias doesn't match (anchore/syft#3959,
+  actions/attest-sbom#145). `actions/attest` refuses an SBOM over 16 MiB, and Syft lists every package-owned file by
+  default (`src/sbom.ts`; dev-images plan 3.11). The cosign image is distroless with no shell (only `-dev` has busybox),
+  so decode its output in another container (sigstore/cosign#3250, #3361).
 - A commit SHA under a GitHub repository's URL can come from a fork, so check that a branch or tag of the original
   repository contains it, for example with the commits API and `sha=main` (GitHub Docs on forks; imposter commits).
 - The AWS CLI's PGP key in `containers/keys/aws-cli.asc` expires 2027-07-01 (AWS install guide, aws/aws-cli#10474).
   When AWS renews it, update the key and `pgp_fingerprint` in `containers/pins.yaml` from the guide (dev-images
   plan, section 9 item 5).
 - Apple `container` advisories and its minimum version: skill `dev-containers`, "Runtimes on the Mac".
+- **HCSEC-2026-64** (HashiCorp, 7 December 2026, updated 8 and 9 December, investigation open): malicious activity in
+  HashiCorp's CI from 5 December. HashiCorp says its signing key wasn't exfiltrated and its providers were verified for
+  release integrity; Aikido and SafeDep, not the bulletin, report credentials leaving the aws, azurerm and google
+  provider repositories' CI. naming-tags pins only releases published before 2026-12-05 and checks each lock's signer
+  (skill `terraform`, "Versions"). Read the bulletin's latest update before any lock write or HashiCorp pin, and stop if
+  it names Terraform or any HashiCorp provider release as affected, or changes its advice on published releases
+  (naming-tags plan section 4, sources H1 to H3).
+- **Betterleaks:** `scan.sh` relies on v1.10.1 behaviour measured in the secret-scanning plan (3.3, 3.4 step 8, V0): the
+  refusal of a linked worktree whose git directory isn't one of `<common>/worktrees/*`, unless
+  `--trust-local-git-config` is given; dropped `GIT_*` variables; colour codes without `--no-color`; no commits-scanned
+  line; and exit 1 on a scan error even with findings. A bump measures them again.
 
 ## Gotchas
 

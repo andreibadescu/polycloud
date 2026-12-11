@@ -13,7 +13,9 @@ description: "Procedure for the code reviewer. Reviews a work package's diff aga
 
 ## Check
 
-1. **Matches the plan:** names, versions, values and files. Any deviation is explained.
+1. **Matches the plan:** names, versions, values and files. Any deviation is explained. A skill restates plan and
+   decision rules in short form and can leave out their named exceptions, so check a skill's wording, whether the
+   diff edits it or the code is judged by it, against the source rule and its exceptions.
 2. **Correct:** logic, edge cases, failure handling and resource lifecycle (create, update, destroy).
 3. **Secure:**
    - no secrets;

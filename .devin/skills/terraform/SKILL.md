@@ -33,7 +33,18 @@ The owner decided on 2026-12-09:
 ## Versions
 
 - Terraform and every provider and module are pinned exactly, to releases at least 7 days old.
-- `.terraform.lock.hcl` is committed, with hashes for darwin_arm64, linux_arm64 and linux_amd64.
+- `.terraform.lock.hcl` is committed, with hashes for darwin_arm64, linux_arm64 and linux_amd64, in every module
+  that declares `required_providers`, not only in stacks. Terraform writes a lock only in the directory where `init`
+  runs (HashiCorp's dependency lock file docs), and `terraform.sh` runs `init -lockfile=readonly` in every module,
+  but `terraform-lock-patch` writes a lock only where the module's own files name `required_providers`. So a module
+  that gets providers only through its children declares them itself (`containers/scripts/terraform.sh`).
+- **Who signed a provider:** Terraform installs a package signed by any key the registry names for the release, and
+  only labels it `signed by HashiCorp`, `signed by a HashiCorp partner` or `self-signed`. So when a lock is written,
+  every `- Retrieved <provider> <version> for <platform> (...)` line that `make -s terraform-lock-patch` prints for a
+  `hashicorp/` provider ends `(signed by HashiCorp)`, one per platform and module. Only these lines count:
+  `providers lock` always downloads, while `init` from the `infra` image's plugin cache (`TF_PLUGIN_CACHE_DIR` on
+  the worktree's `-tf` volume) prints `- Using ... from the shared cache directory`, with no signer (plugin signing
+  docs, hashicorp/terraform#32780; naming-tags plan section 4 and V5). Context: HCSEC-2026-64 in skill `security`.
 - The AWS provider accepts `aws login` credentials from 6.23.0 (AWS Prescriptive Guidance, Terraform AWS Provider
   best practices).
 
@@ -52,6 +63,20 @@ The owner decided on 2026-12-09:
   3.8; `init_run.go`, hashicorp/terraform#33726).
 - With `-lockfile=readonly`, a missing or incomplete lock fails `init` without naming the module, even with
   `-chdir`, so a script that loops over modules prints the name (measured, Terraform 1.17.3, 2026-12-10).
+- `make terraform-lock-patch` downloads every provider package again for each platform and module, so it is slow:
+  more than 15 minutes for naming-tags' three providers (measured 2026-12-10). Plan the wait and any timeout.
+- **Writing modules and tests** (measured, Terraform 1.17.3, 2026-12-11):
+  - A list never equals a tuple literal: `tolist(["a"]) == ["a"]` is `false`. Tests compare `jsonencode` of both.
+  - `yamldecode` reads YAML 1.1 booleans: an unquoted `on` is `true` as a value, and `"true"` as a key. Contracts
+    quote such strings (naming-tags plan 3.3).
+  - Some functions, `contains` among them, return an unknown value for an untyped `null` instead of failing, and a
+    precondition whose condition is unknown passes the plan and waits for apply. Convert every value read from a
+    contract or an `any` input first, with a typed fallback such as `tostring(null)` (`infra/modules/naming`).
+  - `range` refuses more than 1024 elements.
+  - A test run's asserts are still evaluated after its `expect_failures` failure, so a failing run can assert the
+    exact errors.
+  - An absolute module source is copied into `.terraform/modules/<name>`, so `path.module` is the copy and a path
+    that climbs out of the module breaks; a test `run` block refuses it. Use `./` or `../` sources.
 - **Free to run:** `fmt`, `validate` and `plan` are free.
 - **Approved spend only:** `apply` against a cloud runs only within an approved spend request. Every session ends
   with `destroy` and the leftover check.

@@ -117,6 +117,10 @@ Decided in 0006 (design 2.10, 3.10):
   `sh`, and `make lint` runs it as `--user 65534:65534` anyway (`Makefile`; repo-skeleton plan V5.4).
 - GNU Make 3.81, macOS's `/usr/bin/make`, limits every `Makefile` and `make/*.mk`: see "Checked facts" and
   "Gotchas" in skill `developer-platform`.
+- Docker Hub answered anonymous requests with `ratelimit-limit: 100;w=3600`: 100 pulls in a one-hour window, not
+  in 6 hours (measured 2026-12-10).
+- `make images-verify` runs six cosign containers, one per check, each taking 2 to 3 minutes on the Mac: about
+  17 minutes in all (measured 2026-12-10). Plan QA time and timeouts for it.
 
 Checked 2026-12-10, with Apple `container` 1.7.1:
 
@@ -153,7 +157,9 @@ Checked 2026-12-10, with Apple `container` 1.7.1:
   settings, not only `update`. The images read them from `containers/apt/80polycloud-snapshot`, which also fetches
   the snapshot over HTTP, since the base has no CA certificates (measured). A source's own `Snapshot:` line
   overrides `APT::Snapshot`, and `Snapshot: disable` uses the live archive, so `debian.sources` stays the only
-  source (apt-get(8), sources.list(5); dev-images plan 3.3).
+  source (apt-get(8), sources.list(5); dev-images plan 3.3). apt reads an `apt.conf.d` file only when its name has
+  no extension or `.conf`, holds only letters, digits, `-`, `_` and `.`, and doesn't start with `.`; it skips any
+  other, at most with a notice (apt.conf(5), apt `fileutl.cc`).
 - **VPNs:** a container on the default network doesn't reliably reach what the Mac routes through a VPN, the
   tailnet included, and a Tailscale exit node can break container egress until fixed by hand (#1307, #1519, #1881,
   #2529). Every upstream failing at once while the Mac is online is this, not an outage: stop and report
