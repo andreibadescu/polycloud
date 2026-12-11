@@ -2,7 +2,8 @@
 
 - **Status:** accepted (revised in fix round 1, in fix round 2 for the GHCR visibility step of O-3, in fix round 6,
   which made that step conditional, and in fix round 13, which put the unpinned-image fixture under
-  `containers/testdata/`, where `pin-check` skips it (design 3.1), 2026-12-09)
+  `containers/testdata/`, where `pin-check` skips it (design 3.1), 2026-12-09; amended in design amendment 1,
+  December 2026: dev containers never have a network)
 - **Date:** December 2026
 - **Design:** [foundations](../architecture/foundations.md), sections 2.10 and 3.10
 
@@ -46,7 +47,20 @@
   - they mount only the worktree and named caches. Never state, CLI configuration or keys;
   - they have CPU and memory limits;
   - ports are published on localhost only;
-  - they get no credentials.
+  - they get no credentials;
+  - they never get a network, and no variable or flag gives them one (the owner's decision 2.12 of 2026-12-10, in
+    the `dev-images` plan, sections 3.2 item 4 and 3.14). QA measured that the default network reaches the home
+    router, the homelab on the LAN, the tailnet and the Mac's own services, while untrusted package code may run in a
+    dev container (SEC-9, CON-3).
+- **Networked container runs** are only one-shot runs, each its own make target, in which only a pinned tool or a
+  committed script runs and no downloaded code runs (`dev-images` plan, section 3.14):
+  - `terraform-init`, `terraform-lock-patch`, `images-public` and `images-verify`, and the image builds' download
+    steps;
+  - `make pin-check`, whose fenced network on the Mac the owner allowed on 2026-12-10 (design 3.10, exception 2).
+
+  Code they download is built, tested and run only with no network. Each new networked line is reviewed by the
+  security engineer like a mount. The deploy container (decision 0010) is outside this rule: it needs the network to
+  reach the clouds.
 - **A `pin-check` tool proves REPO-4 across the repository,** outside `testdata/` directories, where fixtures
   that break a pin on purpose live (design 3.1), with a fixture for each kind of pin:
   - actions are pinned by full commit SHA;
@@ -69,6 +83,8 @@
 - **Signing with a stored key:** a long-lived secret, contrary to SEC-2.
 - **An update bot with a minimum-age setting:** its commits would break REPO-2's single-author rule. A check that
   only reports keeps the author human.
+- **A network for dev containers when a package opts in:** convenient for installing dependencies, but QA showed
+  the opt-in reaching the LAN, the tailnet and the Mac's services, so the owner removed it (decision 2.12).
 
 ## Consequences
 
@@ -76,3 +92,5 @@
   tested locally.
 - Local builds aren't bit-for-bit identical to CI builds. Only the CI digests are pinned.
 - Each new toolchain image is one small package of its own, and its pins are checked automatically.
+- A later package installs its dependencies in its own one-shot download target, on its own volume, then builds and
+  tests offline.

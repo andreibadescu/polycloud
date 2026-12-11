@@ -1,6 +1,8 @@
 # 0008. Cost guardrails: cleanup on GitHub Actions, gross budgets, FOCUS-based session cost
 
-- **Status:** accepted (revised in fix rounds 8 and 12, 2026-12-09)
+- **Status:** accepted (revised in fix rounds 8 and 12, 2026-12-09; amended in design amendment 1, December 2026:
+  the cost-data lag on Azure pay-as-you-go and the budget alert delays it causes, from the `naming-tags` plan,
+  section 3.13 and section 9 item 15)
 - **Date:** December 2026
 - **Design:** [foundations](../architecture/foundations.md), sections 2.7, 3.7, 3.8 and 3.9
 
@@ -15,7 +17,8 @@
   COST-6 asks for cost per session and per site.
 - A forgotten resource is most likely when the owner has closed the Mac. Cleanup must not depend on the Mac or
   on Terraform state (CON-5).
-- Cost data lags by hours to a day.
+- Cost data lags by hours to a day, and up to 72 hours on Azure pay-as-you-go, so a budget alert can take about
+  2 days for the full topology and up to about 4.4 days for Azure alone (design 2.7, section 4).
 - Budgets include credits by default:
   - AWS `IncludeCredit` defaults to true;
   - Google Cloud includes all credits by default;

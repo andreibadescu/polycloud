@@ -1,7 +1,8 @@
 # 0001. Repository layout and path ownership
 
 - **Status:** accepted
-- **Date:** December 2026; amended December 2026 (no placeholder READMEs, `repo-skeleton` slimmed)
+- **Date:** December 2026; amended December 2026 (no placeholder READMEs, `repo-skeleton` slimmed), and in design
+  amendment 1, December 2026 (git hooks under `tools/` aren't a Go module)
 - **Design:** [foundations](../architecture/foundations.md), section 3.1
 
 ## Context
@@ -30,7 +31,10 @@
   - the top-level `Makefile` includes `make/*.mk`, and each package owns its own fragment. Make runs on the host,
     and its targets only call git, the container CLIs and the cluster tools;
   - each package owns its own `.github/workflows/<area>.yml`.
-- Each project tool is its own module under `tools/<tool>/`.
+- Each project tool is its own module under `tools/<tool>/`. The one exception is a tool made of git hooks, such as
+  `tools/secret-scan/`: git runs hooks on the host, so they are shell scripts that use only git, make and shell
+  built-ins, and the directory has no module (decision 0007; the owner's decision 1 of 2026-12-10 in the
+  `secret-scanning` plan).
 - A package's paths are whole subtrees or single files, and no file has two owners.
 - A new top-level entry needs a change to the design.
 - A directory appears with the first package that puts a file in it. There are no placeholder READMEs: the design's

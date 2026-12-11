@@ -1,7 +1,9 @@
 # Foundations
 
 **Status:** proposed, revised in fix round 13 (2026-12-09), after the owner's decisions O-1 to O-4. Decision records
-0009 to 0013 record all owner and delegated decisions. No decisions are pending.
+0009 to 0013 record all owner and delegated decisions. No decisions are pending. Amended in design amendment 1
+(December 2026) with the decisions taken while planning and building the first packages, each with its source
+(section 7).
 
 The first architecture increment: the repository layout, names, tags, address plan, dev container images, identities,
 the lab's lifecycle (one command to build, one to destroy, deletion after 7 idle days) and the cost guardrails that
@@ -24,7 +26,7 @@ Facts that change are cited as [S*n*] and listed under [Sources](#sources), chec
 | REPO-3 | Everything with an API is code: account settings, budgets, identities and GitHub settings. The only manual steps are those with no API at all, listed with sources in 2.12. |
 | REPO-4 | Images are pinned by digest, tools by version and checksum, GitHub Actions by commit SHA. `pin-check` proves every pin file named in its package, and the 7-day minimum release age. |
 | REPO-5 | Secrets are scanned for in a container by a pre-commit hook (staged changes) and a pre-push hook (unpushed commits), which every `git commit` and `git push` passes as `-c core.hooksPath=tools/secret-scan/hooks` under the `AGENTS.md` commit rule, and by CI over the full history. GitHub's own secret scanning and push protection are on. `.gitignore` keeps state, plans and build output out. |
-| REPO-7 | Dev containers get no credentials and no state. The deploy container is the one exception, one per run (3.10). |
+| REPO-7 | Dev containers get no credentials, no state and no network. The deploy container is the one exception for cloud credentials, one per run. On 2026-12-10 the owner allowed two more exceptions: `pin-check`'s read-only GitHub token in CI, and its fenced network on the Mac. The short-lived GHCR push tokens that `images.yml`'s BuildKit builder receives aren't an owner's exception: they are existing merged behaviour, named in the `pin-check` plan (section 3.14). All three are in 3.10. |
 | REPO-8 | `make create-all` builds the whole lab from empty accounts. `make destroy-all` takes it back to empty accounts. The idle deletion uses the same destroy path (2.3). |
 | PLAT-4 | Every cloud resource, and every GitHub setting with an API, is in a Terraform stack (3.6). |
 | NET-5 | The top-level address plan (3.5), with no overlaps between sites or with the personal homelab. |
@@ -86,7 +88,7 @@ O-3, keeping the active period as strict as before:
 | Where | What runs | When |
 |---|---|---|
 | Mac, host | Only these: git and signing, `make`, the Apple `container` CLI, colima with the Docker CLI, kind and talosctl. `make` targets only call these tools. Never Terraform, a cloud CLI or a cloud credential. | Always |
-| Mac, dev containers (Apple `container` CLI) | Builds, tests, `terraform fmt`, `terraform init -backend=false`, `validate` and `test` with mocked providers, and the project tools against fixtures. No credentials and no state. | Per work package |
+| Mac, dev containers (Apple `container` CLI) | Builds, tests, `terraform fmt`, `terraform init -backend=false`, `validate` and `test` with mocked providers, and the project tools against fixtures. No credentials, no state and no network: only the one-shot runs listed in 3.10 have one. | Per work package |
 | Mac, deploy container (0010) | Interactive sign-ins, the lab identity check, `terraform plan`, `apply` and `destroy`, the leftover check, the cost report, and the wipe when the owner runs `destroy-all` | One container per run (3.7), removed when the run ends |
 | GitHub Actions | CI checks, image builds for both architectures, and the hourly cleanup job, which runs the idle wipe when it is due | On push, and hourly |
 | GitHub repository settings | The `cleanup` environment, secret scanning, Actions permissions, and the variable `LAB_LAST_SESSION_AT` (the idle clock) | Managed as code. Kept after a wipe. |
@@ -294,7 +296,9 @@ Six layers, with the cheapest and fastest first:
 
      Detection needs some spend history
      before it can detect anything (estimate).
-   - Cost data lags by hours to a day (Azure: 8–24 hours [S9]).
+   - Cost data lags by hours to a day (Azure: 8–24 hours [S9], and up to 72 hours on pay-as-you-go [S62]), and
+     budgets are evaluated at most a few times a day. So the full topology's first budget alert can take about
+     2 days, and Azure's own alert up to about 4.4 days on pay-as-you-go (section 4).
 6. **Cap where it's offered.**
    - During the trials, Azure's spending limit and Google Cloud's free trial stop spending at the credit.
    - The AWS Paid plan has no cap.
@@ -411,7 +415,7 @@ chain:
     default networks.
     - Their IDs carry the generation of the build that created them, because project IDs can never be reused
       [S19].
-    - Stacks find the active projects by label.
+    - Stacks find the active projects by label, and tell them apart by the `scope` label (3.4).
 
 ### 2.10 Dev container images
 
@@ -486,8 +490,8 @@ step.
 | `gitops/` | Argo CD's desired state: platform add-ons, tenants, per-cluster overlays | Platform increment |
 | `workloads/<tenant>/<service>/` | Service source code, its Containerfile and its tests | Workload increments |
 | `experiments/{chaos,attacks,load}/<name>/` | Failure experiments (CH-1), attack simulations (SEC-6) and load tests (SC-1) | Later increments |
-| `evidence/runs/<run-id>/`, `evidence/gamedays/<id>/` | Run records; session cost and leftover reports; results and postmortems (REPO-6) | `session-lifecycle` (format), each run (content) |
-| `tools/<tool>/` | Project tools, one Go module each. The cleanup tool is `tools/cleanup/core/` plus one module per adapter, `tools/cleanup/<provider>/`. | Per tool |
+| `evidence/runs/<run-id>/`, `evidence/gamedays/<id>/`, `evidence/incidents/<id>/` | Run records; session cost and leftover reports; game-day results and postmortems (REPO-6); incident postmortems (OBS-5) | `session-lifecycle` (run format), each run, game day or incident (content) |
+| `tools/<tool>/` | Project tools, one Go module each, except a tool made of git hooks (rules below). The cleanup tool is `tools/cleanup/core/` plus one module per adapter, `tools/cleanup/<provider>/`. | Per tool |
 
 **Contracts:**
 
@@ -520,6 +524,16 @@ step.
   index links here rather than repeating the owners.
 - `.gitignore` covers state (`*.tfstate*`), `.terraform/`, plan files and plan JSON, and build output. Only reports
   under `evidence/` are committed.
+- **Git hooks are the one kind of tool that isn't a Go module** (0001, 0007). Git runs hooks on the host, where only
+  the tools of 2.1 exist, so a hook is a POSIX shell script that uses only git, make and shell built-ins, and hands
+  its work to a container through a make target. `tools/secret-scan/` is such a tool: its hooks, the script that runs
+  inside the scanner's image, and the scanner's settings, with no `go.mod`, because the scanner is an upstream binary
+  in its own image. Every other tool under `tools/` is a Go module. Source: the owner's decision 1 of 2026-12-10 in
+  the `secret-scanning` plan (sections 2 and 3.1).
+- **Incident postmortems go in `evidence/incidents/<id>/`,** next to the game days' `evidence/gamedays/<id>/`, so
+  OBS-5's blameless postmortems of game days and real incidents sit in one tree. Each holds the timeline and never a
+  secret value. Runbooks name it: the first is `docs/runbooks/secret-leak.md`. Source: the owner's decision 2 of
+  2026-12-10 in the `secret-scanning` plan (section 2).
 
 ### 3.2 Sites and tenants
 
@@ -564,14 +578,23 @@ pc-<site>[-<tenant>]-<component>[-<qualifier>]
 - **Types that allow only letters and digits** use the same parts without hyphens.
 - **Types scoped inside a named parent with very short limits,** such as AKS node pools, use only
   `<component><index>`, for example `system01`.
-- **Globally unique names** (buckets, storage accounts, key vaults, registries, Google Cloud project IDs) end with
-  a 4-character suffix:
+- **Globally unique names** (buckets, storage accounts, key vaults, registries, Google Cloud project IDs) carry a
+  4-character suffix after the scheme's parts. It ends the name, except in S3 bucket names, where the namespace
+  ending follows it (below):
   - The suffix is derived from a hash of the account scope, plus a generation:
     - for session resources, the session ID;
     - for persistent resources, the ID of the `create` run that built them.
   - So a rebuild after a wipe or a destroy never collides with a reserved or never-reusable name. Key Vault keeps
     names for up to 90 days [S19], and Google Cloud project IDs can never be reused [S19].
   - Consumers find these resources by tag or label, never by recomputing the name.
+- **S3 buckets go in the lab account's regional namespace:** `<scheme name>-<suffix>-<account ID>-<region>-an`, at
+  most 63 characters, where the region is that of the bucket's site in `contracts/sites.yaml`, and the bucket is
+  created in that region. In the lab's regions this leaves 37 characters for the scheme name and its suffix.
+  - Why: only the owning account can create a bucket in its namespace, and a deleted name stays reserved for it
+    [S60]. The suffix's inputs (account IDs and dated run IDs) are public, so in the global namespace anyone could
+    take a coming bucket name first, or a lab bucket's name after a wipe.
+  - The name carries the AWS account ID, which isn't secret [S35] (0011).
+  - Source: the `naming-tags` plan, section 3.10, from that package's owner decision 4.
 - **The module fails the plan when a name exceeds its type's limit. It never truncates.**
 - **Azure resource groups:** one per stack instance, named `pc-<site>-<stack>`.
 - **No secrets or personal data in names.** Names and tags show up in billing data, in public CI logs and in this
@@ -583,7 +606,7 @@ pc-<site>[-<tenant>]-<component>[-<qualifier>]
 |---|---|---|---|
 | AWS load balancer, target group | ≤ 32 | Letters, digits, hyphens | [S18] |
 | AWS IAM role, IAM user | ≤ 64 | | [S31] |
-| S3 bucket | 3–63 | Lowercase letters, digits, hyphens. Global. | [S31] |
+| S3 bucket | 3–63 | Lowercase letters, digits, hyphens. The account regional namespace: ends with `-<account ID>-<region>-an`. | [S31][S60] |
 | Azure storage account | 3–24 | Lowercase letters and digits only. Global. | [S2] |
 | Azure Key Vault | 3–24 | Letters, digits, hyphens, starting with a letter, no consecutive hyphens. Global, and reserved during soft delete. | [S2][S19] |
 | Azure resource group | 1–90 | | [S32] |
@@ -607,13 +630,26 @@ pc-<site>[-<tenant>]-<component>[-<qualifier>]
 | `stack` | `<site>-<stack>`, or `k8s-<cluster name>` for resources a cluster's controllers create | `aws1-network` | Recovering from a lost state (CON-5) |
 | `expires` | `utc-YYYYMMDD-HHMM` for session resources, or `idle` for persistent ones (removed by the idle wipe or `destroy-all`) | `utc-20261215-2300` | Cleanup job |
 
+**Added to some resources only,** by the naming module like the seven (source: the `naming-tags` plan, section 3.11,
+from that package's owner decisions 5 and 2):
+
+| Key | On | Value | Example | Why |
+|---|---|---|---|---|
+| `Name` | Every AWS resource the naming module names, never in the tags it hands to cluster controllers, which name their own resources | The resource's name (3.3) | `pc-aws1-vpc` | Many AWS types (VPCs, subnets, NAT gateways, route tables, instances) take no name argument, and the AWS console shows the `Name` tag as their name |
+| `scope` | Google Cloud projects | `persist` or `lab` | `persist` | Stacks, `cleanup-gcp` and `cost-report` tell the `persist` project (persistent scope) from the `lab` project (session scope, 3.6) by label, never by reading the project ID |
+
+`Name` isn't part of the lab's marking: the cleanup's and cost report's check of live resources ignores it, since
+Karpenter sets its own `Name` on the nodes it creates. `plan-check` accepts `Name` on AWS only and `scope` on Google
+Cloud projects only, and refuses both anywhere else.
+
 **Rules:**
 
 - **Values:** match `[a-z]([-a-z0-9]*[a-z0-9])?` and are at most 63 characters, the rule for Google Cloud project
   labels [S3].
-- **Keys:** lowercase. Azure treats tag names case-insensitively [S2].
+- **Keys:** lowercase. Azure treats tag names case-insensitively [S2]. The one exception is `Name`, set on AWS only,
+  whose tag keys allow it [S1]. Google Cloud label keys can't hold uppercase letters [S3].
 - **At most 10 lab-defined tags per resource,** so the Azure types limited to 15 tags keep room for provider tags
-  [S2].
+  [S2]. The seven plus `Name` or `scope` make at most eight.
 - **`expires` for session resources:** the session's planned end plus a margin, taken from the run record, and
   capped by the cost policy.
 - **`expires=idle`** is allowed only in bootstrap and baseline stacks. The plan check enforces this.
@@ -1022,6 +1058,49 @@ cloud is never taken for an idle one.
   - They have CPU and memory limits.
   - Ports are published on localhost only.
   - They get no credentials.
+  - **They never get a network,** and no variable or flag gives them one. Why: QA measured that the default network
+    reaches the home router, the homelab on the LAN, the tailnet and the Mac's own services, while untrusted package
+    code may run in a dev container (SEC-9, CON-3).
+- **Container runs with a network,** apart from the deploy container (below), which needs it to reach the clouds,
+  are only one-shot runs, each its own make target, in which only a pinned tool or a committed script runs and no
+  downloaded code runs:
+  - the four networked lines `dev-images` already allows: `terraform-init` and `terraform-lock-patch` (Terraform
+    fetches providers and checks them against the lock file's hashes, but doesn't run them), `images-public` (the
+    committed `containers/scripts/check-public.sh`, with curl) and `images-verify` (cosign's verifications);
+  - the image builds' download steps (`apt-get update`, `apt-get install --download-only` and `fetch.sh`);
+  - `make pin-check`, the second named exception below.
+
+  Downloaded code is built, tested and run only in a container with no network. A later package installs its
+  dependencies in a one-shot download target of its own, and each new networked line goes to the security engineer's
+  review, like a new mount. Source: the owner's decision 2.12 of 2026-12-10, in the `dev-images` plan, sections 3.2
+  item 4 and 3.14 (0006).
+- **The named exceptions for credentials and network** (0010). The owner allowed the first two on 2026-12-10. The
+  third isn't an owner's exception: it is existing merged behaviour of `images.yml`, which the `pin-check` plan
+  (section 3.14) names, recorded here unchanged. Besides the deploy container and these three, no container gets a
+  credential. Any further credential needs the owner's own exception, and so does any networked run that doesn't fit
+  the one-shot rule above:
+  1. **In CI only, the `make pin-check` container gets the job's own `GITHUB_TOKEN`,** read-only (`contents: read`),
+     issued per job and never stored, which `pin-check` sends to `api.github.com` alone. Why: anonymous REST API
+     calls are limited to 60 an hour per IP address, GitHub's hosted runners share addresses, and the job's token has
+     a per-repository limit instead [S64]. Nothing long-lived is added (SEC-2). On the Mac it never gets a token.
+  2. **On the Mac, `make pin-check` gets a fenced network,** because its 7-day release-age check reads live release
+     data (its done-when in section 6: "run live in the go container"). The fence:
+     - the committed `go` image by digest, no volume, no ports, the worktree read-only, and no credentials or
+       environment;
+     - only `pin-check` runs, built there offline from a module with no dependencies, so no downloaded code runs;
+     - HTTPS over IPv4 only, to a fixed list of public hosts, refusing private, loopback, link-local, LAN and tailnet
+       addresses, checked on the address actually dialled. IPv4 only, because Apple's `container` gives containers
+       IPv6 [S66] and a home network's IPv6 addresses are global, so no private-range list catches them;
+     - any change to its run line, its image or its egress controls goes to the security engineer's review.
+  3. **`images.yml`'s BuildKit builder container** already receives short-lived, push-scoped GHCR tokens from buildx
+     through the build session, to push the images [S65]. This is existing merged behaviour (`dev-images` plan,
+     section 3.11), named in the `pin-check` plan, section 3.14. No owner decision covers it, and nothing here
+     changes it.
+
+  Sources for the first two: the `pin-check` package's owner decisions 1, 3 and 4 (2026-12-10: item 3 is the
+  orchestrator's, which the owner confirmed in item 4), and the `pin-check` plan, sections 3.14 and 8. REPO-7 in
+  `docs/requirements.md` and the `AGENTS.md` "Containers" rule still name only the deploy container. A separate
+  documentation package rewords them to match.
 - **The deploy container** (0010, 0011), one per run, from the `infra` image:
   - Its mounts, and nothing else:
     - the run's worktree, **read-only**: stack code, `contracts/`, and the prebuilt tool binaries;
@@ -1111,8 +1190,21 @@ All figures are estimates unless a source is cited.
   - Proving a gross budget alert end to end needs a small real spend. Estimated at no more than $1 per cloud.
 - **Worst cases with the guardrails in place,** taking the full topology at about $2 an hour:
   - **Forgotten after a session:** deleted within the margin plus one run. About $6 with a 3-hour margin.
-  - **The cleanup job down as well:** the gross budget and anomaly alerts fire within about a day, even while
-    credits last. About $50.
+  - **The cleanup job down as well:** the full topology's first gross budget alert arrives after about 2 days at
+    worst, even while credits last. About $100. Azure's own alert can take up to about 4.4 days on pay-as-you-go.
+    Each provider's budget cadence sets its delay, at the cost policy's first threshold of 25% of each cloud's share
+    (estimates):
+    - Google Cloud usually alerts first, after about 38 hours (about $76). It calculates actual spend typically
+      within 24 hours and sends budget notifications several times a day, but documents no upper limit on that
+      delay [S63];
+    - AWS after about 51 hours, because it refreshes budgets up to three times a day, 8–12 hours apart [S61]. Since
+      Google's delay has no documented limit, this is the bound for the full topology;
+    - Azure after about 58 hours, and about 106 hours (about 4.4 days) on pay-as-you-go, whose cost data can be up
+      to 72 hours late [S9][S62]. A forgotten Azure-only topology, about $0.67 an hour with no anomaly detection
+      (2.7), costs about $71 by its first alert.
+
+    The worst case doesn't count on anomaly detection, which needs spend history first (2.7). Source: the
+    `naming-tags` plan, section 3.13 and section 9 item 15, from that package's owner decision 3.
   - **A whole forgotten lab:** wiped within 7 days plus one run. Its persistent part costs cents.
 
 **COST-8, what can be proven when:**
@@ -1177,7 +1269,7 @@ cloud proofs marked pending in its handback.
 | **Accepted (O-1):** an idle wipe deletes data and backups after 7 days without a session | A showcase restarts from fresh synthetic data | The warning email a day before. The data is synthetic (APP-7). Setting the idle clock is part of every session. |
 | The cleanup job deletes the wrong thing (a bug) | Session resources, or the whole lab if the idle logic misfires | Dry run until the switch is set. A missing clock while lab resources exist triggers a wipe, which is the cost-safe direction. The warning email a day before every wipe. Fixture tests for every class and for the wipe order. |
 | The cleanup job deletes something that existed before the lab | A broken account | Exclusions are evaluated first and cover what existed before, such as AWS default VPCs and the owner's Azure role assignments, and provider-owned objects by a rule per cloud (3.8). Unmarked objects of a non-billable type, unlisted provider defaults included, are only reported (3.8). The wipe deletes an unmarked object only if it is of a billable type, in an account that is the lab's alone (CON-2). The Azure cleanup assignment's condition refuses deleting the owner's assignments. Identities are deleted only in the wipe. |
-| The cleanup job doesn't run (schedule dropped or disabled, OIDC broken) | Forgotten resources bill until the gross budget or anomaly alerts, about $50 at worst | The leftover check at every session end. The gate refuses a session when the last run is stale, the switch is off, or the workflow isn't active after being enabled. Budgets. The Azure spending limit during the trial. |
+| The cleanup job doesn't run (schedule dropped or disabled, OIDC broken) | Forgotten resources bill until the first gross budget alert: for the full topology after about 2 days at worst, about $100; for an Azure-only topology after up to about 4.4 days on pay-as-you-go, about $71 (section 4) | The leftover check at every session end. The gate refuses a session when the last run is stale, the switch is off, or the workflow isn't active after being enabled. Budgets. The Azure spending limit during the trial. |
 | **Accepted, unverified:** GitHub doesn't document whether enabling an active workflow resets its 60-day inactivity timer | If the last repository activity was more than 60 days before a wipe falls due, the schedule may already be off, and the idle wipe doesn't run until the next session or `create-all` enables it again | Every session start and `create-all` enables the workflow (2.7). Gross budget alerts continue. No push is required. |
 | **Accepted:** GitHub Actions is a single shared service for CI, cleanup and the idle clock (AV-5) | Cost guardrails delayed. Serving traffic is unaffected (AV-6). | Accepted, within budget. Leftover check and budgets as backstops. |
 | A delete-capable identity is federated to a public repository's CI | Anyone who can run the `cleanup` environment can wipe the lab. It can't create billable resources, and can't grant or widen access to reach an identity that can (2.8), so it can't be used for crypto-mining. | The trust is the exact environment subject, the environment is limited to the default branch, and only the owner can push. `contracts/roles.yaml` is checked for grant and trust permissions, and a cloud proof shows the AWS cleanup role can't change the deploy role. Reviewed in `cloud-credentials`. |
@@ -1186,10 +1278,11 @@ cloud proofs marked pending in its handback.
 | A plan or apply reaches an employer's or another tenant's account (SEC-9) | Changes to an account that isn't the lab's | Identifiers are pinned in the provider configuration and checked by the deploy container. The host's CLI configuration is never mounted. (0011) |
 | Root is used on AWS for bootstrap and `destroy-all`, and once in the console to open Cost Explorer | Unrestricted access, for that run or console session | Only for those two runs, through short-lived `aws login`, and the one console step of 2.12 item 5, all with root MFA. Everything else goes through the owner's IAM user and the lab's roles (2.8). |
 | A compromised provider plugin in the deploy container uses the run's credentials | The lab's accounts, for one run | Official providers only, lock-file hashes, no third-party modules, short lifetimes, and no keys in the container (0010) |
+| **Accepted (owner, 2026-12-10):** `make pin-check` runs project code with a network on the Mac, and with the job's read-only `GITHUB_TOKEN` in CI (3.10) | On the Mac, whatever its egress guard misses, since the guard is project code. In CI, read access to this public repository's contents until the job's token expires. | The fence of 3.10: the committed image by digest, no volume, no credentials on the Mac, a module with no dependencies built offline, IPv4 to fixed public hosts only, checked on the address dialled. The token goes to `api.github.com` alone and is never logged. Any change goes to security review. |
 | **Accepted:** the two known leftovers after an unattended wipe, an inert AWS role and an unassigned Azure custom role definition (3.8) | None: neither grants anything or costs anything. The AWS role's trust names only principals that no longer exist. | `destroy-all` removes both, and `create-all` updates both in place |
 | Local state still lists resources that a wipe deleted | A failed or confused `create-all` | `create-all` sets aside any state whose resources are all gone, and refreshes the rest (2.3). Proven with fixtures in `lab-lifecycle`. |
 | Untagged or controller-created resources escape the tags | They bill until the grace period ends, or until the idle wipe | The unmarked-billable class, the leftover check, and the after-end cost check |
-| Cost data lags 8–24 hours, and anomaly detection needs history | Late or silent alerts in the first weeks | Gross budgets. Deletion depends on tags and on the idle clock, not on cost data. |
+| Cost data lags 8–24 hours (up to 72 on Azure pay-as-you-go), budgets are evaluated at most a few times a day, and anomaly detection needs history | The full topology's first budget alert about 2 days late at worst, and Azure's own up to about 4.4 days on pay-as-you-go (section 4); silent anomaly alerts in the first weeks | Gross budgets. Deletion depends on tags and on the idle clock, not on cost data. |
 | Azure budgets may not be creatable on the Free Trial offer | No Azure budget alert during the trial | The spending limit caps Azure at its credit during the trial, and the session gate accepts it in place of budgets while the offer is Free Trial (3.7). `azure-account` checks this. |
 | Google Cloud's project quota runs out across rebuilds: every build makes two projects, and deleted ones count for 30 days [S19] | `create-all` can't create projects | `create-all` counts the projects first, and stops with the request in 2.12 item 9. Proofs that rebuild are spaced out by the orchestrator. |
 | The Google Cloud cleanup identity can create budgets and change exports (Billing Account Costs Manager, with no custom role possible) | Changed budgets or exports. Nothing billable. | Its trust is the exact `cleanup` environment subject. Recorded in 2.8. |
@@ -1578,6 +1671,16 @@ None. The owner's decisions are recorded as follows:
 - O-3 (no manual setup): 0013.
 - O-4 (slot-2 regions): 0009.
 
+Decisions taken while planning and building the first packages, recorded in design amendment 1:
+
+- `secret-scanning` owner decisions 1 and 2 (git hooks aren't a Go module; incident postmortems): 3.1, 0001, 0007.
+- `naming-tags` owner decisions 2 to 5 (the `scope` label, budget alert delays, S3 account regional names, the AWS
+  `Name` tag): 2.7, 3.3, 3.4, sections 4 and 5, 0002, 0008.
+- `dev-images` owner decision 2.12 (dev containers never have a network): 2.1, 3.10, 0006.
+- `pin-check` owner decisions 1, 3 and 4 (the fenced network on the Mac, the read-only token in CI), and the
+  BuildKit builder's push tokens, existing merged behaviour named in the `pin-check` plan, section 3.14: section 1,
+  2.1, 3.10, section 5, 0010.
+
 ## Sources
 
 Checked in December 2026.
@@ -1646,3 +1749,10 @@ Checked in December 2026.
 | S51 | Cost Anomaly Detection monitors are created by API (`CreateAnomalyMonitor`, type `DIMENSIONAL` with dimension `SERVICE` for an AWS-managed services monitor) and deleted with `DeleteAnomalyMonitor`; subscriptions likewise | https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CreateAnomalyMonitor.html, https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DeleteAnomalyMonitor.html, https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DeleteAnomalySubscription.html |
 | S53 | A package that a workflow creates with `GITHUB_TOKEN` inherits the visibility and permissions model of the repository where the workflow runs | https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions |
 | S52 | Google Cloud auto-mode VPC networks create a subnet in each region from `10.128.0.0/9`; the Terraform `google_compute_network` resource defaults `auto_create_subnetworks` to true | https://docs.cloud.google.com/vpc/docs/subnets, https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network |
+| S60 | S3 account regional namespaces: only the owning account creates buckets in it, and a deleted name stays reserved for it; names end with `-<account ID>-<region code>-an`, within 63 characters | https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html, https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html |
+| S61 | AWS budgets refresh up to three times a day, 8–12 hours apart | https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html, https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html |
+| S62 | Azure cost data for pay-as-you-go subscriptions can be up to 72 hours late | https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-cost-mgt-data |
+| S63 | Google Cloud calculates actual spend typically within 24 hours, can sometimes take longer, and those delays also affect budget alerts; budget notifications are sent several times a day | https://docs.cloud.google.com/billing/docs/how-to/budget-api-overview, https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage, https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications |
+| S64 | GitHub REST API rate limits: 60 requests an hour per originating IP address unauthenticated, 1,000 an hour per repository for `GITHUB_TOKEN` in GitHub Actions | https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api |
+| S65 | BuildKit asks the buildx client over the build session for registry tokens, and the client hands the daemon a push-scoped token | https://github.com/moby/buildkit/blob/master/session/auth/authprovider/authprovider.go |
+| S66 | Apple `container` gives containers IPv6, with NAT66 | https://github.com/apple/container/issues/460, https://github.com/apple/container/pull/975 |

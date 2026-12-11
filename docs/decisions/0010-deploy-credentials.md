@@ -1,7 +1,8 @@
 # 0010. Credentials reach Terraform only in a deploy container, one per run
 
 - **Status:** accepted. The owner chose option A of D-2 on 2026-12-09. Revised in fix rounds 2 to 11 for runs outside
-  sessions, the identity chain, the start actions of every `create` run, and the mounts and tool binaries.
+  sessions, the identity chain, the start actions of every `create` run, and the mounts and tool binaries. Amended
+  in design amendment 1, December 2026, for the owner's named exceptions of 2026-12-10.
 - **Date:** December 2026
 - **Design:** [foundations](../architecture/foundations.md), sections 2.8, 3.7 and 3.10
 
@@ -51,6 +52,22 @@
   - **The cleanup job:** a federated identity per cloud.
 - **REPO-7 and the `AGENTS.md` "Containers" rule** describe exactly this exception: one container per run,
   short-lived cloud and GitHub credentials held only inside it, and the state directories of every stack instance the run applies, and no others.
+- **Named exceptions** (design 3.10). The owner allowed the first two on 2026-12-10 (the `pin-check` package's owner
+  decisions 1, 3 and 4: item 3 is the orchestrator's, which the owner confirmed in item 4; and the `pin-check` plan,
+  sections 3.14 and 8). The third isn't an owner's exception: it is existing merged behaviour of `images.yml`
+  (`dev-images` plan, section 3.11), named in the `pin-check` plan, section 3.14, and recorded here unchanged:
+  1. in CI only, the `make pin-check` container gets the job's own read-only `GITHUB_TOKEN` (`contents: read`,
+     issued per job, never stored), which `pin-check` sends to `api.github.com` alone. Anonymous REST calls are
+     limited per IP address, and GitHub's hosted runners share addresses;
+  2. on the Mac, `make pin-check` gets no credential but a fenced network: the committed image by digest, no volume,
+     no environment, HTTPS over IPv4 only to a fixed list of public hosts, and private, LAN and tailnet addresses
+     refused. Its release-age check needs live data. This is an exception to the dev containers' no-network rule
+     (decision 0006), not to the credentials rule;
+  3. `images.yml`'s BuildKit builder container receives short-lived, push-scoped GHCR tokens from buildx, through
+     the build session, to push the images.
+
+  No other container gets a credential, and any further one needs the owner's own exception. REPO-7 and the
+  `AGENTS.md` rule still name only the deploy container, until a separate documentation package rewords them.
 
 ## Alternatives
 
@@ -59,10 +76,13 @@
 - **Root for everything on AWS:** root can't be restricted by any policy.
 - **An Azure service principal with a client secret,** for a narrower identity: that is a long-lived secret, which
   SEC-2 forbids.
+- **An anonymous `pin-check` in CI:** no credential at all, but GitHub's anonymous limit of 60 requests an hour per
+  IP address, shared by every job on a hosted runner's address, would fail the check now and then (design S64).
 
 ## Consequences
 
-- Only the deploy container ever holds credentials, and only for one run.
+- Only the deploy container ever holds cloud credentials, and only for one run. Outside it, the only credentials a
+  container gets are short-lived GitHub tokens in CI: `pin-check`'s read-only token and BuildKit's push tokens.
 - The owner signs in once per cloud per run. On AWS, that is as root after a wipe, to rebuild the identities.
 - A compromised provider plugin could use one run's credentials. The risk is reduced by official providers only,
   lock-file hashes, short lifetimes, and no keys in the container.
