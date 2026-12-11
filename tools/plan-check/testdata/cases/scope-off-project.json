@@ -1,0 +1,4 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after/labels/scope", "value": "lab"},
+  {"path": "/resource_changes/3/change/after/terraform_labels/scope", "value": "lab"},
+  {"path": "/resource_changes/3/change/after/effective_labels/scope", "value": "lab"}], "exit": 1,
+ "want": ["google_storage_bucket.logs: tag-key: terraform_labels holds scope, allowed on google_project only"]}

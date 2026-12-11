@@ -1,0 +1,2 @@
+{"base": "aws-network", "files": {"infra/aws/network/stack.yaml": "stacks/aws-network-aws2.yaml"}, "exit": 1,
+ "want": ["stack.yaml: instance: sites don't include aws1"]}

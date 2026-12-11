@@ -1,0 +1,3 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after/effective_labels/team", "value": "zzcanaryzz"}], "exit": 1,
+ "want": ["google_storage_bucket.logs: label-external: effective_labels holds a label outside terraform_labels"],
+ "secrets": ["zzcanaryzz", "team"]}

@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/root_module/resources/2/provider_config_key", "value": "aws.east"}], "exit": 1,
+ "want": ["aws_iam_role.deploy: provider-key: uses a provider configuration missing from provider_config"]}

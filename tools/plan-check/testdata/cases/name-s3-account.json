@@ -1,0 +1,3 @@
+{"base": "aws-account", "set": [{"path": "/resource_changes/0/change/after/bucket", "value": "pc-aws0-exports-k3x9-210987654321-us-east-1-an"}], "exit": 1,
+ "want": ["aws_s3_bucket.exports: name: bucket is not in this account's S3 namespace for its site's region"],
+ "secrets": ["pc-aws0-exports-k3x9-210987654321-us-east-1-an"]}

@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/complete", "value": false}], "exit": 1,
+ "want": ["plan: plan-incomplete: the plan is incomplete or defers changes"]}

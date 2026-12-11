@@ -1,0 +1,9 @@
+# Fixture stack.yaml, valid against contracts/stack.schema.json (plan-check plan 3.11).
+version: 1
+class: session
+provider: aws
+package: aws-network
+sites:
+  - aws1
+  - aws2
+sign_in: aws-deploy

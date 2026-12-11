@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/tenant_id", "value": {"references": ["local.account.tenant_id", "local.account"]}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: tenant_id is not a literal"]}

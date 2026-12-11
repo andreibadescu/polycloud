@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/2/change/after_unknown/name", "value": true}],
+ "delete": ["/resource_changes/2/change/after/name"], "exit": 1,
+ "want": ["aws_lb_target_group.ingress: name-unknown: name is unknown at plan time"]}

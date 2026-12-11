@@ -1,0 +1,6 @@
+{"base": "aws-bootstrap",
+ "set": [
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "data.terraform_remote_state.other", "mode": "data", "type": "terraform_remote_state", "name": "other", "provider_config_key": "terraform", "schema_version": 0}},
+  {"path": "/configuration/provider_config/terraform", "value": {"name": "terraform", "full_name": "terraform.io/builtin/terraform"}}
+ ], "exit": 1,
+ "want": ["data.terraform_remote_state.other: remote-state: terraform_remote_state reads another instance's state"]}

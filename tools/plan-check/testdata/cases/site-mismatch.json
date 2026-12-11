@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/0/change/after/tags/site", "value": "aws2"},
+  {"path": "/resource_changes/0/change/after/tags_all/site", "value": "aws2"}], "exit": 1,
+ "want": ["aws_vpc.main: site-mismatch: tags_all site is not aws1"]}

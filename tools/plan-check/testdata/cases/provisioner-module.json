@@ -1,0 +1,7 @@
+{"base": "aws-bootstrap",
+ "set": [
+  {"path": "/configuration/root_module/module_calls", "value": {"extra": {"source": "./extra", "module": {"resources": [
+   {"address": "terraform_data.run", "mode": "managed", "type": "terraform_data", "name": "run", "provider_config_key": "terraform", "provisioners": [{"type": "remote-exec"}], "schema_version": 0}]}}}},
+  {"path": "/configuration/provider_config/terraform", "value": {"name": "terraform", "full_name": "terraform.io/builtin/terraform"}}
+ ], "exit": 1,
+ "want": ["module.extra.terraform_data.run: provisioner: has a remote-exec provisioner"]}

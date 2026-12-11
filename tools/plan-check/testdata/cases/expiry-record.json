@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/1/change/after/tags/expires", "value": "utc-20261216-0100"},
+  {"path": "/resource_changes/1/change/after/tags_all/expires", "value": "utc-20261216-0100"}], "exit": 1,
+ "want": ["aws_lb.ingress: expiry-record: tags_all expires is not the run record's expires_at"]}

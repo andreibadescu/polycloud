@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/1/change/after/region", "value": "europe-west1"}], "exit": 1,
+ "want": ["google_compute_subnetwork.nodes: gcp-region: region is outside the lab's Google Cloud regions"]}

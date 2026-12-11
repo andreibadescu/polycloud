@@ -1,0 +1,3 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/1/change/after_unknown/region", "value": true}],
+ "delete": ["/resource_changes/1/change/after/region"], "exit": 1,
+ "want": ["google_compute_subnetwork.nodes: gcp-region: region is unknown at plan time"]}

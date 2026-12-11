@@ -1,0 +1,8 @@
+# Fixture stack.yaml, valid against contracts/stack.schema.json (plan-check plan 3.11).
+version: 1
+class: bootstrap
+provider: github
+package: github-settings
+sites:
+  - gh0
+sign_in: github-owner

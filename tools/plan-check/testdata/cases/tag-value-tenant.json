@@ -1,0 +1,4 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/2/change/after/tags/tenant", "value": "zzcanaryzz"},
+  {"path": "/resource_changes/2/change/after/tags_all/tenant", "value": "zzcanaryzz"}], "exit": 1,
+ "want": ["aws_lb_target_group.ingress: tag-value: tags_all tenant is not valid"],
+ "secrets": ["zzcanaryzz"]}

@@ -1,0 +1,2 @@
+{"base": "aws-account", "set": [{"path": "/configuration/provider_config/aws/expressions/insecure", "value": {"constant_value": true}}], "exit": 1,
+ "want": ["provider_config aws: provider-pin: insecure is set"]}

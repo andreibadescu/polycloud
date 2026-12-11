@@ -1,0 +1,86 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {"constant_value": "us-east-1"},
+          "allowed_account_ids": {"constant_value": ["123456789012"]}
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {"address": "aws_budgets_budget.gross", "mode": "managed", "type": "aws_budgets_budget", "name": "gross", "provider_config_key": "aws", "expressions": {"name": {"constant_value": "pc-aws0-budget-gross"}}, "schema_version": 0},
+        {"address": "aws_ce_anomaly_monitor.services", "mode": "managed", "type": "aws_ce_anomaly_monitor", "name": "services", "provider_config_key": "aws", "expressions": {"name": {"constant_value": "pc-aws0-anomaly"}}, "schema_version": 0},
+        {"address": "aws_resourceexplorer2_index.us_east_1", "mode": "managed", "type": "aws_resourceexplorer2_index", "name": "us_east_1", "provider_config_key": "aws", "schema_version": 0},
+        {"address": "aws_s3_bucket.exports", "mode": "managed", "type": "aws_s3_bucket", "name": "exports", "provider_config_key": "aws", "expressions": {"bucket": {"constant_value": "pc-aws0-exports-k3x9-123456789012-us-east-1-an"}}, "schema_version": 0}
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.exports", "mode": "managed", "type": "aws_s3_bucket", "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "bucket": "pc-aws0-exports-k3x9-123456789012-us-east-1-an",
+          "bucket_namespace": "account-regional",
+          "tags": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-exports-k3x9-123456789012-us-east-1-an"},
+          "tags_all": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-exports-k3x9-123456789012-us-east-1-an"}
+        },
+        "after_unknown": {"arn": true, "id": true, "bucket_domain_name": true, "tags": {}, "tags_all": {}}
+      }
+    },
+    {
+      "address": "aws_budgets_budget.gross", "mode": "managed", "type": "aws_budgets_budget", "name": "gross",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-aws0-budget-gross",
+          "tags": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-budget-gross"},
+          "tags_all": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-budget-gross"}
+        },
+        "after_unknown": {"arn": true, "id": true, "account_id": true, "tags": {}, "tags_all": {}}
+      }
+    },
+    {
+      "address": "aws_resourceexplorer2_index.us_east_1", "mode": "managed", "type": "aws_resourceexplorer2_index", "name": "us_east_1",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "type": "LOCAL",
+          "tags": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle"},
+          "tags_all": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle"}
+        },
+        "after_unknown": {"arn": true, "id": true, "tags": {}, "tags_all": {}}
+      }
+    },
+    {
+      "address": "aws_ce_anomaly_monitor.services", "mode": "managed", "type": "aws_ce_anomaly_monitor", "name": "services",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["update"],
+        "before": {"name": "pc-aws0-anomaly", "tags": {}, "tags_all": {}},
+        "after": {
+          "name": "pc-aws0-anomaly",
+          "tags": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-anomaly"},
+          "tags_all": {"project": "polycloud", "session": "persistent", "site": "aws0", "tenant": "platform", "package": "aws-account", "stack": "aws0-account", "expires": "idle", "Name": "pc-aws0-anomaly"}
+        },
+        "after_unknown": {"tags": {}, "tags_all": {}}
+      }
+    }
+  ]
+}

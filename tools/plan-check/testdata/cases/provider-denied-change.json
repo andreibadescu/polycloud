@@ -1,0 +1,10 @@
+{"base": "aws-bootstrap",
+ "set": [
+  {"path": "/resource_changes/-", "value": {"address": "local_file.out", "mode": "managed", "type": "local_file", "name": "out", "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {"actions": ["create"], "before": null, "after": {"filename": "zzcanaryzz"}, "after_unknown": {"id": true}}}},
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "local_file.out", "mode": "managed", "type": "local_file", "name": "out", "provider_config_key": "local", "schema_version": 0}},
+  {"path": "/configuration/provider_config/local", "value": {"name": "local", "full_name": "registry.terraform.io/hashicorp/local"}}
+ ], "exit": 1,
+ "want": ["local_file.out: provider-denied: uses a provider outside plan-check's list",
+  "provider_config local: provider-denied: uses a provider outside plan-check's list"],
+ "secrets": ["zzcanaryzz"]}

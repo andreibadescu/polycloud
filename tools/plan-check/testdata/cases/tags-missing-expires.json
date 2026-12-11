@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "delete": ["/resource_changes/1/change/after/tags/expires", "/resource_changes/1/change/after/tags_all/expires"], "exit": 1,
+ "want": ["aws_iam_role.deploy: tags-missing: tags_all lacks expires"]}

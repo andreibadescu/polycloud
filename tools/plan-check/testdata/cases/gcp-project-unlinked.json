@@ -1,0 +1,6 @@
+{"base": "gcp-network", "set": [{"path": "/prior_state/values/root_module/resources/0/values/billing_account", "value": "000000-000000-000000"}], "exit": 1,
+ "want": ["google_compute_firewall.deny: gcp-project: project is not a project linked to the pinned billing account",
+  "google_compute_network.vpc: gcp-project: project is not a project linked to the pinned billing account",
+  "google_compute_subnetwork.nodes: gcp-project: project is not a project linked to the pinned billing account",
+  "google_storage_bucket.logs: gcp-project: project is not a project linked to the pinned billing account"],
+ "secrets": ["000000-000000-000000"]}

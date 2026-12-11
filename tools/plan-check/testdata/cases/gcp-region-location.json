@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after/location", "value": "US"}], "exit": 1,
+ "want": ["google_storage_bucket.logs: gcp-region: location is outside the lab's Google Cloud regions"]}

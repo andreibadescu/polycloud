@@ -1,0 +1,2 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/organization", "value": {"constant_value": "andreibadescu"}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: organization is set"]}

@@ -1,0 +1,3 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/0/change/actions", "value": ["delete", "create"]},
+  {"path": "/resource_changes/0/change/replace_paths", "value": [["description"]]}], "exit": 1,
+ "want": ["google_compute_network.vpc: tag-replace: replaced only because of a tag change"]}

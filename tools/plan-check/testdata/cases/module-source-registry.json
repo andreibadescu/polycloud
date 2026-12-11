@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/root_module/module_calls", "value": {"vpc": {"source": "terraform-aws-modules/vpc/aws", "module": {}}}}], "exit": 1,
+ "want": ["module.vpc: module-source: the module source is not a local path under infra/"]}

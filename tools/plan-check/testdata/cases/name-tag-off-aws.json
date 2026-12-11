@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/1/change/after/tags/Name", "value": "pc-az0-exports"}], "exit": 1,
+ "want": ["azurerm_storage_account.exports: tag-key: tags holds Name, allowed on AWS types only"]}

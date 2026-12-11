@@ -1,0 +1,10 @@
+# Fixture stack.yaml, valid against contracts/stack.schema.json (plan-check plan 3.11).
+version: 1
+class: baseline
+provider: aws
+package: aws-account
+sites:
+  - aws0
+sign_in: aws-baseline
+depends_on:
+  - aws/bootstrap

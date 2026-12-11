@@ -1,0 +1,2 @@
+{"base": "azure-account", "delete": ["/configuration/provider_config/azurerm/expressions/tenant_id"], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: tenant_id is not set"]}

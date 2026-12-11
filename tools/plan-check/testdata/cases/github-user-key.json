@@ -1,0 +1,8 @@
+{"base": "github-repository",
+ "set": [
+  {"path": "/resource_changes/-", "value": {"address": "github_user_ssh_key.owner", "mode": "managed", "type": "github_user_ssh_key", "name": "owner", "provider_name": "registry.terraform.io/integrations/github",
+   "change": {"actions": ["create"], "before": null, "after": {"title": "owner", "key": "ssh-ed25519 zzcanaryzz"}, "after_unknown": {"id": true, "url": true}}}},
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "github_user_ssh_key.owner", "mode": "managed", "type": "github_user_ssh_key", "name": "owner", "provider_config_key": "github", "schema_version": 0}}
+ ], "exit": 1,
+ "want": ["github_user_ssh_key.owner: github-repository: is not scoped to a repository by name"],
+ "secrets": ["zzcanaryzz"]}

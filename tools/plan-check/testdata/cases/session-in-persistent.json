@@ -1,0 +1,6 @@
+{"base": "aws-account", "set": [{"path": "/resource_changes/0/change/after/tags/session", "value": "s-20261215-01"},
+  {"path": "/resource_changes/0/change/after/tags_all/session", "value": "s-20261215-01"},
+  {"path": "/resource_changes/0/change/after/tags/expires", "value": "utc-20261216-0200"},
+  {"path": "/resource_changes/0/change/after/tags_all/expires", "value": "utc-20261216-0200"}], "exit": 1,
+ "want": ["aws_s3_bucket.exports: expiry-in-persistent: tags_all expires is not idle in a baseline stack",
+  "aws_s3_bucket.exports: session-mismatch: tags_all session is not persistent"]}

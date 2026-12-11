@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/0/change/after/tags/session", "value": "s-20260230-01"},
+  {"path": "/resource_changes/0/change/after/tags_all/session", "value": "s-20260230-01"}], "exit": 1,
+ "want": ["aws_vpc.main: tag-value: tags_all session is not valid"]}

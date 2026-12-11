@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/msi_endpoint", "value": {"constant_value": "http://zzcanaryzz.example/msi"}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: msi_endpoint is set"],
+ "secrets": ["zzcanaryzz"]}

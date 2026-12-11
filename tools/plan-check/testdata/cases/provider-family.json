@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/resource_changes/1/provider_name", "value": "registry.terraform.io/hashicorp/google"}], "exit": 1,
+ "want": ["aws_iam_role.deploy: provider-family: uses a provider outside its type's family"]}

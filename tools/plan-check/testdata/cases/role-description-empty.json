@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/3/change/after/description", "value": ""}], "exit": 1,
+ "want": ["azurerm_role_assignment.cleanup: marking-missing: description is not set"]}

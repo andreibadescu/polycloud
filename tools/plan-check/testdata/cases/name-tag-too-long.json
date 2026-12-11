@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/0/change/after/tags/Name", "value": "pc-aws1-vpc-abcdefghijklmnopqrstu"},
+  {"path": "/resource_changes/0/change/after/tags_all/Name", "value": "pc-aws1-vpc-abcdefghijklmnopqrstu"}], "exit": 1,
+ "want": ["aws_vpc.main: name: tags_all Name is longer than 32 for aws_vpc"]}

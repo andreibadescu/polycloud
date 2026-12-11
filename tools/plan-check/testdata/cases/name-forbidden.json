@@ -1,0 +1,3 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/resource_changes/0/change/after/project_id", "value": "pc-gcp0-persist-ssl-k3x9"}], "exit": 1,
+ "want": ["google_project.persist: name: project_id holds a substring google_project forbids",
+  "google_service_account.cleanup: gcp-project: project is not a project linked to the pinned billing account"]}

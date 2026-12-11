@@ -1,0 +1,2 @@
+{"base": "github-repository", "delete": ["/configuration/provider_config/github/expressions/owner"], "exit": 1,
+ "want": ["provider_config github: provider-pin: owner is not set"]}

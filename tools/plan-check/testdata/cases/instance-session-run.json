@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "run": "session.yaml", "exit": 1,
+ "want": ["run record: instance: a session run can't apply a bootstrap stack"]}

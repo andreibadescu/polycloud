@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/1/change/after/description", "value": "polycloud: project=polycloud site=gcp0 session=s-20261215-01 tenant=platform package=gcp-network stack=gcp0-network expires=utc-20261216-0200"}], "exit": 1,
+ "want": ["google_compute_subnetwork.nodes: marking-missing: description is not the lab's description encoding"]}

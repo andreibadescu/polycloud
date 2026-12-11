@@ -1,0 +1,2 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/insecure", "value": {"constant_value": true}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: insecure is set"]}

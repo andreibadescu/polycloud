@@ -1,0 +1,8 @@
+{"base": "github-repository",
+ "set": [
+  {"path": "/resource_changes/-", "value": {"address": "github_branch_protection.main", "mode": "managed", "type": "github_branch_protection", "name": "main", "provider_name": "registry.terraform.io/integrations/github",
+   "change": {"actions": ["create"], "before": null, "after": {"repository_id": "zzcanaryzz", "pattern": "main"}, "after_unknown": {"id": true}}}},
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "github_branch_protection.main", "mode": "managed", "type": "github_branch_protection", "name": "main", "provider_config_key": "github", "schema_version": 2}}
+ ], "exit": 1,
+ "want": ["github_branch_protection.main: github-repository: is not scoped to a repository by name"],
+ "secrets": ["zzcanaryzz"]}

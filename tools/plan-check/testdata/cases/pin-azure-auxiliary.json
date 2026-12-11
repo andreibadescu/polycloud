@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/auxiliary_tenant_ids", "value": {"constant_value": ["55555555-5555-5555-5555-555555555555"]}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: auxiliary_tenant_ids is set"],
+ "secrets": ["55555555-5555-5555-5555-555555555555"]}

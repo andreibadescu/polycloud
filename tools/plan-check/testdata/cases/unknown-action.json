@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/resource_changes/1/change/actions", "value": ["teleport"]}], "exit": 1,
+ "want": ["aws_iam_role.deploy: action: unknown planned action"]}

@@ -1,0 +1,2 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/resource_changes/3/change/after/project", "value": "pc-gcp0-other-k3x9"}], "exit": 1,
+ "want": ["google_project_service.asset: gcp-project: project is not a project linked to the pinned billing account"]}

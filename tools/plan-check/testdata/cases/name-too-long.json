@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/1/change/after/name", "value": "pc-aws1-stream-controlplane-abcde"}], "exit": 1,
+ "want": ["aws_lb.ingress: name: name is longer than 32 for aws_lb"],
+ "secrets": ["pc-aws1-stream-controlplane-abcde"]}

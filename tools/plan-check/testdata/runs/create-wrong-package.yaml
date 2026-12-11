@@ -1,0 +1,30 @@
+# Fixture: create.yaml with aws0-account of package aws-other (plan-check plan 3.11).
+version: 1
+id: r-20261212-01
+kind: create
+started_at: "2026-12-12T09:00:00Z"
+clouds:
+  - aws
+  - azure
+  - gcp
+instances:
+  gh0-repository:
+    class: bootstrap
+    package: github-settings
+    generation: r-20261210-01
+  aws0-bootstrap:
+    class: bootstrap
+    package: aws-identity
+    generation: r-20261210-01
+  gcp0-bootstrap:
+    class: bootstrap
+    package: gcp-identity
+    generation: r-20261210-01
+  aws0-account:
+    class: baseline
+    package: aws-other
+    generation: r-20261212-01
+  az0-account:
+    class: baseline
+    package: azure-account
+    generation: r-20261212-01

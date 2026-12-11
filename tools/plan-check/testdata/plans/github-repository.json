@@ -1,0 +1,46 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "github": {
+        "name": "github",
+        "full_name": "registry.terraform.io/integrations/github",
+        "expressions": {
+          "owner": {"constant_value": "andreibadescu"}
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {"address": "github_repository.lab", "mode": "managed", "type": "github_repository", "name": "lab", "provider_config_key": "github", "expressions": {"name": {"constant_value": "polycloud"}}, "schema_version": 1},
+        {"address": "github_repository_environment.cleanup", "mode": "managed", "type": "github_repository_environment", "name": "cleanup", "provider_config_key": "github", "schema_version": 0}
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "github_repository.lab", "mode": "managed", "type": "github_repository", "name": "lab",
+      "provider_name": "registry.terraform.io/integrations/github",
+      "change": {
+        "actions": ["no-op"],
+        "before": {"name": "polycloud", "visibility": "public"},
+        "after": {"name": "polycloud", "visibility": "public"},
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "github_repository_environment.cleanup", "mode": "managed", "type": "github_repository_environment", "name": "cleanup",
+      "provider_name": "registry.terraform.io/integrations/github",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"repository": "polycloud", "environment": "cleanup"},
+        "after_unknown": {"id": true, "repository_id": true}
+      }
+    }
+  ]
+}

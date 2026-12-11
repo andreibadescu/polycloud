@@ -1,0 +1,2 @@
+{"base": "aws-network", "run": "close.yaml", "exit": 1,
+ "want": ["run record: instance: a close run can't apply a session stack"]}

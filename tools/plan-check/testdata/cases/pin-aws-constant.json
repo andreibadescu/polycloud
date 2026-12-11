@@ -1,0 +1,3 @@
+{"base": "aws-account", "set": [{"path": "/configuration/provider_config/aws/expressions/allowed_account_ids", "value": {"constant_value": ["999999999999"]}}], "exit": 1,
+ "want": ["provider_config aws: provider-pin: allowed_account_ids is not the value in contracts/accounts/aws.yaml"],
+ "secrets": ["999999999999"]}

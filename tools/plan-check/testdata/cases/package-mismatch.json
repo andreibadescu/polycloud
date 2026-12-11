@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/0/change/after/tags/package", "value": "aws-account"}], "exit": 1,
+ "want": ["azurerm_resource_group.account: package-mismatch: tags package is not azure-account"]}

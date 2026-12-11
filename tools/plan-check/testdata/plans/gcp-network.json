@@ -1,0 +1,102 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "google": {
+        "name": "google",
+        "full_name": "registry.terraform.io/hashicorp/google",
+        "expressions": {
+          "add_terraform_attribution_label": {"constant_value": false}
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {"address": "google_compute_firewall.deny", "mode": "managed", "type": "google_compute_firewall", "name": "deny", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-firewall"}}, "schema_version": 1},
+        {"address": "google_compute_network.vpc", "mode": "managed", "type": "google_compute_network", "name": "vpc", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-vpc"}}, "schema_version": 0},
+        {"address": "google_compute_subnetwork.nodes", "mode": "managed", "type": "google_compute_subnetwork", "name": "nodes", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-subnet-01"}}, "schema_version": 0},
+        {"address": "google_storage_bucket.logs", "mode": "managed", "type": "google_storage_bucket", "name": "logs", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-logs-k3x9"}, "project": {"references": ["data.google_project.lab.project_id", "data.google_project.lab"]}}, "schema_version": 3},
+        {"address": "data.google_project.lab", "mode": "data", "type": "google_project", "name": "lab", "provider_config_key": "google", "schema_version": 0}
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.17.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {"address": "data.google_project.lab", "mode": "data", "type": "google_project", "name": "lab", "provider_name": "registry.terraform.io/hashicorp/google", "values": {"project_id": "pc-gcp0-lab-k3x9", "billing_account": "012345-567890-ABCDEF"}}
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "google_compute_network.vpc", "mode": "managed", "type": "google_compute_network", "name": "vpc",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-gcp0-vpc",
+          "project": "pc-gcp0-lab-k3x9",
+          "auto_create_subnetworks": false,
+          "description": "polycloud: project=polycloud session=s-20261215-01 site=gcp0 tenant=platform package=gcp-network stack=gcp0-network expires=utc-20261216-0200"
+        },
+        "after_unknown": {"id": true, "self_link": true, "gateway_ipv4": true}
+      }
+    },
+    {
+      "address": "google_compute_subnetwork.nodes", "mode": "managed", "type": "google_compute_subnetwork", "name": "nodes",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-gcp0-subnet-01",
+          "project": "pc-gcp0-lab-k3x9",
+          "region": "us-east4",
+          "ip_cidr_range": "10.48.0.0/19",
+          "description": "polycloud: project=polycloud session=s-20261215-01 site=gcp0 tenant=platform package=gcp-network stack=gcp0-network expires=utc-20261216-0200"
+        },
+        "after_unknown": {"id": true, "network": true, "self_link": true}
+      }
+    },
+    {
+      "address": "google_compute_firewall.deny", "mode": "managed", "type": "google_compute_firewall", "name": "deny",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-gcp0-firewall",
+          "project": "pc-gcp0-lab-k3x9",
+          "description": "polycloud: project=polycloud session=s-20261215-01 site=gcp0 tenant=platform package=gcp-network stack=gcp0-network expires=utc-20261216-0200"
+        },
+        "after_unknown": {"id": true, "network": true, "self_link": true}
+      }
+    },
+    {
+      "address": "google_storage_bucket.logs", "mode": "managed", "type": "google_storage_bucket", "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-gcp0-logs-k3x9",
+          "project": "pc-gcp0-lab-k3x9",
+          "location": "US-EAST4",
+          "labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"},
+          "terraform_labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"},
+          "effective_labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"}
+        },
+        "after_unknown": {"id": true, "self_link": true, "url": true, "labels": {}, "terraform_labels": {}, "effective_labels": {}}
+      }
+    }
+  ]
+}

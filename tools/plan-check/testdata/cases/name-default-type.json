@@ -1,0 +1,3 @@
+{"base": "aws-bootstrap", "set": [{"path": "/resource_changes/3/change/after/name", "value": "deploy-inline"}], "exit": 1,
+ "want": ["aws_iam_role_policy.deploy: name: name doesn't start with pc and a site"],
+ "secrets": ["deploy-inline"]}

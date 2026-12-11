@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/4/change/after/metadata", "value": "zzcanaryzz"}], "exit": 1,
+ "want": ["azurerm_subscription_policy_assignment.tags: marking-missing: metadata is not a JSON object"],
+ "secrets": ["zzcanaryzz"]}

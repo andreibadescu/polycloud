@@ -1,0 +1,4 @@
+# Fixture: contracts/accounts/gcp.yaml filled in with the billing account form Google documents (plan-check plan 3.11).
+version: 1
+provider: gcp
+billing_account_id: "012345-567890-ABCDEF"

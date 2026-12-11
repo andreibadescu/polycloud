@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "files": {"contracts/accounts/aws.yaml": "accounts/aws-empty.yaml"}, "exit": 1,
+ "want": ["contracts/accounts/aws.yaml: provider-pin: account_id is not filled in"]}

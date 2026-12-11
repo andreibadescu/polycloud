@@ -1,0 +1,1 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after/location", "value": "us-central1"}], "exit": 0}

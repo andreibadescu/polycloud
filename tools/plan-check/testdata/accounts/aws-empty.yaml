@@ -1,0 +1,4 @@
+# Fixture: contracts/accounts/aws.yaml not filled in yet (plan-check plan 3.11).
+version: 1
+provider: aws
+account_id: ""

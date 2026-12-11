@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/5/change/after/name", "value": "pc-az0-account"}], "exit": 1,
+ "want": ["azurerm_consumption_budget_subscription.gross: name: name is not in the fallback form for azurerm_consumption_budget_subscription"]}

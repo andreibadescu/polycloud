@@ -1,0 +1,3 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/configuration/provider_config/google/expressions/universe_domain", "value": {"constant_value": "zzcanaryzz.example"}}], "exit": 1,
+ "want": ["provider_config google: provider-pin: universe_domain is set"],
+ "secrets": ["zzcanaryzz"]}

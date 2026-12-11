@@ -1,0 +1,1 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after/effective_labels/goog-gke-node", "value": ""}], "exit": 0}

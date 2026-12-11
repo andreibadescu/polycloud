@@ -1,0 +1,4 @@
+{"base": "aws-network", "run": "session-early-start.yaml", "exit": 1,
+ "want": ["aws_lb.ingress: expiry-cap: tags_all expires is past the cost policy's cap",
+  "aws_lb_target_group.ingress: expiry-cap: tags_all expires is past the cost policy's cap",
+  "aws_vpc.main: expiry-cap: tags_all expires is past the cost policy's cap"]}

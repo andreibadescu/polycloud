@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/0/change/after/auto_create_subnetworks", "value": true}], "exit": 1,
+ "want": ["google_compute_network.vpc: gcp-network-mode: auto_create_subnetworks is not false"]}

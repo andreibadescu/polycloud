@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/root_module/module_calls", "value": {"tools": {"source": "../../../tools/plan-check", "module": {}}}}], "exit": 1,
+ "want": ["module.tools: module-source: the module source is not a local path under infra/"]}

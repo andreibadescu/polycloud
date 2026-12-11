@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/1/change/after/name", "value": "pc-az0-exports-k3x9"}], "exit": 1,
+ "want": ["azurerm_storage_account.exports: name: name is not in the alnum form for azurerm_storage_account"],
+ "secrets": ["pc-az0-exports-k3x9"]}

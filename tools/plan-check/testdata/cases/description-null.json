@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/0/change/after/description", "value": null}], "exit": 1,
+ "want": ["google_compute_network.vpc: marking-missing: description is not set"]}

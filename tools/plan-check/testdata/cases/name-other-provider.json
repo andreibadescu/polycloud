@@ -1,0 +1,2 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/2/change/after/name", "value": "pc-gcp1-ingress-01"}], "exit": 1,
+ "want": ["aws_lb_target_group.ingress: name: name names a site of another provider"]}

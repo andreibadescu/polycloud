@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/deferred_changes", "value": [{"reason": "provider_config_unknown"}]}], "exit": 1,
+ "want": ["plan: plan-incomplete: the plan is incomplete or defers changes"]}

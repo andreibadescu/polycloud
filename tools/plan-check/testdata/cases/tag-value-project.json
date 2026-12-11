@@ -1,0 +1,4 @@
+{"base": "aws-bootstrap", "set": [{"path": "/resource_changes/4/change/after/tags/project", "value": "polycloud2"},
+  {"path": "/resource_changes/4/change/after/tags_all/project", "value": "polycloud2"}], "exit": 1,
+ "want": ["aws_iam_openid_connect_provider.github: tag-value: tags_all project is not valid"],
+ "secrets": ["polycloud2"]}

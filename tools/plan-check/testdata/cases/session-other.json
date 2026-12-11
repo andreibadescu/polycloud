@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/0/change/after/tags/session", "value": "s-20261215-02"},
+  {"path": "/resource_changes/0/change/after/tags_all/session", "value": "s-20261215-02"}], "exit": 1,
+ "want": ["aws_vpc.main: session-mismatch: tags_all session is not s-20261215-01"]}

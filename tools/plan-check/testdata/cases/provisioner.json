@@ -1,0 +1,3 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/root_module/resources/2/provisioners", "value": [{"type": "local-exec", "expressions": {"command": {"constant_value": "zzcanaryzz"}}}]}], "exit": 1,
+ "want": ["aws_iam_role.deploy: provisioner: has a local-exec provisioner"],
+ "secrets": ["zzcanaryzz"]}

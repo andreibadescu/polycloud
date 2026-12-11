@@ -1,0 +1,8 @@
+# Fixture stack.yaml, valid against contracts/stack.schema.json (plan-check plan 3.11).
+version: 1
+class: bootstrap
+provider: gcp
+package: gcp-identity
+sites:
+  - gcp0
+sign_in: gcp-owner

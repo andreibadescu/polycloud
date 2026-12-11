@@ -1,0 +1,2 @@
+{"base": "gcp-bootstrap", "delete": ["/resource_changes/0/change/after/labels/site", "/resource_changes/0/change/after/terraform_labels/site", "/resource_changes/0/change/after/effective_labels/site"], "exit": 1,
+ "want": ["google_project.persist: tags-missing: terraform_labels lacks site"]}

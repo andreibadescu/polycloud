@@ -1,0 +1,3 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/resource_changes/0/change/after/terraform_labels/goog-terraform-provisioned", "value": "true"},
+  {"path": "/resource_changes/0/change/after/effective_labels/goog-terraform-provisioned", "value": "true"}], "exit": 1,
+ "want": ["google_project.persist: tag-key: terraform_labels holds a key outside the lab's keys"]}

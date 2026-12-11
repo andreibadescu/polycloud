@@ -1,0 +1,8 @@
+# Fixture stack.yaml, valid against contracts/stack.schema.json (plan-check plan 3.11).
+version: 1
+class: baseline
+provider: azure
+package: azure-account
+sites:
+  - az0
+sign_in: azure-owner

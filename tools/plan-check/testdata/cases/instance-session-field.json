@@ -1,0 +1,2 @@
+{"base": "aws-network", "run": "session-without-expiry.yaml", "exit": 1,
+ "want": ["run record: instance: expires_at is missing or malformed"]}

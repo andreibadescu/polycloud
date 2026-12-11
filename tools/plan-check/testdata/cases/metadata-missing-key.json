@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/4/change/after/metadata", "value": "{\"expires\":\"idle\",\"package\":\"azure-account\",\"project\":\"polycloud\",\"session\":\"persistent\",\"site\":\"az0\",\"tenant\":\"platform\"}"}], "exit": 1,
+ "want": ["azurerm_subscription_policy_assignment.tags: tags-missing: metadata lacks stack"]}

@@ -1,0 +1,3 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/configuration/provider_config/google/expressions/compute_custom_endpoint", "value": {"constant_value": "https://zzcanaryzz.example/compute/v1/"}}], "exit": 1,
+ "want": ["provider_config google: provider-pin: a custom endpoint argument is set"],
+ "secrets": ["zzcanaryzz"]}

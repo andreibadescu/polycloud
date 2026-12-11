@@ -1,0 +1,10 @@
+{"base": "azure-account",
+ "set": [
+  {"path": "/resource_changes/-", "value": {"address": "azurerm_kubernetes_cluster.main", "mode": "managed", "type": "azurerm_kubernetes_cluster", "name": "main", "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {"actions": ["create"], "before": null,
+    "after": {"name": "pc-az0-stream-controlplane-abcdefghijklmnopqrstuvwxyzab", "resource_group_name": "pc-az0-account", "location": "eastus2", "node_resource_group": null,
+     "tags": {"project": "polycloud", "session": "persistent", "site": "az0", "tenant": "platform", "package": "azure-account", "stack": "az0-account", "expires": "idle"}},
+    "after_unknown": {"id": true, "fqdn": true, "tags": {}}}}},
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "azurerm_kubernetes_cluster.main", "mode": "managed", "type": "azurerm_kubernetes_cluster", "name": "main", "provider_config_key": "azurerm", "expressions": {"name": {"constant_value": "pc-az0-stream-controlplane-abcdefghijklmnopqrstuvwxyzab"}}, "schema_version": 2}}
+ ], "exit": 1,
+ "want": ["azurerm_kubernetes_cluster.main: name: the AKS node resource group is longer than 80"]}

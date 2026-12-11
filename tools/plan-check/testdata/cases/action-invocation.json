@@ -1,0 +1,4 @@
+{"base": "aws-bootstrap", "set": [{"path": "/action_invocations", "value": [{"address": "action.local_command.run", "type": "local_command", "name": "run", "provider_name": "registry.terraform.io/hashicorp/local",
+  "lifecycle_action_trigger": {"triggering_resource_address": "aws_iam_role.deploy", "action_trigger_event": "AfterCreate", "action_trigger_block_index": 0, "actions_list_index": 0}}]}], "exit": 1,
+ "want": ["action.local_command.run: action-invocation: the plan invokes an action",
+  "action.local_command.run: provider-denied: uses a provider outside plan-check's list"]}

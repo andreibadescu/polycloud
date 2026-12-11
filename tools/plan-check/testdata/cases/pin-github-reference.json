@@ -1,0 +1,2 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/owner", "value": {"references": ["local.owner"]}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: owner is not a literal"]}

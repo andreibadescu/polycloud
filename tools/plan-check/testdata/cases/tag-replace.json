@@ -1,0 +1,2 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/1/change/replace_paths", "value": [["tags", "expires"]]}], "exit": 1,
+ "want": ["aws_lb.ingress: tag-replace: replaced only because of a tag change"]}

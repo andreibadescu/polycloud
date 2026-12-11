@@ -1,0 +1,2 @@
+{"base": "gcp-bootstrap", "delete": ["/resource_changes/1/change/after/billing_account"], "exit": 1,
+ "want": ["google_project.lab: billing-account: billing_account is not set"]}

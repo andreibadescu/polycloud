@@ -1,0 +1,3 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/3/change/after_unknown/project", "value": true}],
+ "delete": ["/resource_changes/3/change/after/project"], "exit": 1,
+ "want": ["google_storage_bucket.logs: gcp-project: project is unknown at plan time"]}

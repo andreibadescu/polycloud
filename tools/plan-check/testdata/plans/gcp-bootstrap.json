@@ -1,0 +1,95 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "google": {
+        "name": "google",
+        "full_name": "registry.terraform.io/hashicorp/google",
+        "expressions": {
+          "add_terraform_attribution_label": {"constant_value": false}
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {"address": "google_project.lab", "mode": "managed", "type": "google_project", "name": "lab", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-lab-k3x9"}, "project_id": {"constant_value": "pc-gcp0-lab-k3x9"}}, "schema_version": 1},
+        {"address": "google_project.persist", "mode": "managed", "type": "google_project", "name": "persist", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-persist-k3x9"}, "project_id": {"constant_value": "pc-gcp0-persist-k3x9"}}, "schema_version": 1},
+        {"address": "google_project_iam_custom_role.cleanup", "mode": "managed", "type": "google_project_iam_custom_role", "name": "cleanup", "provider_config_key": "google", "expressions": {"role_id": {"constant_value": "pcgcp0cleanupk3x9"}}, "schema_version": 0},
+        {"address": "google_project_service.asset", "mode": "managed", "type": "google_project_service", "name": "asset", "provider_config_key": "google", "schema_version": 0},
+        {"address": "google_service_account.cleanup", "mode": "managed", "type": "google_service_account", "name": "cleanup", "provider_config_key": "google", "expressions": {"account_id": {"constant_value": "pc-gcp0-cleanup"}}, "schema_version": 0}
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "google_project.persist", "mode": "managed", "type": "google_project", "name": "persist",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "project_id": "pc-gcp0-persist-k3x9",
+          "name": "pc-gcp0-persist-k3x9",
+          "billing_account": "012345-567890-ABCDEF",
+          "auto_create_network": false,
+          "labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "persist"},
+          "terraform_labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "persist"},
+          "effective_labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "persist"}
+        },
+        "after_unknown": {"id": true, "number": true, "labels": {}, "terraform_labels": {}, "effective_labels": {}}
+      }
+    },
+    {
+      "address": "google_project.lab", "mode": "managed", "type": "google_project", "name": "lab",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "project_id": "pc-gcp0-lab-k3x9",
+          "name": "pc-gcp0-lab-k3x9",
+          "billing_account": "012345-567890-ABCDEF",
+          "auto_create_network": false,
+          "labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "lab"},
+          "terraform_labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "lab"},
+          "effective_labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform", "package": "gcp-identity", "stack": "gcp0-bootstrap", "expires": "idle", "scope": "lab"}
+        },
+        "after_unknown": {"id": true, "number": true, "labels": {}, "terraform_labels": {}, "effective_labels": {}}
+      }
+    },
+    {
+      "address": "google_service_account.cleanup", "mode": "managed", "type": "google_service_account", "name": "cleanup",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"account_id": "pc-gcp0-cleanup", "project": "pc-gcp0-persist-k3x9"},
+        "after_unknown": {"email": true, "id": true, "member": true, "name": true, "unique_id": true}
+      }
+    },
+    {
+      "address": "google_project_service.asset", "mode": "managed", "type": "google_project_service", "name": "asset",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"service": "cloudasset.googleapis.com", "project": "pc-gcp0-lab-k3x9"},
+        "after_unknown": {"id": true}
+      }
+    },
+    {
+      "address": "google_project_iam_custom_role.cleanup", "mode": "managed", "type": "google_project_iam_custom_role", "name": "cleanup",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"role_id": "pcgcp0cleanupk3x9", "project": "pc-gcp0-lab-k3x9"},
+        "after_unknown": {"id": true, "name": true}
+      }
+    }
+  ]
+}

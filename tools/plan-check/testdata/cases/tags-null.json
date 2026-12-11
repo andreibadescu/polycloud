@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/1/change/after/tags", "value": null}], "exit": 1,
+ "want": ["azurerm_storage_account.exports: tags-missing: tags lacks project, session, site, tenant, package, stack, expires"]}

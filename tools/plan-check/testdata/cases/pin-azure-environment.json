@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/environment", "value": {"constant_value": "usgovernment"}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: environment is set"]}

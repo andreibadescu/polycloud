@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/oidc_request_url", "value": {"constant_value": "https://zzcanaryzz.example/token"}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: oidc_request_url is set"],
+ "secrets": ["zzcanaryzz"]}

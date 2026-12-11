@@ -1,0 +1,2 @@
+{"base": "gcp-bootstrap", "delete": ["/configuration/provider_config/google/expressions/add_terraform_attribution_label"], "exit": 1,
+ "want": ["provider_config google: provider-pin: add_terraform_attribution_label is not the constant false"]}

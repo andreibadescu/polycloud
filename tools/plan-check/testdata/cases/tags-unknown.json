@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/0/change/after_unknown/tags_all", "value": true}],
+ "delete": ["/resource_changes/0/change/after/tags_all"], "exit": 1,
+ "want": ["aws_vpc.main: tags-unknown: tags_all is unknown at plan time"]}

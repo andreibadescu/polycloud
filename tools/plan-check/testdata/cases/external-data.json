@@ -1,0 +1,7 @@
+{"base": "aws-bootstrap",
+ "set": [
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "data.external.probe", "mode": "data", "type": "external", "name": "probe", "provider_config_key": "external", "schema_version": 0}},
+  {"path": "/configuration/provider_config/external", "value": {"name": "external", "full_name": "registry.terraform.io/hashicorp/external"}}
+ ], "exit": 1,
+ "want": ["data.external.probe: external-data: the external data source runs a local program",
+  "provider_config external: provider-denied: uses a provider outside plan-check's list"]}

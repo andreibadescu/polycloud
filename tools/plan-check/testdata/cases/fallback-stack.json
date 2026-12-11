@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/6/change/after/name", "value": "pc-az0-bootstrap-focus"}], "exit": 1,
+ "want": ["azurerm_subscription_cost_management_export.focus: stack-mismatch: name doesn't carry az0-account"]}

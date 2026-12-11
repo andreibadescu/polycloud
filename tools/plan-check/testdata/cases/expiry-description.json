@@ -1,0 +1,3 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/1/change/after/description", "value": "polycloud: project=polycloud session=s-20261215-01 site=gcp0 tenant=platform package=gcp-network stack=gcp0-network expires=utc-20261216-0300"}], "exit": 1,
+ "want": ["google_compute_subnetwork.nodes: expiry-cap: description expires is past the cost policy's cap",
+  "google_compute_subnetwork.nodes: expiry-record: description expires is not the run record's expires_at"]}

@@ -1,0 +1,3 @@
+{"base": "aws-network", "set": [{"path": "/resource_changes/2/change/after/tags/expires", "value": "idle"},
+  {"path": "/resource_changes/2/change/after/tags_all/expires", "value": "idle"}], "exit": 1,
+ "want": ["aws_lb_target_group.ingress: idle-in-session: tags_all expires is idle in a session stack"]}

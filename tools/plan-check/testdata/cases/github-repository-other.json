@@ -1,0 +1,3 @@
+{"base": "github-repository", "set": [{"path": "/resource_changes/1/change/after/repository", "value": "zzcanaryzz"}], "exit": 1,
+ "want": ["github_repository_environment.cleanup: github-repository: repository is not polycloud"],
+ "secrets": ["zzcanaryzz"]}

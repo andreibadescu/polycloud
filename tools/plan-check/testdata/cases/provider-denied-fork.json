@@ -1,0 +1,4 @@
+{"base": "aws-bootstrap", "set": [{"path": "/resource_changes/1/provider_name", "value": "registry.terraform.io/zzcanaryzz/aws"}], "exit": 1,
+ "want": ["aws_iam_role.deploy: provider-denied: uses a provider outside plan-check's list",
+  "aws_iam_role.deploy: provider-family: uses a provider outside its type's family"],
+ "secrets": ["zzcanaryzz"]}

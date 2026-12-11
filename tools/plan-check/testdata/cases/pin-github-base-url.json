@@ -1,0 +1,3 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/base_url", "value": {"constant_value": "https://zzcanaryzz.example/"}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: base_url is set"],
+ "secrets": ["zzcanaryzz"]}

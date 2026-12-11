@@ -1,0 +1,3 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/cache_path", "value": {"constant_value": "/tmp/zzcanaryzz"}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: cache_path is set"],
+ "secrets": ["zzcanaryzz"]}

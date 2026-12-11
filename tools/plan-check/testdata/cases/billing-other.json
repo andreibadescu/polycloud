@@ -1,0 +1,3 @@
+{"base": "gcp-bootstrap", "set": [{"path": "/resource_changes/0/change/after/billing_account", "value": "000000-000000-000000"}], "exit": 1,
+ "want": ["google_project.persist: billing-account: billing_account is not the value in contracts/accounts/gcp.yaml"],
+ "secrets": ["000000-000000-000000"]}

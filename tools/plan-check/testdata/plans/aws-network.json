@@ -1,0 +1,77 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {"constant_value": "us-east-1"},
+          "allowed_account_ids": {"references": ["local.account.account_id", "local.account"]}
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {"address": "aws_lb.ingress", "mode": "managed", "type": "aws_lb", "name": "ingress", "provider_config_key": "aws", "expressions": {"name": {"constant_value": "pc-aws1-ingress-z1"}}, "schema_version": 0},
+        {"address": "aws_lb_target_group.ingress", "mode": "managed", "type": "aws_lb_target_group", "name": "ingress", "provider_config_key": "aws", "expressions": {"name": {"constant_value": "pc-aws1-ingress-01"}}, "schema_version": 0},
+        {"address": "aws_vpc.main", "mode": "managed", "type": "aws_vpc", "name": "main", "provider_config_key": "aws", "schema_version": 1}
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_vpc.main", "mode": "managed", "type": "aws_vpc", "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "cidr_block": "10.32.0.0/16",
+          "tags": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-vpc"},
+          "tags_all": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-vpc"}
+        },
+        "after_unknown": {"arn": true, "id": true, "owner_id": true, "tags": {}, "tags_all": {}}
+      }
+    },
+    {
+      "address": "aws_lb.ingress", "mode": "managed", "type": "aws_lb", "name": "ingress",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["delete", "create"],
+        "before": {
+          "name": "pc-aws1-ingress-z1",
+          "internal": false,
+          "tags": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-z1"},
+          "tags_all": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-z1"}
+        },
+        "after": {
+          "name": "pc-aws1-ingress-z1",
+          "internal": true,
+          "tags": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-z1"},
+          "tags_all": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-z1"}
+        },
+        "after_unknown": {"arn": true, "id": true, "dns_name": true, "tags": {}, "tags_all": {}},
+        "replace_paths": [["internal"]]
+      }
+    },
+    {
+      "address": "aws_lb_target_group.ingress", "mode": "managed", "type": "aws_lb_target_group", "name": "ingress",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pc-aws1-ingress-01",
+          "tags": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-01"},
+          "tags_all": {"project": "polycloud", "session": "s-20261215-01", "site": "aws1", "tenant": "platform", "package": "aws-network", "stack": "aws1-network", "expires": "utc-20261216-0200", "Name": "pc-aws1-ingress-01"}
+        },
+        "after_unknown": {"arn": true, "id": true, "tags": {}, "tags_all": {}}
+      }
+    }
+  ]
+}

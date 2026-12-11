@@ -1,0 +1,2 @@
+{"base": "gcp-bootstrap", "delete": ["/resource_changes/1/change/after/labels/scope", "/resource_changes/1/change/after/terraform_labels/scope", "/resource_changes/1/change/after/effective_labels/scope"], "exit": 1,
+ "want": ["google_project.lab: tags-missing: terraform_labels lacks scope"]}

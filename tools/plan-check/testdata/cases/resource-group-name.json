@@ -1,0 +1,2 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/0/change/after/name", "value": "pc-az0-other"}], "exit": 1,
+ "want": ["azurerm_resource_group.account: name: name is not pc-az0-account"]}

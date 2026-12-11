@@ -1,0 +1,48 @@
+# plan-check (plan-check plan 3.14): its tests and its checks of the repository, in the go image from
+# containers/images.lock, pulled anonymously, with no network inside the container.
+name: plan-check
+
+on:
+  push:
+    paths:
+      - tools/plan-check/**
+      - infra/**
+      - contracts/sites.yaml
+      - contracts/tenants.yaml
+      - contracts/cost-policy.yaml
+      - contracts/tag-examples.yaml
+      - contracts/examples/**
+      - contracts/accounts/**
+      - make/plan-check.mk
+      - make/containers.mk
+      - containers/images.lock
+      - Makefile
+      - .github/workflows/plan-check.yml
+  pull_request:
+    paths:
+      - tools/plan-check/**
+      - infra/**
+      - contracts/sites.yaml
+      - contracts/tenants.yaml
+      - contracts/cost-policy.yaml
+      - contracts/tag-examples.yaml
+      - contracts/examples/**
+      - contracts/accounts/**
+      - make/plan-check.mk
+      - make/containers.mk
+      - containers/images.lock
+      - Makefile
+      - .github/workflows/plan-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  plan-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make plan-check CONTAINER_CLI=docker IMAGES=lock

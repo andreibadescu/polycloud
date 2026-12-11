@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/provider_config/aws.west", "value": {"name": "aws", "full_name": "registry.terraform.io/hashicorp/aws", "alias": "west"}}], "exit": 1,
+ "want": ["provider_config aws.west: provider-pin: allowed_account_ids is not set"]}

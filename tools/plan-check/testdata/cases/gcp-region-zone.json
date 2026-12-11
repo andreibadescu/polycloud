@@ -1,0 +1,11 @@
+{"base": "gcp-network",
+ "set": [
+  {"path": "/resource_changes/-", "value": {"address": "google_compute_disk.data", "mode": "managed", "type": "google_compute_disk", "name": "data", "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {"actions": ["create"], "before": null,
+    "after": {"name": "pc-gcp0-data", "zone": "us-east4-b", "project": "pc-gcp0-lab-k3x9",
+     "labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"},
+     "terraform_labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"},
+     "effective_labels": {"project": "polycloud", "session": "s-20261215-01", "site": "gcp0", "tenant": "platform", "package": "gcp-network", "stack": "gcp0-network", "expires": "utc-20261216-0200"}},
+    "after_unknown": {"id": true, "self_link": true, "labels": {}, "terraform_labels": {}, "effective_labels": {}}}}},
+  {"path": "/configuration/root_module/resources/-", "value": {"address": "google_compute_disk.data", "mode": "managed", "type": "google_compute_disk", "name": "data", "provider_config_key": "google", "expressions": {"name": {"constant_value": "pc-gcp0-data"}, "project": {"references": ["data.google_project.lab.project_id", "data.google_project.lab"]}}, "schema_version": 0}}
+ ], "exit": 0}

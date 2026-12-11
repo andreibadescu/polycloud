@@ -1,0 +1,1 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/provider_config/random", "value": {"name": "random", "full_name": "registry.terraform.io/hashicorp/random"}}], "exit": 0}

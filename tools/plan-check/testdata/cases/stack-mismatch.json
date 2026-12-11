@@ -1,0 +1,3 @@
+{"base": "aws-account", "set": [{"path": "/resource_changes/1/change/after/tags/stack", "value": "aws0-bootstrap"},
+  {"path": "/resource_changes/1/change/after/tags_all/stack", "value": "aws0-bootstrap"}], "exit": 1,
+ "want": ["aws_budgets_budget.gross: stack-mismatch: tags_all stack is not aws0-account"]}

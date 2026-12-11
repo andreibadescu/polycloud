@@ -1,0 +1,2 @@
+{"base": "gcp-network", "set": [{"path": "/resource_changes/2/change/after/description", "value": "polycloud: project=polycloud session=s-20261215-01 site=gcp0 tenant=platform package=gcp-network stack=gcp0-network expires=idle"}], "exit": 1,
+ "want": ["google_compute_firewall.deny: idle-in-session: description expires is idle in a session stack"]}

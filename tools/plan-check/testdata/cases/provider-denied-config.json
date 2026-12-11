@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "set": [{"path": "/configuration/provider_config/awscc", "value": {"name": "awscc", "full_name": "registry.terraform.io/hashicorp/awscc"}}], "exit": 1,
+ "want": ["provider_config awscc: provider-denied: uses a provider outside plan-check's list"]}

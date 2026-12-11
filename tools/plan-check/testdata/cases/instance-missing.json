@@ -1,0 +1,2 @@
+{"base": "aws-bootstrap", "run": "create-without-instance.yaml", "exit": 1,
+ "want": ["run record: instance: aws0-bootstrap is missing from its instances"]}

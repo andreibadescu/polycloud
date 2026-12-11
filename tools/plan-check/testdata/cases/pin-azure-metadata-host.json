@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/configuration/provider_config/azurerm/expressions/metadata_host", "value": {"constant_value": "zzcanaryzz.example"}}], "exit": 1,
+ "want": ["provider_config azurerm: provider-pin: metadata_host is set"],
+ "secrets": ["zzcanaryzz"]}

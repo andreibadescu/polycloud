@@ -1,0 +1,3 @@
+{"base": "azure-account", "set": [{"path": "/resource_changes/1/change/after/tags/owner", "value": "zzcanaryzz"}], "exit": 1,
+ "want": ["azurerm_storage_account.exports: tag-key: tags holds a key outside the lab's keys"],
+ "secrets": ["zzcanaryzz", "owner"]}

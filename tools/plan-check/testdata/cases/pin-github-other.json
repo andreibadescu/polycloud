@@ -1,0 +1,3 @@
+{"base": "github-repository", "set": [{"path": "/configuration/provider_config/github/expressions/owner", "value": {"constant_value": "zzcanaryzz"}}], "exit": 1,
+ "want": ["provider_config github: provider-pin: owner is not the repository's owner"],
+ "secrets": ["zzcanaryzz"]}
