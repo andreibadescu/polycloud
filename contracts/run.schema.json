@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreibadescu/polycloud/blob/main/contracts/run.schema.json",
+  "title": "Run record",
+  "description": "The record of one run, at evidence/runs/<run-id>/run.yaml: its kind, window, clouds, sites, the instances it applies and where its checks stand (design 3.6, 3.7 and 3.9; decision 0005). Polycloud JSON Schema profile (docs/plans/naming-tags.md 3.4).",
+  "type": "object",
+  "required": ["version", "id", "kind", "started_at"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "description": "The run ID: s-YYYYMMDD-NN for a session run, r-YYYYMMDD-NN for any other.",
+      "type": "string",
+      "pattern": "^[rs]-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["session", "create", "destroy", "close"]
+    },
+    "started_at": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "ended_at": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "clouds": {
+      "description": "The clouds the run signs in to. A session at bm or mac sites only has none.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["aws", "azure", "gcp"]
+      }
+    },
+    "sites": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(az|aws|gcp|gh|bm|mac)[0-4]$"
+      }
+    },
+    "planned_end": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:00Z$"
+    },
+    "expires_at": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:00Z$"
+    },
+    "closes": {
+      "description": "The session run this close run closes.",
+      "type": "string",
+      "pattern": "^s-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"
+    },
+    "instances": {
+      "description": "Every instance the run applies, by <site>-<stack>, with its class and package from its stack.yaml and its generation.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^(az|aws|gcp|gh|bm|mac)[0-4]-[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["class", "package", "generation"],
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": ["bootstrap", "baseline", "session"]
+          },
+          "package": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 63
+          },
+          "generation": {
+            "type": "string",
+            "pattern": "^[rs]-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "timings": {
+      "description": "Seconds per phase (CON-4).",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "checks": {
+      "description": "Where the run's checks stand, by step name. No free text, because evidence is public.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["pending", "passed", "failed"]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"kind": {"const": "session"}},
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["planned_end", "expires_at", "sites", "instances"],
+        "properties": {
+          "id": {"pattern": "^s-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"},
+          "instances": {"additionalProperties": {"properties": {"class": {"const": "session"}}}}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["closes"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"kind": {"const": "create"}},
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["clouds", "instances"],
+        "properties": {
+          "id": {"pattern": "^r-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"},
+          "instances": {"additionalProperties": {"properties": {"class": {"enum": ["bootstrap", "baseline"]}}}}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["planned_end"]},
+            {"required": ["expires_at"]},
+            {"required": ["sites"]},
+            {"required": ["closes"]},
+            {"required": ["checks"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"kind": {"const": "destroy"}},
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["clouds"],
+        "properties": {
+          "id": {"pattern": "^r-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["planned_end"]},
+            {"required": ["expires_at"]},
+            {"required": ["sites"]},
+            {"required": ["closes"]},
+            {"required": ["instances"]},
+            {"required": ["checks"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"kind": {"const": "close"}},
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["closes"],
+        "properties": {
+          "id": {"pattern": "^r-20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-(0[1-9]|[1-9][0-9])$"}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["planned_end"]},
+            {"required": ["expires_at"]},
+            {"required": ["sites"]},
+            {"required": ["instances"]}
+          ]
+        }
+      }
+    }
+  ]
+}

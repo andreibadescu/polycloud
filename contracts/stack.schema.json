@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreibadescu/polycloud/blob/main/contracts/stack.schema.json",
+  "title": "Stack declaration",
+  "description": "Each infra/<provider>/<stack>/stack.yaml: the stack's class, provider, package, sites, sign-in, dependencies, no-API steps with their checks, and adopt lookups (design 2.8, 2.9, 2.12, 3.1 and 3.6; decisions 0005 and 0011). Checks and lookups run as argv with no shell; args hold no /, @, { or } outside the eight placeholders. Polycloud JSON Schema profile (docs/plans/naming-tags.md 3.4).",
+  "type": "object",
+  "required": ["version", "class", "provider", "package", "sites", "sign_in"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "class": {
+      "type": "string",
+      "enum": ["bootstrap", "baseline", "session"]
+    },
+    "provider": {
+      "description": "The provider directory of design 3.1.",
+      "type": "string",
+      "enum": ["aws", "azure", "gcp", "github", "baremetal", "macbook"]
+    },
+    "package": {
+      "description": "The work package whose code owns the stack: the value of its package tag.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 63
+    },
+    "sites": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(az|aws|gcp|gh|bm|mac)[0-4]$"
+      }
+    },
+    "sign_in": {
+      "description": "The sign-in the stack is applied with (design 2.8).",
+      "type": "string",
+      "enum": ["aws-root", "aws-baseline", "aws-deploy", "azure-owner", "gcp-owner", "gcp-deploy", "github-owner", "none"]
+    },
+    "depends_on": {
+      "description": "The stacks this one depends on, as <provider>/<stack>.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(aws|azure|gcp|github|baremetal|macbook)/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      }
+    },
+    "no_api_steps": {
+      "description": "The steps of design 2.12 this stack waits on, each with the one command that checks it is done.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "item", "position", "description", "cli", "args"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "item": {
+            "description": "The item of design 2.12.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "position": {
+            "type": "string",
+            "enum": ["before", "after"]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cli": {
+            "type": "string",
+            "enum": ["aws", "az", "gcloud", "bq", "gh"]
+          },
+          "args": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "pattern": "^([^{}/@]|[{][{](account_id|tenant_id|subscription_id|billing_account_id|billing_account_id_underscored|persist_project|lab_project|region)[}][}])+$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "adopt_lookups": {
+      "description": "Resources a provider creates on the lab's behalf that the stack takes over: the command's output is the ID to adopt, and empty output means none.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variable", "resource", "per_region", "cli", "args"],
+        "properties": {
+          "variable": {
+            "type": "string",
+            "pattern": "^adopt_[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "resource": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*[.][a-z][a-z0-9_]*$"
+          },
+          "per_region": {
+            "type": "boolean"
+          },
+          "cli": {
+            "type": "string",
+            "enum": ["aws", "az", "gcloud", "bq", "gh"]
+          },
+          "args": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "pattern": "^([^{}/@]|[{][{](account_id|tenant_id|subscription_id|billing_account_id|billing_account_id_underscored|persist_project|lab_project|region)[}][}])+$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"provider": {"const": "aws"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sites": {"items": {"pattern": "^aws[0-4]$"}},
+          "no_api_steps": {"items": {"properties": {"cli": {"enum": ["aws"]}}}},
+          "adopt_lookups": {"items": {"properties": {"cli": {"enum": ["aws"]}}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "azure"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sign_in": {"const": "azure-owner"},
+          "sites": {"items": {"pattern": "^az[0-4]$"}},
+          "no_api_steps": {"items": {"properties": {"cli": {"enum": ["az"]}}}},
+          "adopt_lookups": {"items": {"properties": {"cli": {"enum": ["az"]}}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "gcp"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sites": {"items": {"pattern": "^gcp[0-4]$"}},
+          "no_api_steps": {"items": {"properties": {"cli": {"enum": ["gcloud", "bq"]}}}},
+          "adopt_lookups": {"items": {"properties": {"cli": {"enum": ["gcloud", "bq"]}}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "github"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sign_in": {"const": "github-owner"},
+          "sites": {"items": {"pattern": "^gh0$"}},
+          "no_api_steps": {"items": {"properties": {"cli": {"enum": ["gh"]}}}},
+          "adopt_lookups": {"items": {"properties": {"cli": {"enum": ["gh"]}}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "baremetal"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sign_in": {"const": "none"},
+          "sites": {"items": {"pattern": "^bm[1-4]$"}}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["no_api_steps"]},
+            {"required": ["adopt_lookups"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "macbook"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "properties": {
+          "sign_in": {"const": "none"},
+          "sites": {"items": {"pattern": "^mac[1-4]$"}}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["no_api_steps"]},
+            {"required": ["adopt_lookups"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "aws"}, "class": {"const": "bootstrap"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "aws-root"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "aws"}, "class": {"const": "baseline"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "aws-baseline"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "aws"}, "class": {"const": "session"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "aws-deploy"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "gcp"}, "class": {"const": "bootstrap"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "gcp-owner"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "gcp"}, "class": {"const": "baseline"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "gcp-owner"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "gcp"}, "class": {"const": "session"}},
+        "required": ["provider", "class"]
+      },
+      "then": {
+        "properties": {"sign_in": {"const": "gcp-deploy"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"class": {"const": "bootstrap"}},
+        "required": ["class"]
+      },
+      "then": {
+        "properties": {"sites": {"items": {"pattern": "^[a-z]{2,3}0$"}}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"class": {"const": "baseline"}},
+        "required": ["class"]
+      },
+      "then": {
+        "properties": {"sites": {"items": {"pattern": "^[a-z]{2,3}0$"}}}
+      }
+    }
+  ]
+}

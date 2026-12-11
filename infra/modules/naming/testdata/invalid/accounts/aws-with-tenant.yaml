@@ -1,0 +1,6 @@
+# Invalid fixture: accounts/aws.yaml with an Azure tenant_id added (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+provider: aws
+account_id: ""
+tenant_id: ""

@@ -1,0 +1,12 @@
+# Invalid fixture: stacks/aws-network.yaml with the AWS root sign-in (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+class: session
+provider: aws
+package: aws-network
+sites:
+  - aws1
+  - aws2
+sign_in: aws-root
+depends_on:
+  - aws/account

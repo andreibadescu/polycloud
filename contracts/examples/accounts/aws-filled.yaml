@@ -1,0 +1,5 @@
+# Example of contracts/accounts/aws.yaml filled in, valid against contracts/accounts.schema.json.
+# Design: docs/architecture/foundations.md sections 3.1 and 3.6; decision 0011 (docs/plans/naming-tags.md 3.6).
+version: 1
+provider: aws
+account_id: "123456789012"  # The form AWS documents

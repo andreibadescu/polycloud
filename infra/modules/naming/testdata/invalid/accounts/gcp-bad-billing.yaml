@@ -1,0 +1,5 @@
+# Invalid fixture: accounts/gcp.yaml with a billing account ID of the wrong form (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+provider: gcp
+billing_account_id: "0123456789AB"

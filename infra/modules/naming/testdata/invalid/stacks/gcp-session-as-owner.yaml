@@ -1,0 +1,23 @@
+# Invalid fixture: stacks/gcp0-account.yaml as a session stack with the owner sign-in (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+class: session
+provider: gcp
+package: gcp-account
+sites:
+  - gcp0
+sign_in: gcp-owner
+depends_on:
+  - gcp/bootstrap
+no_api_steps:
+  - id: billing-exports
+    item: 6
+    position: after
+    description: Turn on the FOCUS and standard usage cost exports to BigQuery for the persist project, in the console.
+    cli: bq
+    # bq show fails while the FOCUS linked dataset is missing. Google writes the billing account in uppercase and the
+    # export location in lowercase; us stands for the location gcp-account chooses.
+    args:
+      - show
+      - "--format=none"
+      - "{{persist_project}}:gcp_billing_immutable_{{billing_account_id_underscored}}_us"

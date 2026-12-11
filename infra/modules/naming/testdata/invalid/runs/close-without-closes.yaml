@@ -1,0 +1,11 @@
+# Invalid fixture: runs/close.yaml with closes removed (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+id: r-20261216-01
+kind: close
+started_at: "2026-12-16T10:00:00Z"
+clouds:
+  - aws
+  - gcp
+checks:
+  export-check: passed

@@ -1,0 +1,6 @@
+# Invalid fixture: accounts/azure.yaml with tenant_id removed (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+provider: azure
+subscription_id: ""
+owner_object_id: ""

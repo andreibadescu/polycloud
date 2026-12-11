@@ -1,0 +1,29 @@
+# Invalid fixture: stacks/aws0-account.yaml with the no-API step's cli and args removed (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+class: baseline
+provider: aws
+package: aws-account
+sites:
+  - aws0
+sign_in: aws-baseline
+depends_on:
+  - aws/bootstrap
+no_api_steps:
+  - id: cost-explorer
+    item: 5
+    position: before
+    description: As root, open Cost Explorer once in the AWS console. It also creates the AWS services anomaly monitor.
+adopt_lookups:
+  # Prints the ARN of the AWS services anomaly monitor, or nothing when there is none.
+  - variable: adopt_anomaly_monitor_arn
+    resource: aws_ce_anomaly_monitor.services
+    per_region: false
+    cli: aws
+    args:
+      - ce
+      - get-anomaly-monitors
+      - "--query"
+      - "AnomalyMonitors[?MonitorType=='DIMENSIONAL' && MonitorDimension=='SERVICE'].MonitorArn"
+      - "--output"
+      - text

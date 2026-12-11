@@ -1,0 +1,5 @@
+# Example of contracts/accounts/gcp.yaml filled in, valid against contracts/accounts.schema.json.
+# Design: docs/architecture/foundations.md sections 3.1 and 3.6; decision 0011 (docs/plans/naming-tags.md 3.6).
+version: 1
+provider: gcp
+billing_account_id: "012345-567890-ABCDEF"  # The form Google documents

@@ -1,0 +1,11 @@
+# Example run record of a destroy run, valid against contracts/run.schema.json (docs/plans/naming-tags.md 3.6).
+# Design: docs/architecture/foundations.md sections 2.3 and 3.7; decision 0005.
+version: 1
+id: r-20261220-01
+kind: destroy
+started_at: "2026-12-20T08:00:00Z"
+ended_at: "2026-12-20T08:31:12Z"
+clouds:
+  - aws
+  - azure
+  - gcp

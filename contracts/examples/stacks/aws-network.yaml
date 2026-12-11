@@ -1,0 +1,12 @@
+# Example stack.yaml of a session stack, valid against contracts/stack.schema.json.
+# Design: docs/architecture/foundations.md sections 2.8, 2.9 and 3.6 (docs/plans/naming-tags.md 3.5).
+version: 1
+class: session
+provider: aws
+package: aws-network
+sites:
+  - aws1
+  - aws2
+sign_in: aws-deploy
+depends_on:
+  - aws/account

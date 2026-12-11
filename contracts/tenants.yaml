@@ -1,0 +1,10 @@
+# The tenant codes: the shared platform and the business units, as names, tags and the cost report use them.
+# Design: docs/architecture/foundations.md sections 3.2 to 3.4, requirement APP-1; docs/plans/naming-tags.md 3.13.
+version: 1
+shared: platform
+tenants:
+  platform: Shared platform services, omitted from names
+  shop: The shop (browse, cart, checkout, payment)
+  stream: Streaming (catalogue, playback, continue watching)
+  social: Social (posts, feeds, follows, notifications)
+  bank: The neobank (login, balance, transfers, card authorisation)

@@ -1,0 +1,65 @@
+# The cost policy: budgets, alerts, credit treatment, session expiry, cleanup, idle period and per-cloud guardrails.
+# Design: docs/architecture/foundations.md sections 2.7, 3.7 to 3.9, decisions 0008 and 0012; naming-tags plan 3.13.
+version: 1
+currency: USD
+# US dollars a month. The net budgets add up to COST-1's cap of 100, and each gross budget equals its net one.
+budgets:
+  aws:
+    gross_monthly: 40
+    net_monthly: 40
+  gcp:
+    gross_monthly: 35
+    net_monthly: 35
+  azure:
+    gross_monthly: 25
+    net_monthly: 25
+# Five notifications per budget at most: AWS CreateBudget's limit, and Azure's, actual and forecast together.
+alerts:
+  actual_percent:
+    - 25
+    - 50
+    - 80
+    - 100
+  forecast_percent:
+    - 100
+credit_treatment:
+  alerting: gross
+  gross:
+    aws_include_credit: false
+    gcp_credit_types_treatment: EXCLUDE_ALL_CREDITS
+    azure: native
+  net:
+    aws_include_credit: true
+    gcp_credit_types_treatment: INCLUDE_ALL_CREDITS
+    azure: native
+session:
+  expiry_margin_hours: 3
+  expiry_cap_hours: 12
+cleanup:
+  cadence_minutes: 60
+  grace_period_hours: 3
+  max_staleness_hours: 3
+idle:
+  period_days: 7
+  warning_hours: 24
+# Azure has no entry: its exports are daily or monthly, so cost-report checks it in charge periods.
+cost_report:
+  after_end_margin_hours:
+    aws: 2
+    gcp: 2
+# The session gate is satisfied by any one alternative of a cloud, when every condition in it holds.
+guardrails:
+  aws:
+    - budgets:
+        - gross
+        - net
+  gcp:
+    - budgets:
+        - gross
+        - net
+  azure:
+    - budgets:
+        - gross
+        - net
+    - quota_id: FreeTrial_2014-09-01
+      spending_limit: "On"

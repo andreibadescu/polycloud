@@ -1,0 +1,16 @@
+# Invalid fixture: runs/destroy.yaml with instances added (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+id: r-20261220-01
+kind: destroy
+started_at: "2026-12-20T08:00:00Z"
+ended_at: "2026-12-20T08:31:12Z"
+clouds:
+  - aws
+  - azure
+  - gcp
+instances:
+  aws0-account:
+    class: baseline
+    package: aws-account
+    generation: r-20261212-01

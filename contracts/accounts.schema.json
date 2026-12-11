@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreibadescu/polycloud/blob/main/contracts/accounts.schema.json",
+  "title": "Lab account identifiers",
+  "description": "The pinned identifiers of one provider's lab account, in contracts/accounts/{aws,azure,gcp}.yaml, owned by the identity packages. An empty string means not filled in yet, and the identity packages' plans refuse to run while one is empty (design 3.1 and 3.6; decision 0011). Polycloud JSON Schema profile (docs/plans/naming-tags.md 3.4).",
+  "type": "object",
+  "required": ["version", "provider"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["aws", "azure", "gcp"]
+    },
+    "account_id": {
+      "description": "The AWS account ID: twelve digits.",
+      "type": "string",
+      "pattern": "^$|^[0-9]{12}$"
+    },
+    "tenant_id": {
+      "description": "The Azure tenant ID.",
+      "type": "string",
+      "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "subscription_id": {
+      "description": "The Azure subscription ID.",
+      "type": "string",
+      "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "owner_object_id": {
+      "description": "The object ID of the owner's Azure user.",
+      "type": "string",
+      "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "billing_account_id": {
+      "description": "The Google Cloud billing account ID: 18 alphanumeric characters in three groups of six, separated by hyphens, such as 012345-567890-ABCDEF.",
+      "type": "string",
+      "pattern": "^$|^[0-9A-Z]{6}-[0-9A-Z]{6}-[0-9A-Z]{6}$"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"provider": {"const": "aws"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "required": ["account_id"],
+        "not": {
+          "anyOf": [
+            {"required": ["tenant_id"]},
+            {"required": ["subscription_id"]},
+            {"required": ["owner_object_id"]},
+            {"required": ["billing_account_id"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "azure"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "required": ["tenant_id", "subscription_id", "owner_object_id"],
+        "not": {
+          "anyOf": [
+            {"required": ["account_id"]},
+            {"required": ["billing_account_id"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"provider": {"const": "gcp"}},
+        "required": ["provider"]
+      },
+      "then": {
+        "required": ["billing_account_id"],
+        "not": {
+          "anyOf": [
+            {"required": ["account_id"]},
+            {"required": ["tenant_id"]},
+            {"required": ["subscription_id"]},
+            {"required": ["owner_object_id"]}
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Invalid fixture: accounts/aws-filled.yaml with the account ID unquoted, so a number (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+provider: aws
+account_id: 123456789012  # The form AWS documents

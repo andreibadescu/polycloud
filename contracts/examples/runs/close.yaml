@@ -1,0 +1,12 @@
+# Example run record of a close run, valid against contracts/run.schema.json (docs/plans/naming-tags.md 3.6).
+# Design: docs/architecture/foundations.md sections 3.7 and 3.9; decision 0005.
+version: 1
+id: r-20261216-01
+kind: close
+started_at: "2026-12-16T10:00:00Z"
+clouds:
+  - aws
+  - gcp
+closes: s-20261215-01
+checks:
+  export-check: passed

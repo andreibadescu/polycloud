@@ -1,0 +1,5 @@
+# Invalid fixture: accounts/aws.yaml with an unknown provider (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+provider: oci
+account_id: ""

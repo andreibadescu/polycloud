@@ -1,0 +1,24 @@
+# Invalid fixture: stacks/aws-network.yaml with provider macbook and an adopt lookup (docs/plans/naming-tags.md 3.6).
+# tests/schemas.tftest.hcl asserts its exact errors.
+version: 1
+class: session
+provider: macbook
+package: aws-network
+sites:
+  - mac1
+sign_in: none
+depends_on:
+  - aws/account
+adopt_lookups:
+  # Prints the ARN of the AWS services anomaly monitor, or nothing when there is none.
+  - variable: adopt_anomaly_monitor_arn
+    resource: aws_ce_anomaly_monitor.services
+    per_region: false
+    cli: aws
+    args:
+      - ce
+      - get-anomaly-monitors
+      - "--query"
+      - "AnomalyMonitors[?MonitorType=='DIMENSIONAL' && MonitorDimension=='SERVICE'].MonitorArn"
+      - "--output"
+      - text
