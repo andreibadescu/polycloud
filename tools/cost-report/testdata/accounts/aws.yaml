@@ -1,0 +1,4 @@
+# The fixture AWS account contract of cost-report plan 3.17, valid against contracts/accounts.schema.json.
+version: 1
+provider: aws
+account_id: "111122223333"

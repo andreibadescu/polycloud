@@ -1,0 +1,8 @@
+[
+  {"period_start": "2026-12-15T18:00:00Z", "period_end": "2026-12-15T19:00:00Z", "currency": "USD", "session": "s-20261215-01", "site": "gcp1", "tenant": "platform", "gross": "1.2", "credits": "-0.3"},
+  {"period_start": "2026-12-15T19:00:00Z", "period_end": "2026-12-15T20:00:00Z", "currency": "USD", "session": "s-20261215-01", "site": "gcp1", "tenant": "social", "gross": "0.45", "credits": "0"},
+  {"period_start": "2026-12-15T18:00:00Z", "period_end": "2026-12-15T19:00:00Z", "currency": "USD", "session": null, "site": null, "tenant": null, "gross": "0.03", "credits": "-0.01"},
+  {"period_start": "2026-12-15T19:00:00Z", "period_end": "2026-12-15T20:00:00Z", "currency": "USD", "session": "persistent", "site": "gcp0", "tenant": "platform", "gross": "0.01", "credits": "0"},
+  {"period_start": "2026-12-15T20:00:00Z", "period_end": "2026-12-15T21:00:00Z", "currency": "USD", "session": "s-20261215-01", "site": "aws1", "tenant": "shop", "gross": "0.05", "credits": "0"},
+  {"period_start": "2026-12-01T00:00:00Z", "period_end": "2027-01-01T00:00:00Z", "currency": "USD", "gross": "0.12", "credits": "0"}
+]

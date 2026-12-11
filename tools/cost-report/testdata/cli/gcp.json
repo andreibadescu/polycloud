@@ -1,0 +1,97 @@
+[
+  {
+    "call": ["gcloud", "config", "get", "auth/impersonate_service_account", "--format=json", "--quiet"],
+    "stdout": "\"pc-gcp0-costread@polycloud-persist-fx01.iam.gserviceaccount.com\"\n"
+  },
+  {
+    "call": ["gcloud", "projects", "list", "--filter=labels.project=polycloud AND labels.scope=persist AND lifecycleState=ACTIVE",
+      "--format=json", "--quiet"],
+    "stdout": [
+      {"createTime": "2026-12-01T09:00:00.000Z", "labels": {"project": "polycloud", "scope": "persist"},
+        "lifecycleState": "ACTIVE", "name": "fixture-other-proj01", "projectId": "fixture-other-proj01",
+        "projectNumber": "880011223355"},
+      {"createTime": "2026-12-01T09:00:00.000Z", "labels": {"project": "polycloud", "scope": "persist"},
+        "lifecycleState": "ACTIVE", "name": "polycloud-persist-fx01", "projectId": "polycloud-persist-fx01", "projectNumber": "880011223344"}
+    ]
+  },
+  {
+    "call": ["gcloud", "billing", "projects", "describe", "fixture-other-proj01", "--format=json", "--quiet"],
+    "stdout": {"billingAccountName": "billingAccounts/0F1X7U-0THER0-000001", "billingEnabled": true,
+      "name": "projects/fixture-other-proj01/billingInfo", "projectId": "fixture-other-proj01"}
+  },
+  {
+    "call": ["gcloud", "billing", "projects", "describe", "polycloud-persist-fx01", "--format=json", "--quiet"],
+    "stdout": {"billingAccountName": "billingAccounts/01A2B3-C4D5E6-F7A8B9", "billingEnabled": true,
+      "name": "projects/polycloud-persist-fx01/billingInfo", "projectId": "polycloud-persist-fx01"}
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "ls", "--max_results=1000"],
+    "stdout": [
+      {"datasetReference": {"datasetId": "fixture_scratch", "projectId": "polycloud-persist-fx01"}, "id": "polycloud-persist-fx01:fixture_scratch",
+        "kind": "bigquery#dataset", "location": "US"},
+      {"datasetReference": {"datasetId": "gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us", "projectId": "polycloud-persist-fx01"}, "id": "polycloud-persist-fx01:gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us", "kind": "bigquery#dataset", "location": "US"},
+      {"datasetReference": {"datasetId": "pc_gcp0_billing_fixture", "projectId": "polycloud-persist-fx01"}, "id": "polycloud-persist-fx01:pc_gcp0_billing_fixture", "kind": "bigquery#dataset", "location": "US"}
+    ]
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "show", "--schema", "polycloud-persist-fx01:gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us.gcp_billing_export_focus_01A2B3_C4D5E6_F7A8B9"],
+    "stdoutFile": "gcp/focus-schema.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "show", "polycloud-persist-fx01:fixture_scratch"],
+    "stdout": {"creationTime": "1765530000000", "datasetReference": {"datasetId": "fixture_scratch", "projectId": "polycloud-persist-fx01"},
+      "id": "polycloud-persist-fx01:fixture_scratch", "kind": "bigquery#dataset", "labels": {"project": "polycloud"}, "location": "US"}
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "show", "polycloud-persist-fx01:pc_gcp0_billing_fixture"],
+    "stdout": {"creationTime": "1765530000000", "datasetReference": {"datasetId": "pc_gcp0_billing_fixture", "projectId": "polycloud-persist-fx01"},
+      "id": "polycloud-persist-fx01:pc_gcp0_billing_fixture", "kind": "bigquery#dataset", "location": "US",
+      "labels": {"project": "polycloud", "session": "persistent", "site": "gcp0", "tenant": "platform",
+        "package": "gcp-account", "stack": "gcp0-account", "expires": "idle"}}
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "ls", "--max_results=1000", "polycloud-persist-fx01:pc_gcp0_billing_fixture"],
+    "stdout": [
+      {"id": "polycloud-persist-fx01:pc_gcp0_billing_fixture.gcp_billing_export_resource_v1_01A2B3_C4D5E6_F7A8B9", "kind": "bigquery#table",
+        "tableReference": {"datasetId": "pc_gcp0_billing_fixture", "projectId": "polycloud-persist-fx01", "tableId": "gcp_billing_export_resource_v1_01A2B3_C4D5E6_F7A8B9"},
+        "type": "TABLE"},
+      {"id": "polycloud-persist-fx01:pc_gcp0_billing_fixture.gcp_billing_export_v1_01A2B3_C4D5E6_F7A8B9", "kind": "bigquery#table",
+        "tableReference": {"datasetId": "pc_gcp0_billing_fixture", "projectId": "polycloud-persist-fx01", "tableId": "gcp_billing_export_v1_01A2B3_C4D5E6_F7A8B9"}, "type": "TABLE"}
+    ]
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "show", "--schema", "polycloud-persist-fx01:pc_gcp0_billing_fixture.gcp_billing_export_v1_01A2B3_C4D5E6_F7A8B9"],
+    "stdoutFile": "gcp/standard-schema.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "@file:../golden/gcp-focus-as-of.sql"],
+    "stdoutFile": "../gcp/focus-as-of.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "--parameter=read_start:STRING:2026-12-15T18:00:00Z", "--parameter=read_end:STRING:2026-12-17T06:30:00Z",
+      "@file:../golden/gcp-focus-rows.sql"],
+    "stdoutFile": "../gcp/focus-rows.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "@file:../golden/gcp-standard-as-of.sql"],
+    "stdoutFile": "../gcp/standard-as-of.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "--parameter=read_start:STRING:2026-12-15T18:00:00Z", "--parameter=read_end:STRING:2026-12-17T06:30:00Z",
+      "@file:../golden/gcp-standard-rows.sql"],
+    "stdoutFile": "../gcp/standard-rows.json"
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "SELECT CAST(COUNT(*) AS STRING) AS n FROM `polycloud-persist-fx01.gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us.gcp_billing_export_focus_01A2B3_C4D5E6_F7A8B9`"],
+    "stdout": [{"n": "6"}]
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "query", "--use_legacy_sql=false", "--maximum_bytes_billed=1073741824", "--max_rows=100000", "SELECT CAST(COUNT(*) AS STRING) AS n FROM `polycloud-persist-fx01.pc_gcp0_billing_fixture.gcp_billing_export_v1_01A2B3_C4D5E6_F7A8B9`"],
+    "stdout": [{"n": "6"}]
+  },
+  {
+    "call": ["bq", "--format=json", "--headless", "--quiet", "--project_id=polycloud-persist-fx01", "show", "polycloud-persist-fx01:gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us"],
+    "stdout": {"creationTime": "1765530000000", "datasetReference": {"datasetId": "gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us", "projectId": "polycloud-persist-fx01"},
+      "id": "polycloud-persist-fx01:gcp_billing_immutable_01A2B3_C4D5E6_F7A8B9_us", "kind": "bigquery#dataset", "location": "US", "type": "LINKED"}
+  }
+]

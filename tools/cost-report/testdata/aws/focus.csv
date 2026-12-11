@@ -1,0 +1,15 @@
+BillingAccountId,ChargePeriodStart,ChargePeriodEnd,ChargeCategory,BilledCost,BillingCurrency,ServiceName,ResourceId,Tags
+111122223333,2026-12-15T18:00:00.000Z,2026-12-15T19:00:00.000Z,Usage,1.20,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""session"":""s-20261215-01"",""site"":""aws1"",""tenant"":""platform"",""Name"":""pc-aws1-vm-fixture""}"
+111122223333,2026-12-15T19:00:00.000Z,2026-12-15T20:00:00.000Z,Usage,0.30,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""user:session"":""s-20261215-01"",""user:site"":""aws1"",""user:tenant"":""shop""}"
+111122223333,2026-12-15T20:00:00.000Z,2026-12-15T21:00:00.000Z,Usage,0.25,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:volume/vol-0f1x7ure00000002,"{""session"":""s-20261215-01"",""site"":""aws2"",""tenant"":""shop""}"
+111122223333,2026-12-15T19:00:00.000Z,2026-12-15T20:00:00.000Z,Credit,-0.20,USD,Amazon Elastic Compute Cloud,,"{""session"":""s-20261215-01"",""site"":""aws1"",""tenant"":""platform""}"
+111122223333,2026-12-15T18:00:00.000Z,2026-12-15T19:00:00.000Z,Usage,0.04,USD,Amazon Virtual Private Cloud,arn:aws:ec2:us-east-1:111122223333:natgateway/nat-0f1x7ure00000003,
+111122223333,2026-12-15T21:00:00.000Z,2026-12-15T22:00:00.000Z,Credit,-0.01,USD,Amazon Virtual Private Cloud,,{}
+111122223333,2026-12-15T19:00:00.000Z,2026-12-15T20:00:00.000Z,Usage,3.0E-3,USD,Amazon Simple Storage Service,arn:aws:s3:::pc-aws0-fixture-exports,"{""session"":""persistent"",""site"":""aws0"",""tenant"":""platform""}"
+111122223333,2026-12-15T19:00:00.000Z,2026-12-15T20:00:00.000Z,Usage,0.50,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000004,"{""session"":""s-20261214-01"",""site"":""aws1"",""tenant"":""shop""}"
+111122223333,2026-12-15T10:00:00.000Z,2026-12-15T11:00:00.000Z,Usage,0.07,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""Name"":""pc-aws1-vm-fixture"",""aws:createdBy"":""fixture-creator""}"
+111122223333,2026-12-15T20:00:00.000Z,2026-12-15T21:00:00.000Z,Usage,0.10,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""session"":""s-20261215-01"",""site"":""gcp1"",""tenant"":""marketing""}"
+111122223333,2026-12-15T21:00:00.000Z,2026-12-15T22:00:00.000Z,Usage,0.05,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""session"":""s-20261215-01"",""user_session"":""s-20261214-01"",""site"":""aws1"",""tenant"":""platform""}"
+111122223333,2026-12-16T00:00:00.000Z,2026-12-16T01:00:00.000Z,Usage,0.02,USD,Amazon Elastic Compute Cloud,arn:aws:ec2:us-east-1:111122223333:instance/i-0f1x7ure00000001,"{""session"":""s-20261215-01"",""site"":""aws1"",""tenant"":""platform""}"
+111122223333,2026-12-01T00:00:00.000Z,2027-01-01T00:00:00.000Z,Tax,0.40,USD,,,
+111122223333,2026-12-01T00:00:00.000Z,2027-01-01T00:00:00.000Z,Credit,-0.15,USD,,,{}

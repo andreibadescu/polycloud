@@ -1,0 +1,37 @@
+{
+  "manifestVersion": "2024-04-01",
+  "byteCount": 2048,
+  "blobCount": 1,
+  "dataRowCount": null,
+  "exportConfig": {
+    "exportName": "pc-az0-account-fx01",
+    "resourceId": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/providers/Microsoft.CostManagement/exports/pc-az0-account-fx01",
+    "dataVersion": "1.0r2",
+    "apiVersion": "2025-03-01",
+    "type": "FocusCost",
+    "timeFrame": "MonthToDate",
+    "granularity": "Daily"
+  },
+  "deliveryConfig": {
+    "partitionData": true,
+    "dataOverwriteBehavior": "OverwritePreviousReport",
+    "fileFormat": "Csv",
+    "compressionMode": "gzip",
+    "containerUri": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourceGroups/pc-az0-fixture-rg/providers/Microsoft.Storage/storageAccounts/pcaz0fixtureexports",
+    "rootFolderPath": "fixture-root"
+  },
+  "runInfo": {
+    "executionType": "Scheduled",
+    "submittedTime": "2026-12-01T05:40:00Z",
+    "runId": "0f1x7ure-run-0000-guid",
+    "startDate": "2026-11-01T00:00:00",
+    "endDate": "2026-12-01T05:40:00Z"
+  },
+  "blobs": [
+    {
+      "blobName": "fixture-root/pc-az0-account-fx01/20261101-20261130/202612010600/0f1x7ure-run-0000/part_0_0001.csv.gz",
+      "byteCount": 2048,
+      "dataRowCount": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "executionId": "0f1x7ure-e7ec-4000-8000-000000000001",
+  "exportArn": "arn:aws:bcm-data-exports:us-east-1:111122223333:export/pc-aws0-fixture-focus-0f1x7ure",
+  "columns": [
+    {"name": "BilledCost", "type": "double"},
+    {"name": "BillingCurrency", "type": "string"},
+    {"name": "ChargeCategory", "type": "string"},
+    {"name": "ChargePeriodEnd", "type": "timestamp_milliseconds"},
+    {"name": "ChargePeriodStart", "type": "timestamp_milliseconds"},
+    {"name": "Tags", "type": "map<string, string>"}
+  ],
+  "dataFiles": [
+    "s3://pc-aws0-fixture-exports/fixture-prefix/pc-aws0-fixture-focus/data/BILLING_PERIOD=2026-12/pc-aws0-fixture-focus-00001.csv.gz"
+  ],
+  "additionalOutputFiles": [],
+  "additionalInfo": {}
+}

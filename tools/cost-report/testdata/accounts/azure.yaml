@@ -1,0 +1,6 @@
+# The fixture Azure account contract of cost-report plan 3.17, valid against contracts/accounts.schema.json.
+version: 1
+provider: azure
+tenant_id: "7e1f0c2d-3b4a-4c5d-8e6f-a1b2c3d4e5f6"
+subscription_id: "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0"
+owner_object_id: "6c5b4a39-2817-4f6e-9d8c-7b6a59483726"

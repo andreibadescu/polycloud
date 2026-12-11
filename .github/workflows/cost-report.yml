@@ -1,0 +1,46 @@
+# Cost report checks (cost-report plan 3.18): gofmt, go vet and the tests of tools/cost-report, in the go image
+# from containers/images.lock, pulled anonymously, with no network inside the container.
+name: cost-report
+
+on:
+  push:
+    paths:
+      - tools/cost-report/**
+      - contracts/sites.yaml
+      - contracts/tenants.yaml
+      - contracts/cost-policy.yaml
+      - contracts/examples/runs/**
+      - contracts/examples/accounts/**
+      - infra/modules/naming/rules.yaml
+      - make/cost-report.mk
+      - make/containers.mk
+      - containers/images.lock
+      - Makefile
+      - .github/workflows/cost-report.yml
+  pull_request:
+    paths:
+      - tools/cost-report/**
+      - contracts/sites.yaml
+      - contracts/tenants.yaml
+      - contracts/cost-policy.yaml
+      - contracts/examples/runs/**
+      - contracts/examples/accounts/**
+      - infra/modules/naming/rules.yaml
+      - make/cost-report.mk
+      - make/containers.mk
+      - containers/images.lock
+      - Makefile
+      - .github/workflows/cost-report.yml
+
+permissions:
+  contents: read
+
+jobs:
+  cost-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make cost-report-check CONTAINER_CLI=docker IMAGES=lock

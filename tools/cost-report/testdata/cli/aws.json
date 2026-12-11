@@ -1,0 +1,122 @@
+[
+  {
+    "call": ["aws", "sts", "get-caller-identity", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "UserId": "AROAFIXTURE0ROLE0ID001:fixture-session",
+      "Account": "111122223333",
+      "Arn": "arn:aws:sts::111122223333:assumed-role/pc-aws0-costread/fixture-session"
+    }
+  },
+  {
+    "call": ["aws", "bcm-data-exports", "list-exports", "--region", "us-east-1", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "Exports": [
+        {
+          "ExportArn": "arn:aws:bcm-data-exports:us-east-1:111122223333:export/other-fixture-export-0f1x7ure",
+          "ExportName": "other-fixture-export",
+          "ExportStatus": {"StatusCode": "HEALTHY"}
+        },
+        {
+          "ExportArn": "arn:aws:bcm-data-exports:us-east-1:111122223333:export/pc-aws0-fixture-focus-0f1x7ure",
+          "ExportName": "pc-aws0-fixture-focus",
+          "ExportStatus": {"StatusCode": "HEALTHY"}
+        }
+      ]
+    }
+  },
+  {
+    "call": ["aws", "bcm-data-exports", "list-tags-for-resource", "--resource-arn",
+      "arn:aws:bcm-data-exports:us-east-1:111122223333:export/other-fixture-export-0f1x7ure",
+      "--region", "us-east-1", "--output", "json", "--no-cli-pager"],
+    "stdout": {"ResourceTags": [{"Key": "project", "Value": "polycloud"}, {"Key": "session", "Value": "persistent"}]}
+  },
+  {
+    "call": ["aws", "bcm-data-exports", "list-tags-for-resource", "--resource-arn",
+      "arn:aws:bcm-data-exports:us-east-1:111122223333:export/pc-aws0-fixture-focus-0f1x7ure",
+      "--region", "us-east-1", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "ResourceTags": [
+        {"Key": "project", "Value": "polycloud"},
+        {"Key": "session", "Value": "persistent"},
+        {"Key": "site", "Value": "aws0"},
+        {"Key": "tenant", "Value": "platform"},
+        {"Key": "package", "Value": "aws-account"},
+        {"Key": "stack", "Value": "aws0-account"},
+        {"Key": "expires", "Value": "idle"}
+      ]
+    }
+  },
+  {
+    "call": ["aws", "bcm-data-exports", "get-export", "--export-arn",
+      "arn:aws:bcm-data-exports:us-east-1:111122223333:export/pc-aws0-fixture-focus-0f1x7ure",
+      "--region", "us-east-1", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "Export": {
+        "ExportArn": "arn:aws:bcm-data-exports:us-east-1:111122223333:export/pc-aws0-fixture-focus-0f1x7ure",
+        "Name": "pc-aws0-fixture-focus",
+        "DataQuery": {
+          "QueryStatement": "SELECT BilledCost, BillingCurrency, ChargeCategory, ChargePeriodEnd, ChargePeriodStart, Tags FROM FOCUS_1_2_AWS",
+          "TableConfigurations": {"FOCUS_1_2_AWS": {"TIME_GRANULARITY": "HOURLY"}}
+        },
+        "DestinationConfigurations": {
+          "S3Destination": {
+            "S3Bucket": "pc-aws0-fixture-exports",
+            "S3BucketOwner": "111122223333",
+            "S3Prefix": "fixture-prefix",
+            "S3Region": "us-east-1",
+            "S3OutputConfigurations": {
+              "OutputType": "CUSTOM",
+              "Format": "TEXT_OR_CSV",
+              "Compression": "GZIP",
+              "Overwrite": "OVERWRITE_REPORT"
+            }
+          }
+        },
+        "RefreshCadence": {"Frequency": "SYNCHRONOUS"}
+      },
+      "ExportStatus": {"StatusCode": "HEALTHY"}
+    }
+  },
+  {
+    "call": ["aws", "s3api", "get-bucket-tagging", "--bucket", "pc-aws0-fixture-exports", "--expected-bucket-owner",
+      "111122223333", "--region", "us-east-1", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "TagSet": [
+        {"Key": "project", "Value": "polycloud"},
+        {"Key": "session", "Value": "persistent"},
+        {"Key": "site", "Value": "aws0"},
+        {"Key": "tenant", "Value": "platform"},
+        {"Key": "package", "Value": "aws-account"},
+        {"Key": "stack", "Value": "aws0-account"},
+        {"Key": "expires", "Value": "idle"}
+      ]
+    }
+  },
+  {
+    "call": ["aws", "s3api", "get-object", "--bucket", "pc-aws0-fixture-exports", "--key",
+      "fixture-prefix/pc-aws0-fixture-focus/metadata/BILLING_PERIOD=2026-12/pc-aws0-fixture-focus-Manifest.json",
+      "--expected-bucket-owner", "111122223333", "--region", "us-east-1", "<tmp>", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "AcceptRanges": "bytes",
+      "LastModified": "2026-12-17T03:00:00+00:00",
+      "ContentLength": 1093,
+      "ETag": "\"0f1x7ure0000000000000000000000e1\"",
+      "ContentType": "application/json"
+    },
+    "file": "aws/manifest-2026-12.json"
+  },
+  {
+    "call": ["aws", "s3api", "get-object", "--bucket", "pc-aws0-fixture-exports", "--key",
+      "fixture-prefix/pc-aws0-fixture-focus/data/BILLING_PERIOD=2026-12/pc-aws0-fixture-focus-00001.csv.gz",
+      "--expected-bucket-owner", "111122223333", "--region", "us-east-1", "<tmp>", "--output", "json", "--no-cli-pager"],
+    "stdout": {
+      "AcceptRanges": "bytes",
+      "LastModified": "2026-12-17T02:58:41+00:00",
+      "ContentLength": 1024,
+      "ETag": "\"0f1x7ure0000000000000000000000e2\"",
+      "ContentType": "application/x-gzip"
+    },
+    "file": "../aws/focus.csv",
+    "gzip": true
+  }
+]

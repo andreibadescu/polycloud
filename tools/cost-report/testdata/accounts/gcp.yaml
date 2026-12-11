@@ -1,0 +1,4 @@
+# The fixture Google Cloud account contract of cost-report plan 3.17, valid against contracts/accounts.schema.json.
+version: 1
+provider: gcp
+billing_account_id: "01A2B3-C4D5E6-F7A8B9"

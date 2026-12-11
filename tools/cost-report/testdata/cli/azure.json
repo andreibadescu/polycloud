@@ -1,0 +1,145 @@
+[
+  {
+    "call": ["az", "account", "show", "--output", "json", "--only-show-errors"],
+    "stdout": {
+      "environmentName": "AzureCloud",
+      "homeTenantId": "7e1f0c2d-3b4a-4c5d-8e6f-a1b2c3d4e5f6",
+      "id": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "isDefault": true,
+      "name": "pc-fixture-subscription",
+      "state": "Enabled",
+      "tenantId": "7e1f0c2d-3b4a-4c5d-8e6f-a1b2c3d4e5f6",
+      "user": {"name": "fixture.owner@example.com", "type": "user"}
+    }
+  },
+  {
+    "call": ["az", "storage", "account", "list", "--output", "json", "--only-show-errors"],
+    "stdout": [
+      {
+        "id": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourceGroups/pc-az0-fixture-rg/providers/Microsoft.Storage/storageAccounts/otherfixturestore",
+        "name": "otherfixturestore",
+        "tags": {"project": "polycloud", "stack": "az0-bootstrap", "session": "persistent"}
+      },
+      {
+        "id": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourceGroups/pc-az0-fixture-rg/providers/Microsoft.Storage/storageAccounts/untaggedfixturestore",
+        "name": "untaggedfixturestore",
+        "tags": null
+      },
+      {
+        "id": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourceGroups/pc-az0-fixture-rg/providers/Microsoft.Storage/storageAccounts/pcaz0fixtureexports",
+        "name": "pcaz0fixtureexports",
+        "tags": {
+          "project": "polycloud",
+          "session": "persistent",
+          "site": "az0",
+          "tenant": "platform",
+          "package": "azure-account",
+          "stack": "az0-account",
+          "expires": "idle"
+        }
+      }
+    ]
+  },
+  {
+    "call": ["az", "rest", "--method", "get", "--url",
+      "https://management.azure.com/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/providers/Microsoft.CostManagement/exports?api-version=2025-03-01",
+      "--output", "json", "--only-show-errors"],
+    "stdout": {
+      "value": [
+        {
+          "id": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/providers/Microsoft.CostManagement/exports/fixture-other-export",
+          "name": "fixture-other-export",
+          "type": "Microsoft.CostManagement/exports",
+          "properties": {
+            "definition": {"type": "ActualCost", "timeframe": "MonthToDate", "dataSet": {"granularity": "Daily"}},
+            "format": "Csv",
+            "compressionMode": "none",
+            "deliveryInfo": {
+              "destination": {
+                "type": "AzureBlob",
+                "resourceId": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourceGroups/pc-az0-fixture-rg/providers/Microsoft.Storage/storageAccounts/pcaz0fixtureexports",
+                "container": "fixture-exports",
+                "rootFolderPath": "fixture-root"
+              }
+            }
+          }
+        },
+        {
+          "id": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/providers/Microsoft.CostManagement/exports/pc-az0-account-fx01",
+          "name": "pc-az0-account-fx01",
+          "type": "Microsoft.CostManagement/exports",
+          "properties": {
+            "definition": {
+              "type": "FocusCost",
+              "timeframe": "MonthToDate",
+              "dataSet": {"granularity": "Daily", "configuration": {"dataVersion": "1.0r2"}}
+            },
+            "format": "Csv",
+            "compressionMode": "gzip",
+            "dataOverwriteBehavior": "OverwritePreviousReport",
+            "partitionData": true,
+            "deliveryInfo": {
+              "destination": {
+                "type": "AzureBlob",
+                "resourceId": "/subscriptions/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0/resourcegroups/pc-az0-fixture-rg/providers/microsoft.storage/storageaccounts/pcaz0fixtureexports",
+                "container": "fixture-exports",
+                "rootFolderPath": "fixture-root"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "call": ["az", "storage", "blob", "list", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--prefix", "fixture-root/", "--auth-mode", "login", "--num-results", "*", "--output", "json", "--only-show-errors"],
+    "stdout": [
+      {"name": "fixture-root/pc-az0-account-fx01/20261101-20261130/202612010600/0f1x7ure-run-0000/manifest.json",
+        "properties": {"contentLength": 1290, "lastModified": "2026-12-01T06:00:00+00:00"}},
+      {"name": "fixture-root/pc-az0-account-fx01/20261101-20261130/202612010600/0f1x7ure-run-0000/part_0_0001.csv.gz",
+        "properties": {"contentLength": 2048, "lastModified": "2026-12-01T06:00:00+00:00"}},
+      {"name": "fixture-root/pc-az0-account-fx01/20261201-20261231/202612160600/0f1x7ure-run-0001/manifest.json",
+        "properties": {"contentLength": 1290, "lastModified": "2026-12-16T06:00:00+00:00"}},
+      {"name": "fixture-root/pc-az0-account-fx01/20261201-20261231/202612160600/0f1x7ure-run-0001/part_0_0001.csv.gz",
+        "properties": {"contentLength": 2048, "lastModified": "2026-12-16T06:00:00+00:00"}},
+      {"name": "fixture-root/pc-az0-account-fx01/20261201-20261231/202612170600/0f1x7ure-run-0002/manifest.json",
+        "properties": {"contentLength": 1290, "lastModified": "2026-12-17T06:00:00+00:00"}},
+      {"name": "fixture-root/pc-az0-account-fx01/20261201-20261231/202612170600/0f1x7ure-run-0002/part_0_0001.csv.gz",
+        "properties": {"contentLength": 2048, "lastModified": "2026-12-17T06:00:00+00:00"}},
+      {"name": "fixture-root/fixture-other-export/20261201-20261231/202612170500/0f1x7ure-run-0003/_manifest.json",
+        "properties": {"contentLength": 990, "lastModified": "2026-12-17T05:00:00+00:00"}}
+    ]
+  },
+  {
+    "call": ["az", "storage", "blob", "download", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--name", "fixture-root/pc-az0-account-fx01/20261101-20261130/202612010600/0f1x7ure-run-0000/manifest.json",
+      "--file", "<tmp>", "--auth-mode", "login", "--no-progress", "--output", "none", "--only-show-errors"],
+    "file": "azure/manifest-2026-11.json"
+  },
+  {
+    "call": ["az", "storage", "blob", "download", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--name", "fixture-root/pc-az0-account-fx01/20261201-20261231/202612160600/0f1x7ure-run-0001/manifest.json",
+      "--file", "<tmp>", "--auth-mode", "login", "--no-progress", "--output", "none", "--only-show-errors"],
+    "file": "azure/manifest-2026-12-run-0001.json"
+  },
+  {
+    "call": ["az", "storage", "blob", "download", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--name", "fixture-root/pc-az0-account-fx01/20261201-20261231/202612170600/0f1x7ure-run-0002/manifest.json",
+      "--file", "<tmp>", "--auth-mode", "login", "--no-progress", "--output", "none", "--only-show-errors"],
+    "file": "azure/manifest-2026-12-run-0002.json"
+  },
+  {
+    "call": ["az", "storage", "blob", "download", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--name", "fixture-root/fixture-other-export/20261201-20261231/202612170500/0f1x7ure-run-0003/_manifest.json",
+      "--file", "<tmp>", "--auth-mode", "login", "--no-progress", "--output", "none", "--only-show-errors"],
+    "file": "azure/manifest-other-export.json"
+  },
+  {
+    "call": ["az", "storage", "blob", "download", "--account-name", "pcaz0fixtureexports", "--container-name", "fixture-exports",
+      "--name", "fixture-root/pc-az0-account-fx01/20261201-20261231/202612170600/0f1x7ure-run-0002/part_0_0001.csv.gz",
+      "--file", "<tmp>", "--auth-mode", "login", "--no-progress", "--output", "none", "--only-show-errors"],
+    "file": "../azure/focus.csv",
+    "gzip": true
+  }
+]

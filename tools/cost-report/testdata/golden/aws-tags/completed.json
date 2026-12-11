@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "written_at": "2026-12-17T06:30:00Z",
+  "keys": {
+    "active": [
+      "project",
+      "session",
+      "site",
+      "tenant",
+      "package",
+      "stack",
+      "expires"
+    ],
+    "inactive": [],
+    "missing": []
+  },
+  "activated_at": "2026-12-15T00:00:00Z",
+  "effective_by": "2026-12-17T00:00:00Z",
+  "backfill": {
+    "state": "completed",
+    "from": "2026-12-01T00:00:00Z",
+    "requested_at": "2026-12-17T01:00:00Z",
+    "completed_at": "2026-12-17T04:00:00Z",
+    "next_request_at": null,
+    "previous_failed": false
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "session": "s-20261215-01",
+  "window": {
+    "start": "2026-12-15T18:00:00Z",
+    "end": "2026-12-15T22:41:07Z",
+    "ended": true,
+    "end_source": "ended_at"
+  },
+  "written_at": "2026-12-17T06:30:00Z",
+  "providers": [
+    {
+      "provider": "aws",
+      "status": "data",
+      "source": "focus-1.2",
+      "currency": "USD",
+      "label": "measured",
+      "data_as_of": "2026-12-17T03:00:00Z",
+      "credits_in_data": true,
+      "tags_final": true,
+      "sites": [
+        {
+          "site": "aws1",
+          "before_credits": "1.5200000000",
+          "after_credits": "1.3200000000"
+        },
+        {
+          "site": "aws2",
+          "before_credits": "0.2500000000",
+          "after_credits": "0.2500000000"
+        },
+        {
+          "site": "unknown",
+          "before_credits": "0.1000000000",
+          "after_credits": "0.1000000000"
+        }
+      ],
+      "tenants": [
+        {
+          "tenant": "platform",
+          "before_credits": "1.2200000000",
+          "after_credits": "1.0200000000"
+        },
+        {
+          "tenant": "shop",
+          "before_credits": "0.5500000000",
+          "after_credits": "0.5500000000"
+        },
+        {
+          "tenant": "unknown",
+          "before_credits": "0.1000000000",
+          "after_credits": "0.1000000000"
+        }
+      ],
+      "total": {
+        "before_credits": "1.8700000000",
+        "after_credits": "1.6700000000"
+      },
+      "unattributed": {
+        "before_credits": "0.0900000000",
+        "after_credits": "0.0800000000"
+      },
+      "period_charges": {
+        "before_credits": "0.4000000000",
+        "after_credits": "0.2500000000"
+      }
+    },
+    {
+      "provider": "azure",
+      "status": "data",
+      "source": "focus",
+      "currency": "USD",
+      "label": "estimated",
+      "data_as_of": "2026-12-17T06:00:00Z",
+      "credits_in_data": false,
+      "sites": [
+        {
+          "site": "az1",
+          "before_credits": "1.3000000000",
+          "after_credits": "1.3000000000"
+        }
+      ],
+      "tenants": [
+        {
+          "tenant": "platform",
+          "before_credits": "0.8000000000",
+          "after_credits": "0.8000000000"
+        },
+        {
+          "tenant": "stream",
+          "before_credits": "0.5000000000",
+          "after_credits": "0.5000000000"
+        }
+      ],
+      "total": {
+        "before_credits": "1.3000000000",
+        "after_credits": "1.3000000000"
+      },
+      "unattributed": {
+        "before_credits": "0.0600000000",
+        "after_credits": "0.0600000000"
+      },
+      "period_charges": {
+        "before_credits": "0.0000000000",
+        "after_credits": "0.0000000000"
+      }
+    },
+    {
+      "provider": "gcp",
+      "status": "data",
+      "source": "focus",
+      "currency": "USD",
+      "label": "estimated",
+      "data_as_of": "2026-12-16T21:00:00Z",
+      "credits_in_data": true,
+      "sites": [
+        {
+          "site": "gcp1",
+          "before_credits": "1.6500000000",
+          "after_credits": "1.3500000000"
+        },
+        {
+          "site": "unknown",
+          "before_credits": "0.0500000000",
+          "after_credits": "0.0500000000"
+        }
+      ],
+      "tenants": [
+        {
+          "tenant": "platform",
+          "before_credits": "1.2000000000",
+          "after_credits": "0.9000000000"
+        },
+        {
+          "tenant": "shop",
+          "before_credits": "0.0500000000",
+          "after_credits": "0.0500000000"
+        },
+        {
+          "tenant": "social",
+          "before_credits": "0.4500000000",
+          "after_credits": "0.4500000000"
+        }
+      ],
+      "total": {
+        "before_credits": "1.7000000000",
+        "after_credits": "1.4000000000"
+      },
+      "unattributed": {
+        "before_credits": "0.0300000000",
+        "after_credits": "0.0200000000"
+      },
+      "period_charges": {
+        "before_credits": "0.1200000000",
+        "after_credits": "0.1200000000"
+      }
+    }
+  ],
+  "totals": {
+    "currency": "USD",
+    "label": "estimated",
+    "data_as_of": "2026-12-16T21:00:00Z",
+    "total": {
+      "before_credits": "4.8700000000",
+      "after_credits": "4.3700000000"
+    },
+    "unattributed": {
+      "before_credits": "0.1800000000",
+      "after_credits": "0.1600000000"
+    }
+  }
+}
