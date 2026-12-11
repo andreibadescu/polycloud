@@ -1,0 +1,5 @@
+name: good
+runs:
+  using: docker
+  # docker.io/library/alpine:3.23.0 released 2026-10-01
+  image: docker://docker.io/library/alpine@sha256:9999999999999999999999999999999999999999999999999999999999999999

@@ -1,0 +1,21 @@
+exceptions:
+  - pin: docker.io/library/alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    advisory: https://example.com/advisories/GHSA-2345-6789-cfgh
+  - pin: docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    advisory: https://github.com/advisories/GHSA-jmpq-rvwx-2345
+  - pin: docker.io/library/caddy@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    advisory: https://github.com/advisories/GHSA-6789-cfgh-jmpq
+  - pin: docker.io/library/nginx@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    advisory: https://github.com/advisories/GHSA-rvwx-2345-6789
+  - pin: docker.io/library/httpd@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    advisory: https://github.com/advisories/GHSA-cfgh-jmpq-rvwx
+  - pin: docker.io/library/redis@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    advisory: https://github.com/advisories/GHSA-2c3f-4g5h-6j7m
+  - pin: example.com/thing
+    advisory: https://github.com/advisories/GHSA-2c3f-4g5h-6j7m
+  - pin: docker.io/pipelinecomponents/yamllint-xy@sha256:1111111111111111111111111111111111111111111111111111111111111111
+    advisory: https://github.com/advisories/GHSA-2c3f-4g5h-6j7m
+  - pin: docker.io/library/redis@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    advisory: https://github.com/advisories/GHSA-2c3f-4g5h-6j7m
+  - pin: example.com/young@v1.2.0
+    advisory: https://github.com/advisories/GHSA-m9p2-4c6f-8h3j

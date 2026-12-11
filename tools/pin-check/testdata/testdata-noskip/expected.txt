@@ -1,0 +1,1 @@
+containers/probe/Containerfile:1: image-digest: docker.io/library/debian:trixie-slim: a tag without a digest; pin <repo>@sha256:<digest>

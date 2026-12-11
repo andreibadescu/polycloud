@@ -1,0 +1,6 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ADD ["git@github.com:o/r.git", "/src"]
+ADD "git@github.com:o/r.git" /src
+ADD deploy@example.com:o/r.git /src
+ADD $SRC /tmp/x

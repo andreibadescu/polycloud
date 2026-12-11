@@ -1,0 +1,56 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS removed
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q && apt-get install -y curl=8.14.1-2+deb13u7 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+FROM removed AS after-removal
+RUN apt-get install -y unzip=6.0-29+deb13u1
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS sed-parent
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN sed -i s/a/b/ /etc/apt/sources.list.d/debian.sources
+FROM sed-parent AS sed-child
+RUN apt-get install -y curl=8.14.1-2+deb13u7
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS dated
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q
+FROM dated AS second-settings
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/90polycloud-snapshot
+RUN apt-get install -y curl=8.14.1-2+deb13u7
+FROM dated AS inherits
+RUN apt-get install -y curl=8.14.1-2+deb13u7
+FROM dated AS first-sibling
+RUN apt-get install -y curl=8.14.1-2+deb13u7 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+FROM dated AS second-sibling
+RUN apt-get install -y unzip=6.0-29+deb13u1
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS workdir-parent
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+WORKDIR /etc/apt
+FROM workdir-parent AS workdir-child
+COPY s sources.list.d/s
+WORKDIR /
+RUN apt-get install -y curl=8.14.1-2+deb13u7
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS etc
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+WORKDIR /etc
+FROM etc AS tmp-sibling
+WORKDIR /tmp
+RUN apt-get update -q
+FROM etc AS etc-sibling
+COPY x apt/sources.list.d/y
+RUN apt-get install -y curl=8.14.1-2+deb13u7
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS base
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q
+FROM base AS runtime
+WORKDIR $APP_HOME
+FROM runtime AS tools
+RUN apt-get install -y curl=8.14.1-2+deb13u7

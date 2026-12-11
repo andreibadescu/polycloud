@@ -1,0 +1,19 @@
+{
+  "images": {
+    "docker.io/library/alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/caddy@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/httpd@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/redis@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee": {"platforms": ["linux/amd64", "linux/arm64"]}
+  },
+  "go": {
+    "example.com/young@v1.2.0": {"released": "2099-01-01", "gosum": ["example.com/young v1.2.0 h1:YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY=", "example.com/young v1.2.0/go.mod h1:ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ="]}
+  },
+  "advisories": {
+    "GHSA-jmpq-rvwx-2345": {"severity": "high", "withdrawn": false, "packages": []},
+    "GHSA-6789-cfgh-jmpq": {"severity": "critical", "withdrawn": true, "packages": []},
+    "GHSA-cfgh-jmpq-rvwx": {"severity": "critical", "withdrawn": false, "packages": []},
+    "GHSA-2c3f-4g5h-6j7m": {"severity": "critical", "withdrawn": false, "packages": []},
+    "GHSA-m9p2-4c6f-8h3j": {"severity": "critical", "withdrawn": false, "packages": [{"ecosystem": "go", "name": "example.com/other"}]}
+  }
+}

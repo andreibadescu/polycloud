@@ -1,0 +1,1 @@
+.github/workflows/ci.yml:10: action-sha: actions/checkout@v7.0.1: not pinned to a full commit SHA

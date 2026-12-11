@@ -1,0 +1,4 @@
+{
+  "terraform": {"terraform@1.17.3": {"released": "2026-10-02"}},
+  "providers": {"registry.terraform.io/hashicorp/aws@99.0.0": {"released": "2099-01-01"}}
+}

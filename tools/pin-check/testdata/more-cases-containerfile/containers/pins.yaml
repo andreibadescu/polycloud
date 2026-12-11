@@ -1,0 +1,14 @@
+tools:
+  azure-cli:
+    image: cases
+    version: 2.94.0
+    released: 2026-10-01
+    source: https://example.com/azure-cli/2.94.0
+    amd64:
+      url: https://example.com/azure-cli/azure-cli_2.94.0_amd64.deb
+      sha256: 1111111111111111111111111111111111111111111111111111111111111111
+      checksum_source: https://example.com/azure-cli/Packages
+    arm64:
+      url: https://example.com/azure-cli/azure-cli_2.94.0_arm64.deb
+      sha256: 2222222222222222222222222222222222222222222222222222222222222222
+      checksum_source: https://example.com/azure-cli/Packages

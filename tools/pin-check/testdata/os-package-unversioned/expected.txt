@@ -1,0 +1,1 @@
+containers/base/Containerfile:5: os-package: ca-certificates: not pinned as <name>=<version>

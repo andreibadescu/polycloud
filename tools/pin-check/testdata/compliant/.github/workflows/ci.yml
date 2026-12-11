@@ -1,0 +1,14 @@
+name: ci
+
+on:
+  push:
+
+env:
+  # docker.io/library/busybox:1.37.0 released 2026-10-01
+  BUSYBOX_IMAGE: docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@1111111111111111111111111111111111111111  # v7.0.1

@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+
+env:
+  # docker.io/library/busybox:1.37.0 released 2026-10-01
+  BUSYBOX_IMAGE: docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  ALPINE_IMAGE: docker.io/library/alpine:3.23
+  NODE_IMAGE: docker.io/library/node:${{ matrix.node }}
+  TALOS_INSTALLER: factory.talos.dev/metal-installer/${{ vars.TALOS_SCHEMATIC }}:v1.14.7
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24
+    services:
+      db:
+        # docker.io/library/postgres:18.1 released 2026-10-02
+        image: docker.io/library/postgres@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    strategy:
+      matrix:
+        include:
+          - image: infra
+    causes: x
+    steps:
+      - uses: actions/checkout@1111111111111111111111111111111111111111  # v7.0.1
+      - uses: actions/setup-go@2222222222222222222222222222222222222222
+      - uses: actions/cache@3333333333333333333333333333333333333333  # v5.0.0
+      - uses: actions/checkout@1111111111111111111111111111111111111111  # v7.0.0
+      - "uses": actions/checkout@1111111111111111111111111111111111111111  # v7.0.1
+      - uses: ./x/testdata/act
+      - uses: $/tools/act
+  scalar:
+    runs-on: ubuntu-24.04
+    container:
+      node:24
+  local:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: ./x/nofile

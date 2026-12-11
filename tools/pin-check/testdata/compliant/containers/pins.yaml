@@ -1,0 +1,46 @@
+tools:
+  terraform:
+    image: go
+    version: 1.17.3
+    released: 2026-10-02
+    source: https://github.com/hashicorp/terraform/releases/tag/v1.17.3
+    amd64:
+      url: https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip
+      sha256: 3333333333333333333333333333333333333333333333333333333333333333
+      checksum_source: https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_SHA256SUMS
+    arm64:
+      url: https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_arm64.zip
+      sha256: 4444444444444444444444444444444444444444444444444444444444444444
+      checksum_source: https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_SHA256SUMS
+  aws-cli:
+    image: go
+    version: 2.43.2
+    released: 2026-10-02
+    source: https://github.com/aws/aws-cli/tree/2.43.2
+    pgp_key: keys/aws-cli.asc
+    pgp_fingerprint: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    amd64:
+      url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.2.zip
+      sha256: 5555555555555555555555555555555555555555555555555555555555555555
+      checksum_source: https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.2.zip.sig
+      signature_url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.2.zip.sig
+      signature_sha256: 6666666666666666666666666666666666666666666666666666666666666666
+    arm64:
+      url: https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.2.zip
+      sha256: 7777777777777777777777777777777777777777777777777777777777777777
+      checksum_source: https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.2.zip.sig
+      signature_url: https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.2.zip.sig
+      signature_sha256: 8888888888888888888888888888888888888888888888888888888888888888
+  go:
+    image: go
+    version: 1.27.4
+    released: 2026-10-03
+    source: https://go.dev/doc/devel/release
+    amd64:
+      url: https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
+      sha256: 9999999999999999999999999999999999999999999999999999999999999999
+      checksum_source: https://go.dev/dl/?mode=json&include=all
+    arm64:
+      url: https://go.dev/dl/go1.27.4.linux-arm64.tar.gz
+      sha256: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+      checksum_source: https://go.dev/dl/?mode=json&include=all

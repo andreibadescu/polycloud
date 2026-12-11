@@ -1,0 +1,5 @@
+{
+  "images": {
+    "docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"platforms": ["linux/amd64", "linux/arm64"], "created": "2026-10-01"}
+  }
+}

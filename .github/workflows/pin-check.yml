@@ -1,0 +1,30 @@
+# pin-check on every push and pull request (pin-check plan 3.15): its offline tests, then every pin in the
+# repository in its exact form and at least 7 days old, with live release data, in the go image from
+# containers/images.lock, pulled anonymously. A violation exits 1 and fails the job.
+#
+# Only the make pin-check step gets the job's own GITHUB_TOKEN (contents: read), which pin-check sends to
+# api.github.com alone (owner-decisions-1 items 3 and 4), so shared runner addresses don't exhaust GitHub's
+# anonymous limit.
+name: pin-check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pin-check:
+    name: pin-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false  # no token left in the clone for a container to read
+      - run: make pin-check-test CONTAINER_CLI=docker
+      - run: make pin-check CONTAINER_CLI=docker
+        env:
+          PIN_CHECK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

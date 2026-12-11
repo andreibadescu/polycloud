@@ -1,0 +1,7 @@
+terraform {
+  required_version = "1.17.3"
+
+  required_providers {
+    aws = "6.74.0"
+  }
+}

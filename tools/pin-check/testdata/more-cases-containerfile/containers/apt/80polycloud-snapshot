@@ -1,0 +1,2 @@
+APT::Snapshot "20261001T000000Z";
+Acquire::Check-Valid-Until "false";

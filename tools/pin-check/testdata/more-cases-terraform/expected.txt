@@ -1,0 +1,17 @@
+infra/constraints/.terraform.lock.hcl:6: tf-lock: registry.terraform.io/hashicorp/aws@6.74.0: constraints >= 6.0 aren't the exact version 6.74.0
+infra/ge/versions.tf:2: tf-version: terraform@>= 1.17.3: not an exact version, "X.Y.Z" or "= X.Y.Z"
+infra/implicit/main.tf:5: tf-provider: google: the module uses the provider google with no required_providers entry for it, so Terraform would take hashicorp/google at its newest version
+infra/implicit/main.tf:7: tf-provider: random: the module uses the provider random with no required_providers entry for it, so Terraform would take hashicorp/random at its newest version
+infra/implicit/main.tf:9: tf-provider: aws: the module uses the provider aws with no required_providers entry for it, so Terraform would take hashicorp/aws at its newest version
+infra/json/versions.tf.json:1: unreadable: -: a .tf.json file: pin-check doesn't read Terraform's JSON syntax
+infra/legacy/versions.tf:5: tf-provider: aws: the legacy string form: write aws = { source = "<namespace>/<type>", version = "X.Y.Z" }
+infra/loop-a/main.tf:6: tf-module: ../loop-b: a cycle of module calls: infra/loop-b leads back to infra/loop-a, which Terraform refuses
+infra/loop-b/main.tf:6: tf-module: ../loop-a: a cycle of module calls: infra/loop-a leads back to infra/loop-b, which Terraform refuses
+infra/nolock/versions.tf:5: tf-lock: registry.terraform.io/hashicorp/aws@6.74.0: the root module's lock infra/nolock/.terraform.lock.hcl doesn't exist
+infra/old/versions.tf:2: tf-version: terraform@1.17.2: differs from containers/pins.yaml's terraform 1.17.3, which the infra image and the deploy container run
+infra/onehash/.terraform.lock.hcl:7: tf-lock: registry.terraform.io/hashicorp/aws@6.74.0: 1 h1: and 1 zh: hashes, where the lock needs at least three h1: (darwin_arm64, linux_arm64, linux_amd64) and one zh:
+infra/parent/child/versions.tf:5: tf-lock: registry.terraform.io/hashicorp/random@3.7.2: the root module's lock infra/parent/.terraform.lock.hcl has no provider block for registry.terraform.io/hashicorp/random
+infra/remote/main.tf:6: tf-module: terraform-aws-modules/vpc/aws: a remote module source: only local paths (./, ../) are read, and remote modules are a later increment's
+infra/remote/main.tf:11: tf-module: ./testdata/m: the module source has a testdata component
+infra/tilde/versions.tf:7: tf-provider: registry.terraform.io/hashicorp/aws@~> 6.74: not an exact version, "X.Y.Z" or "= X.Y.Z"
+infra/tmpl/versions.tf:2: unreadable: -: required_version isn't one quoted string with no template

@@ -1,0 +1,5 @@
+{
+  "go": {
+    "example.com/young@v1.2.0": {"released": "2099-01-01", "gosum": ["example.com/young v1.2.0 h1:YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY=", "example.com/young v1.2.0/go.mod h1:ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ="]}
+  }
+}

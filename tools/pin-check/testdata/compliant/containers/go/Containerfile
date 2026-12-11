@@ -1,0 +1,11 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff AS download
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN rm -f /etc/apt/apt.conf.d/docker-clean
+RUN apt-get update -q --error-on=any
+RUN apt-get install --download-only -q -y --no-install-recommends ca-certificates=20250419+deb13u1
+RUN --network=none apt-get install --no-download -q -y --no-install-recommends ca-certificates=20250419+deb13u1 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+
+FROM download
+COPY --from=download /etc/ssl/certs /etc/ssl/certs
+RUN --network=none --mount=type=bind,from=download,source=/out/terraform,target=/tmp/terraform.deb dpkg -i /tmp/terraform.deb

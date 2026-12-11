@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS build
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN rm -f /etc/apt/apt.conf.d/docker-clean
+RUN apt-get update -q
+RUN apt-get dist-upgrade -y
+RUN apt-get install -o Acquire::Check-Valid-Until=false -y curl=8.14.1-2+deb13u7
+RUN apk add curl
+RUN sh -c 'apt-get install -y curl'
+RUN dpkg -i /tmp/x.deb
+ADD https://example.com/tool /tmp/tool
+RUN apt-get install -y --no-install-recommends \
+  ca-certificates=20250419+deb13u1 \
+  unzip
+RUN <<SCRIPT
+echo hello
+SCRIPT
+ONBUILD RUN echo hello
+COPY --from=docker.io/library/busybox:1.37 /bin/busybox /bin/busybox
+RUN apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u7 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+
+FROM build AS second
+COPY --from=build /out /out
+RUN --network=none --mount=type=bind,from=build,source=/out/azure-cli,target=/tmp/azure-cli.deb dpkg -i /tmp/azure-cli.deb
+
+FROM $BASE

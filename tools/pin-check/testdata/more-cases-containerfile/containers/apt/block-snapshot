@@ -1,0 +1,2 @@
+APT::Snapshot "20261001T000000Z";
+APT { Snapshot "20261101T000000Z"; };

@@ -1,0 +1,1 @@
+tools/young/go.mod:5: age: example.com/young@v1.2.0: dated 2099-01-01, in the future

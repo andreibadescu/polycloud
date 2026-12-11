@@ -1,0 +1,10 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS fetch
+RUN true
+FROM fetch AS second-mount
+RUN --mount=type=bind,from=fetch,source=/out/azure-cli,target=/tmp/x.deb --mount=type=bind,from=fetch,source=/other.deb,target=/tmp/x.deb dpkg -i /tmp/x.deb
+FROM fetch AS variable-mount
+RUN --mount=type=bind,from=fetch,source=/out/azure-cli,target=/tmp/x.deb --mount=type=bind,from=fetch,source=/other.deb,target=/tmp/$X dpkg -i /tmp/x.deb
+FROM fetch AS dot-mount
+RUN --mount=type=bind,from=fetch,source=/out/azure-cli,target=/tmp/x.deb --mount=type=bind,from=fetch,source=/other.deb,target=/tmp/./x.deb dpkg -i /tmp/x.deb
+RUN --mount=type=bind,'from'=docker.io/library/busybox:1.37,target=/b true

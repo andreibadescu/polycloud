@@ -1,0 +1,1 @@
+infra/unlocked/versions.tf:5: tf-lock: registry.terraform.io/hashicorp/aws@6.74.0: the root module's lock infra/unlocked/.terraform.lock.hcl has no provider block for registry.terraform.io/hashicorp/aws

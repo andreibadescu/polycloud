@@ -1,0 +1,6 @@
+go.work:1: go-module: -: a go.work file, where design 3.10 builds each module on its own
+tools/a/go.mod:3: go-module: go@1.99: newer than containers/pins.yaml's go 1.27.4, which the go image runs
+tools/a/go.mod:6: go-sum: example.com/nomod@v1.0.0: go.sum has no line example.com/nomod v1.0.0/go.mod h1:<hash>
+tools/a/go.mod:12: go-module: ../../../outside: the replace target leaves the root
+tools/a/go.sum:2: go-sum: example.com/differs@v1.1.0: differs from Go's checksum database for example.com/differs@v1.1.0
+tools/a/go.sum:6: go-sum: example.com/broken@v0.1.0: the hash isn't h1: and 44 base64 characters

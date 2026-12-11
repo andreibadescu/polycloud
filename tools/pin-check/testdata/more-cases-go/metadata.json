@@ -1,0 +1,6 @@
+{
+  "go": {
+    "example.com/differs@v1.1.0": {"released": "2026-10-01", "gosum": ["example.com/differs v1.1.0 h1:XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=", "example.com/differs v1.1.0/go.mod h1:EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE="]},
+    "example.com/ok@v1.2.0": {"released": "2026-10-01", "gosum": ["example.com/ok v1.2.0/go.mod h1:PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP="]}
+  }
+}

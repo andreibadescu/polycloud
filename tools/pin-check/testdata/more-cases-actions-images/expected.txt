@@ -1,0 +1,26 @@
+.github/workflows/ci.yml:9: image-digest: docker.io/library/alpine:3.23: a tag without a digest; pin <repo>@sha256:<digest>
+.github/workflows/ci.yml:10: unreadable: docker.io/library/node:${{: an image reference assembled from a variable can't be pinned or dated
+.github/workflows/ci.yml:11: unreadable: factory.talos.dev/metal-installer/${{: an image reference assembled from a variable can't be pinned or dated
+.github/workflows/ci.yml:17: image-digest: node:24: not <repo>@sha256:<digest>
+.github/workflows/ci.yml:29: action-sha: actions/setup-go@2222222222222222222222222222222222222222: no version comment "# <tag>" ending the line
+.github/workflows/ci.yml:30: age: actions/cache@3333333333333333333333333333333333333333: dated 2099-01-01, in the future
+.github/workflows/ci.yml:31: action-sha: actions/checkout@1111111111111111111111111111111111111111: tag "v7.0.0" differs from "v7.0.1" at .github/workflows/ci.yml:28
+.github/workflows/ci.yml:32: unreadable: -: a uses key that isn't a plain uses: line (a quoted key or flow style)
+.github/workflows/ci.yml:33: action-sha: ./x/testdata/act: the local action's path has a testdata component, where pin-check never reads it
+.github/workflows/ci.yml:38: image-digest: node:24: a block-form container holding a scalar, not an image: key with <repo>@sha256:<digest>
+Makefile:2: image-digest: docker.io/alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: docker.io needs the full path, docker.io/library/<name> for an official image
+Makefile:3: image-comment: docker.io/library/caddy@sha256:4444444444444444444444444444444444444444444444444444444444444444: no comment line "# <repo>:<tag> released <YYYY-MM-DD>" directly above
+Makefile:5: image-comment: docker.io/library/httpd@sha256:5555555555555555555555555555555555555555555555555555555555555555: the comment line above names docker.io/library/traefik, not docker.io/library/httpd
+Makefile:7: image-comment: docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: comment "released 2026-10-02" differs from "released 2026-10-01" at .github/workflows/ci.yml:8
+Makefile:9: image-digest: docker.io/library/mariadb@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff: the index lists linux/amd64, not both linux/amd64 and linux/arm64
+Makefile:11: image-comment: docker.io/library/mongo@sha256:6666666666666666666666666666666666666666666666666666666666666666: a platform config was created 2026-10-05, after the comment date 2026-10-01
+Makefile:13: metadata: docker.io/library/rabbitmq@sha256:7777777777777777777777777777777777777777777777777777777777777777: not in the recorded metadata
+Makefile:14: unreadable: docker.io/kindest/node:$(K8S_VERSION: an image reference assembled from a variable can't be pinned or dated
+Makefile:15: unreadable: factory.talos.dev/metal-installer/$(TALOS_SCHEMATIC: an image reference assembled from a variable can't be pinned or dated
+make/extra.mk:2: image-comment: docker.io/library/haproxy@sha256:8888888888888888888888888888888888888888888888888888888888888888: "built" is only for ghcr.io/andreibadescu/polycloud-* images, so it can't skip the age
+make/extra.mk:3: image-comment: -: a comment line for docker.io/library/memcached with no pin on the next line
+pin-check: age exception: docker.io/library/redis@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd https://github.com/advisories/GHSA-2345-6789-cfgh
+make/extra.mk:8: age: docker.io/library/nginx@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee: dated 2099-01-01, in the future
+x/bare/action.yml:5: image-digest: docker.io/library/alpine@sha256:9999999999999999999999999999999999999999999999999999999999999999: neither docker://<pin> nor a local Dockerfile path
+x/nofile/dockerfile:1: image-digest: docker.io/library/alpine:3.23: a tag without a digest; pin <repo>@sha256:<digest>
+x/upper/action.yml:4: image-digest: docker.io/library/alpine@sha256:9999999999999999999999999999999999999999999999999999999999999999: docker:// must be lowercase

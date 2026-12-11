@@ -1,0 +1,4 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+RUN apt-get update -q
+RUN apt-get install -y --no-install-recommends curl=8.14.1-2+deb13u7

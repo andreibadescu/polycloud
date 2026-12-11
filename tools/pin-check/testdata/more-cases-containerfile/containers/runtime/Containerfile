@@ -1,0 +1,8 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS base
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q && apt-get install -y curl=8.14.1-2+deb13u7 && rm -f /etc/apt/apt.conf.d/80polycloud-snapshot
+FROM base AS runtime
+ARG APP_HOME=/app
+WORKDIR $APP_HOME
+COPY rootfs/ /

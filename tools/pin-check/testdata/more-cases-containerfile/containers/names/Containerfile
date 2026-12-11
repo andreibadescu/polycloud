@@ -1,0 +1,24 @@
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS txt
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80snapshot.txt
+RUN apt-get update -q
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS dot
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/.80snapshot.conf
+RUN apt-get update -q
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS block
+COPY apt/block-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+RUN apt-get update -q
+
+# docker.io/library/debian:trixie-20261001-slim released 2026-10-01
+FROM docker.io/library/debian@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS unresolved
+COPY apt/80polycloud-snapshot /etc/apt/apt.conf.d/80polycloud-snapshot
+WORKDIR $DIR
+COPY f /etc/$D/x
+COPY x "/etc/apt/sources.list.d/y"
+COPY ["s", "/etc/apt/sources.list.d/s"]
+COPY [s] /x
+RUN apt-get update -q

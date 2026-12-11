@@ -1,0 +1,11 @@
+pin-check: age exception: docker.io/library/redis@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee https://github.com/advisories/GHSA-2c3f-4g5h-6j7m
+contracts/pin-exceptions.yaml:2: exceptions: docker.io/library/alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: the advisory isn't https://github.com/advisories/GHSA-xxxx-xxxx-xxxx
+contracts/pin-exceptions.yaml:4: exceptions: docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: advisory GHSA-jmpq-rvwx-2345 is high, not critical
+contracts/pin-exceptions.yaml:6: exceptions: docker.io/library/caddy@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc: advisory GHSA-6789-cfgh-jmpq is withdrawn
+contracts/pin-exceptions.yaml:8: exceptions: docker.io/library/nginx@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff: matches no pin in the repository
+contracts/pin-exceptions.yaml:10: exceptions: docker.io/library/httpd@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd: no longer needed: every occurrence of the pin is at least 7 days old
+contracts/pin-exceptions.yaml:14: exceptions: example.com/thing: a pin in none of the forms of an image, tool, APT snapshot, action, Go module or provider
+contracts/pin-exceptions.yaml:16: exceptions: docker.io/pipelinecomponents/yamllint-xy@sha256:1111111111111111111111111111111111111111111111111111111111111111: a pin longer than 111 characters, which make lint's 120 columns can't hold
+contracts/pin-exceptions.yaml:18: exceptions: docker.io/library/redis@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee: the pin is listed twice
+contracts/pin-exceptions.yaml:20: exceptions: example.com/young@v1.2.0: advisory GHSA-m9p2-4c6f-8h3j doesn't name go example.com/young
+tools/young/go.mod:5: age: example.com/young@v1.2.0: dated 2099-01-01, in the future

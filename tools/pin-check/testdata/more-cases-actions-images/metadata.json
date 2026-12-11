@@ -1,0 +1,18 @@
+{
+  "actions": {
+    "actions/checkout@1111111111111111111111111111111111111111": {"tag": "v7.0.1", "released": "2026-07-20"},
+    "actions/cache@3333333333333333333333333333333333333333": {"tag": "v5.0.0", "released": "2099-01-01"}
+  },
+  "images": {
+    "docker.io/library/busybox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {"platforms": ["linux/amd64", "linux/arm64"], "created": "2026-10-01"},
+    "docker.io/library/postgres@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {"platforms": ["linux/amd64", "linux/arm64"], "created": "2026-10-02"},
+    "docker.io/library/alpine@sha256:9999999999999999999999999999999999999999999999999999999999999999": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/mariadb@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff": {"platforms": ["linux/amd64"]},
+    "docker.io/library/mongo@sha256:6666666666666666666666666666666666666666666666666666666666666666": {"platforms": ["linux/amd64", "linux/arm64"], "created": "2026-10-05"},
+    "docker.io/library/redis@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {"platforms": ["linux/amd64", "linux/arm64"]},
+    "docker.io/library/nginx@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee": {"platforms": ["linux/amd64", "linux/arm64"]}
+  },
+  "advisories": {
+    "GHSA-2345-6789-cfgh": {"severity": "critical", "withdrawn": false, "packages": []}
+  }
+}

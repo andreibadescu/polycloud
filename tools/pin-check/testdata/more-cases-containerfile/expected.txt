@@ -1,0 +1,52 @@
+containers/apt/block-snapshot:2: os-package: -: not one of the apt settings dev-images 3.3 allows, each byte for byte on its own line
+containers/apt/young-snapshot:1: age: apt-snapshot@20990101T000000Z: dated 2099-01-01, in the future
+containers/aptconf/Containerfile:5: os-package: -: apt-get after the settings file is removed reads the live archive, which nothing dates
+containers/aptconf/Containerfile:6: os-package: -: apt-get after the settings file is removed reads the live archive, which nothing dates
+containers/aptconf/Containerfile:11: os-package: -: COPY to /etc/apt/apt.conf.d/ besides the settings COPY: exactly one settings file dates the stage
+containers/aptconf/Containerfile:17: os-package: -: COPY to /etc/apt/sources.list.d/debian.sources changes apt's configuration, so the snapshot no longer dates the packages
+containers/aptconf/Containerfile:23: os-package: -: a RUN word with /etc/apt, which changes apt's configuration, so the snapshot no longer dates the packages: /etc/apt/sources.list.d/debian.sources
+containers/aptconf/Containerfile:29: os-package: -: APT_CONFIG replaces apt's configuration, so the snapshot no longer dates the packages
+containers/cases/Containerfile:1: unreadable: -: a parser directive, which can name an unpinned frontend image or change the escape character
+containers/cases/Containerfile:7: os-package: -: apt-get dist-upgrade isn't allowed: only update, clean, autoclean, remove, purge, autoremove, install, reinstall and download
+containers/cases/Containerfile:8: os-package: -: the apt-get option -o, which can change the sources, the snapshot or the versions
+containers/cases/Containerfile:9: os-package: -: apk isn't allowed: OS packages come from Debian through apt-get or apt, at exact versions from a dated snapshot
+containers/cases/Containerfile:10: unreadable: -: a package manager in a word that isn't the command, which pin-check can't read: 'apt-get
+containers/cases/Containerfile:11: os-package: -: dpkg -i /tmp/x.deb needs --mount=type=bind,from=<an earlier stage>,source=/out/<a tool of containers/pins.yaml>,target=/tmp/x.deb on the same RUN
+containers/cases/Containerfile:12: tool-pin: https://example.com/tool: an ADD download: downloads go through containers/pins.yaml
+containers/cases/Containerfile:13: os-package: unzip: not pinned as <name>=<version>
+containers/cases/Containerfile:16: unreadable: -: a heredoc, which pin-check doesn't read
+containers/cases/Containerfile:19: unreadable: -: ONBUILD, whose instruction runs in another build that pin-check doesn't see
+containers/cases/Containerfile:20: image-digest: docker.io/library/busybox:1.37: a tag without a digest; pin <repo>@sha256:<digest>
+containers/cases/Containerfile:27: unreadable: $BASE: a base image assembled from a variable can't be pinned or dated
+containers/chains/Containerfile:6: os-package: -: apt-get after the settings file is removed reads the live archive, which nothing dates
+containers/chains/Containerfile:11: os-package: -: a RUN word with /etc/apt, which changes apt's configuration, so the snapshot no longer dates the packages: /etc/apt/sources.list.d/debian.sources
+containers/chains/Containerfile:20: os-package: -: COPY to /etc/apt/apt.conf.d/ besides the settings COPY: exactly one settings file dates the stage
+containers/chains/Containerfile:34: os-package: -: COPY to /etc/apt/sources.list.d/s changes apt's configuration, so the snapshot no longer dates the packages
+containers/chains/Containerfile:46: os-package: -: COPY to /etc/apt/sources.list.d/y changes apt's configuration, so the snapshot no longer dates the packages
+containers/chains/Containerfile:54: unreadable: -: a WORKDIR pin-check can't resolve, in a stage the apt rules bind
+containers/dpkg/Containerfile:5: os-package: -: dpkg -i /tmp/x.deb has a --mount at /tmp/x.deb that isn't type=bind,from=<an earlier stage>,source=/out/<a tool of containers/pins.yaml>,target=/tmp/x.deb
+containers/dpkg/Containerfile:7: unreadable: -: a --mount target pin-check can't resolve, on a RUN that installs with dpkg: /tmp/$X
+containers/dpkg/Containerfile:9: os-package: -: dpkg -i /tmp/x.deb has a --mount at /tmp/x.deb that isn't type=bind,from=<an earlier stage>,source=/out/<a tool of containers/pins.yaml>,target=/tmp/x.deb
+containers/dpkg/Containerfile:10: unreadable: -: a --mount key that isn't plain letters, which BuildKit reads after stripping quotes and \ escapes: 'from'
+containers/gitadd/Containerfile:3: tool-pin: git@github.com:o/r.git: an ADD download: downloads go through containers/pins.yaml
+containers/gitadd/Containerfile:4: unreadable: "git@github.com:o/r.git": an ADD source with $, a quote or \, which could name a download once BuildKit expands it
+containers/gitadd/Containerfile:5: tool-pin: deploy@example.com:o/r.git: an ADD download: downloads go through containers/pins.yaml
+containers/gitadd/Containerfile:6: unreadable: $SRC: an ADD source with $, a quote or \, which could name a download once BuildKit expands it
+containers/mounts/Containerfile:5: os-package: -: dpkg -Ri /tmp/debs needs --mount=type=bind,from=<an earlier stage>,source=/out/<a tool of containers/pins.yaml>,target=/tmp/debs on the same RUN
+containers/mounts/Containerfile:6: os-package: -: dpkg -iG /tmp/x.deb needs --mount=type=bind,from=<an earlier stage>,source=/out/<a tool of containers/pins.yaml>,target=/tmp/x.deb on the same RUN
+containers/mounts/Containerfile:12: os-package: -: a RUN word with /etc/apt, which changes apt's configuration, so the snapshot no longer dates the packages: --mount=type=bind,source=s,target=/etc/apt/sources.list.d/s
+containers/mounts/Containerfile:14: os-package: -: a RUN --mount at /etc/apt/sources.list.d/s, which changes apt's configuration for this RUN, so the snapshot no longer dates the packages
+containers/mounts/Containerfile:21: os-package: -: a RUN in WORKDIR /etc/apt, where a relative path changes apt's configuration, so the snapshot no longer dates the packages
+containers/mounts/Containerfile:36: unreadable: -: a --mount target pin-check can't resolve, in a stage the apt rules bind: /etc/$D/sources.list.d/s
+containers/mounts/Containerfile:45: os-package: -: a RUN --mount at /etc/apt/sources.list.d/s, which changes apt's configuration for this RUN, so the snapshot no longer dates the packages
+containers/mounts/Containerfile:46: unreadable: -: a --mount option holding ", whose quoted fields pin-check doesn't read
+containers/mounts/Containerfile:52: os-package: -: COPY to /etc/apt/sources.list.d/y changes apt's configuration, so the snapshot no longer dates the packages
+containers/mounts/Containerfile:54: unreadable: -: a --mount key that isn't plain letters, which BuildKit reads after stripping quotes and \ escapes: 'dst'
+containers/names/Containerfile:3: os-package: -: apt ignores this file name, so the settings COPY dates nothing: 80snapshot.txt
+containers/names/Containerfile:8: os-package: -: apt ignores this file name, so the settings COPY dates nothing: .80snapshot.conf
+containers/names/Containerfile:19: unreadable: -: a WORKDIR pin-check can't resolve, in a stage the apt rules bind
+containers/names/Containerfile:20: unreadable: -: a destination pin-check can't resolve, in a stage the apt rules bind: /etc/$D/x
+containers/names/Containerfile:21: unreadable: -: a destination pin-check can't resolve, in a stage the apt rules bind: "/etc/apt/sources.list.d/y"
+containers/names/Containerfile:22: os-package: -: COPY to /etc/apt/sources.list.d/s changes apt's configuration, so the snapshot no longer dates the packages
+containers/names/Containerfile:23: unreadable: -: a COPY starting with [ that isn't a JSON array of at least two strings
+workloads/shop/api/Containerfile:4: os-package: -: no earlier COPY of an APT snapshot settings file apt reads to /etc/apt/apt.conf.d/, in this stage or the stages it is built from, so nothing dates the packages
